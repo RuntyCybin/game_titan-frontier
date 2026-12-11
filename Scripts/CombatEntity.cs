@@ -2,7 +2,7 @@ using Godot;
 
 namespace Cybin;
 
-public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck }
+public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant }
 
 [Tool]
 public partial class CombatEntity : Node3D
@@ -31,9 +31,12 @@ public partial class CombatEntity : Node3D
 	public UnitKind? BuildKind;
 	public float BuildRemaining;
 	public bool BuildReady;
-	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor;
+	// Headquarters rally: where new vehicles drive after rolling out, or the enemy they go to attack.
+	public Vector3? Rally;
+	public CombatEntity? RallyTarget;
+	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant;
 	public bool Alive => Health > 0 && !IsQueuedForDeletion();
-	public string DisplayName => Kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", _ => "EXTRACTOR" };
+	public string DisplayName => Kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", _ => "EXTRACTOR" };
 	private MeshInstance3D _ring = null!;
 	private MeshInstance3D? _rangeRing;
 	private Node3D _body = null!;

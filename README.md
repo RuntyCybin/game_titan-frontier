@@ -44,8 +44,9 @@ Empiezas con 4000 monedas y recibes 20 por segundo, más 60 por cada extractor a
 | Espacio | Centrar cámara en tu base |
 | Tab | Seleccionar todos tus vehículos |
 | Ctrl + 1–5 / 1–5 | Guardar / recuperar grupo |
-| Q / E / T / L / V / R | Producir Humvee / Abrams / Puma / Leopard / Truck / artillería |
+| Seleccionar un centro de mando → botón de vehículo, o Q / E / T / L / V / R | Producir Humvee / Abrams / Puma / Leopard / Truck / artillería (el panel y las teclas solo funcionan con un centro de mando seleccionado) |
 | Seleccionar Truck → botón de edificio | Construir extractor o centro de mando (ver «Construcción con el Truck») |
+| Seleccionar un centro de mando + clic derecho | Fijar su punto de reunión: los vehículos nuevos van allí. Sobre un enemigo, lo atacan al salir (el Truck solo se desplaza). Clic derecho sobre el propio centro de mando lo elimina |
 | Doble clic derecho sobre un centro de mando propio | Convertirlo en principal: los vehículos nuevos salen de él |
 | Esc / clic derecho | Cancelar orden de ataque o construcción |
 | Esc sin orden pendiente | Pausar / continuar |
@@ -62,7 +63,10 @@ La interfaz también ofrece botones de producción, pausa y reinicio. Límite: 6
 
 ### Construcción con el Truck
 
-Los edificios solo se construyen con un Truck. Selecciona un Truck (clic sobre él) y aparece el panel **CONSTRUCCIÓN** sobre la barra inferior, con **Extractor** (1000 monedas, 8 s) y **Centro de mando** (5000 monedas, 20 s). Al pulsar un botón se paga y empieza la cuenta atrás; cada Truck construye de uno en uno. Al terminar aparece el cartel **READY** sobre el botón: púlsalo y coloca el edificio en el mapa con un clic (Esc o clic derecho cancelan sin perder la obra). El extractor debe ir sobre un depósito libre con el Truck a menos de 18 m; el centro de mando, en terreno libre a menos de 30 m del Truck, a más de 11 m de otro edificio y fuera de los depósitos. Si el Truck muere durante la obra, se pierde. Perder un centro de mando solo es derrota si no te queda ninguno.
+Los edificios solo se construyen con un Truck. Selecciona un Truck (clic sobre él) y aparece el panel **CONSTRUCCIÓN** sobre la barra inferior, con **Extractor** (1000 monedas, 8 s), **Centro de mando** (5000 monedas, 20 s) y **Estación eléctrica** (800 monedas, 10 s). Al pulsar un botón se paga y empieza la cuenta atrás; cada Truck construye de uno en uno. Al terminar aparece el cartel **READY** sobre el botón: púlsalo y coloca el edificio en el mapa con un clic (Esc o clic derecho cancelan sin perder la obra). El extractor debe ir sobre un depósito libre con el Truck a menos de 18 m; el centro de mando y la estación eléctrica, en terreno libre a menos de 30 m del Truck, a más de 11 m de otro edificio y fuera de los depósitos. Si el Truck muere durante la obra, se pierde. Perder un centro de mando solo es derrota si no te queda ninguno.
+
+**Energía.** La barra vertical de la derecha muestra la energía consumida sobre la capacidad disponible: 100 % de base más 30 % por cada estación eléctrica en pie. Cada edificio propio consume mientras esté en pie: centro de mando 15 % y extractor 5 % (al empezar, 20 %); la estación eléctrica no consume. Si destruyen una estación, la capacidad baja y la barra puede quedar en rojo, pero los edificios siguen funcionando. Una obra en curso reserva su consumo (tramo translúcido) desde que se paga. Si un edificio no cabe en la energía libre, el Truck no puede empezarlo y no se cobra. Al destruirse un edificio, su energía se libera. La barra pasa a ámbar desde el 80 % y a rojo al llegar al 100 %.
+
 | Puma | 600 | 5 s | Vehículo de combate de infantería: ágil y económico |
 | Artillería | 2000 | 10 s | Largo alcance y daño de área; necesita protección |
 
