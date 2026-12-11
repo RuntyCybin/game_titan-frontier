@@ -10,12 +10,14 @@ public partial class BattleHud : Control
     private PanelContainer _modal = null!;
     private Label _modalTitle = null!;
     private Button _resume = null!;
-    private Control _map = null!;
+    private Control _map = null!, _power = null!;
+    private Label _powerText = null!;
     private PanelContainer _build = null!;
-    private Label _buildHint = null!;
-    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters };
-    private readonly Label[] _ready = new Label[2];
-    private readonly Button[] _buildButtons = new Button[2];
+    private Label _buildHint = null!, _trainHint = null!;
+    private HBoxContainer _trainButtons = null!;
+    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters, UnitKind.PowerPlant };
+    private readonly Label[] _ready = new Label[3];
+    private readonly Button[] _buildButtons = new Button[3];
     private readonly Color _muted = new("93a7b3");
 
     public override void _Ready()
@@ -37,7 +39,7 @@ public partial class BattleHud : Control
         Text(objectives, "01  /  ROMPER EL FRENTE", 15, Colors.White);
         Text(objectives, Battle.ObjectiveText, 13, _muted);
 
-        var bottom = Panel(new(0, 1), new(1, 1), new(18, -192, -18, -18));
+        var bottom = Panel(new(0, 1), new(1, 1), new(18, -224, -18, -18));
         var columns = new HBoxContainer(); columns.AddThemeConstantOverride("separation", 22); bottom.AddChild(columns);
         _map = new Control { CustomMinimumSize = new(148, 148), MouseFilter = MouseFilterEnum.Stop };
         columns.AddChild(_map);
@@ -46,26 +48,30 @@ public partial class BattleHud : Control
         var info = new VBoxContainer { CustomMinimumSize = new(230, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill }; columns.AddChild(info);
         Text(info, "CONTROL TÁCTICO", 12, Visuals.Cyan);
         _selection = Text(info, "", 17, Colors.White);
-        Text(info, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom\nTab: ejército · Espacio: base\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 12, _muted);
+        Text(info, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nCentro de mando + clic derecho: punto de reunión\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom\nTab: ejército · Espacio: base\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 12, _muted);
         var production = new VBoxContainer { CustomMinimumSize = new(510, 0) }; columns.AddChild(production);
         Text(production, "FABRICACIÓN / DESPLIEGUE", 12, Visuals.Cyan);
-        var buttons = new HBoxContainer(); production.AddChild(buttons);
-        Button(buttons, "[Q] HUMVEE\n300 · 4 s", "Vehículo ligero con ametralladora; rápido y barato.", () => Battle.Train(UnitKind.Humvee));
-        Button(buttons, "[E] ABRAMS\n1000 · 7 s", "Blindado de primera línea.", () => Battle.Train(UnitKind.Abrams));
-        Button(buttons, "[T] PUMA\n600 · 5 s", "Vehículo de combate de infantería: ágil y económico.", () => Battle.Train(UnitKind.Puma));
-        Button(buttons, "[L] LEOPARD\n1500 · 8 s", "Carro de combate pesado con cañón de gran calibre.", () => Battle.Train(UnitKind.Leopard));
-        Button(buttons, "[R] ARTILLERÍA\n2000 · 10 s", "Gran alcance y daño de área; frágil.", () => Battle.Train(UnitKind.Artillery));
-        Button(buttons, "[V] TRUCK\n800 · 6 s", "Constructor: selecciónalo para construir Extractores y Centros de mando.", () => Battle.Train(UnitKind.Truck));
+        var buttons = _trainButtons = new HBoxContainer(); production.AddChild(buttons);
+        _trainHint = Text(production, "Selecciona un centro de mando para fabricar vehículos.", 13, _muted);
+        _trainHint.CustomMinimumSize = new(0, 98);
+        TrainButton(buttons, UnitKind.Humvee, "[Q] HUMVEE\n300 · 4 s", "Vehículo ligero con ametralladora; rápido y barato.");
+        TrainButton(buttons, UnitKind.Abrams, "[E] ABRAMS\n1000 · 7 s", "Blindado de primera línea.");
+        TrainButton(buttons, UnitKind.Puma, "[T] PUMA\n600 · 5 s", "Vehículo de combate de infantería: ágil y económico.");
+        TrainButton(buttons, UnitKind.Leopard, "[L] LEOPARD\n1500 · 8 s", "Carro de combate pesado con cañón de gran calibre.");
+        TrainButton(buttons, UnitKind.Artillery, "[R] ARTILLERÍA\n2000 · 10 s", "Gran alcance y daño de área; frágil.");
+        TrainButton(buttons, UnitKind.Truck, "[V] TRUCK\n800 · 6 s", "Constructor: selecciónalo para construir Extractores y Centros de mando.");
+        // Keep the column as wide as the buttons, so hiding them does not shift the panel.
+        production.CustomMinimumSize = new(Mathf.Max(510, buttons.GetCombinedMinimumSize().X), 0);
         _queue = Text(production, "", 13, _muted);
         _status = Text(production, "", 12, new("ffcc83"));
         _status.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _status.CustomMinimumSize = new(490, 36);
 
-        _build = Panel(new(1, 1), new(1, 1), new(-398, -346, -18, -202));
+        _build = Panel(new(1, 1), new(1, 1), new(-582, -378, -18, -234));
         var buildColumn = new VBoxContainer(); _build.AddChild(buildColumn);
         _buildHint = Text(buildColumn, "CONSTRUCCIÓN / TRUCK", 12, Visuals.Cyan);
         var slots = new HBoxContainer(); slots.AddThemeConstantOverride("separation", 12); buildColumn.AddChild(slots);
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < _buildKinds.Length; i++)
         {
             int slot = i;
             var column = new VBoxContainer(); slots.AddChild(column);
@@ -74,6 +80,15 @@ public partial class BattleHud : Control
             _buildButtons[i].CustomMinimumSize = new(172, 62);
         }
         _build.Visible = false;
+
+        var power = Panel(new(1, 0), new(1, 1), new(-102, 101, -18, -394));
+        var powerColumn = new VBoxContainer(); powerColumn.AddThemeConstantOverride("separation", 8); power.AddChild(powerColumn);
+        Text(powerColumn, "ENERGÍA", 11, Visuals.Cyan).HorizontalAlignment = HorizontalAlignment.Center;
+        _power = new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Pass };
+        powerColumn.AddChild(_power);
+        _power.Draw += DrawPower;
+        _powerText = Text(powerColumn, "", 14, Colors.White);
+        _powerText.HorizontalAlignment = HorizontalAlignment.Center;
 
         _modal = Panel(new(.5f, .5f), new(.5f, .5f), new(-250, -165, 250, 165));
         var modalColumn = new VBoxContainer(); modalColumn.AddThemeConstantOverride("separation", 18); _modal.AddChild(modalColumn);
@@ -121,6 +136,41 @@ public partial class BattleHud : Control
         label.AddThemeFontSizeOverride("font_size", size); label.AddThemeColorOverride("font_color", color); parent.AddChild(label); return label;
     }
 
+    private void TrainButton(Node parent, UnitKind kind, string caption, string tooltip)
+    {
+        var button = Button(parent, caption, tooltip, () => Battle.Train(kind));
+        button.Icon = Thumbnail(kind);
+        button.IconAlignment = HorizontalAlignment.Center;
+        button.VerticalIconAlignment = VerticalAlignment.Top;
+        button.CustomMinimumSize = new(120, 98);
+    }
+
+    // Renders the unit once, in its own small 3D world, so each production button shows what it builds.
+    private Texture2D Thumbnail(UnitKind kind)
+    {
+        var viewport = new SubViewport { Size = new(96, 48), OwnWorld3D = true, TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa4X, RenderTargetUpdateMode = SubViewport.UpdateMode.Once };
+        AddChild(viewport);
+        var environment = new Godot.Environment { AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = new("8fa4ad"), AmbientLightEnergy = .6f };
+        viewport.AddChild(new WorldEnvironment { Environment = environment });
+        viewport.AddChild(new DirectionalLight3D { RotationDegrees = new(-50, 35, 0), LightEnergy = 1.2f });
+        var unit = Battle.SceneFor(kind).Instantiate<CombatEntity>();
+        viewport.AddChild(unit);
+        Aabb? bounds = null;
+        foreach (MeshInstance3D mesh in unit.GetNode("Body").FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var box = mesh.GlobalTransform * mesh.GetAabb();
+            bounds = bounds?.Merge(box) ?? box;
+        }
+        var center = bounds!.Value.GetCenter();
+        float radius = bounds.Value.Size.Length() / 2;
+        // Three-quarter view of the front (units face -Z), framed to the model's size.
+        var camera = new Camera3D { Fov = 30, KeepAspect = Camera3D.KeepAspectEnum.Width, Current = true };
+        viewport.AddChild(camera);
+        camera.Position = center + new Vector3(.9f, .55f, -1).Normalized() * radius / Mathf.Sin(Mathf.DegToRad(15)) * .9f;
+        camera.LookAt(center);
+        return viewport.GetTexture();
+    }
+
     private static Button Button(Node parent, string caption, string tooltip, System.Action pressed)
     {
         var button = new Button { Text = caption, TooltipText = tooltip, FocusMode = FocusModeEnum.None, CustomMinimumSize = new(120, 58), MouseDefaultCursorShape = CursorShape.PointingHand };
@@ -146,12 +196,14 @@ public partial class BattleHud : Control
         _resources.Text = $"◈ {Battle.Credits:N0} monedas   +{Battle.Income}/s   ·   Reservas {Battle.TotalReserve:N0}";
         _wave.Text = $"OLEADA {Battle.Wave + 1:00}   /   {Mathf.CeilToInt(Battle.NextWave):00}s";
         _selection.Text = Battle.Selection.Count == 1 ? Battle.Selection[0].DisplayName : $"{Battle.Selection.Count:00} UNIDADES SELECCIONADAS";
+        _trainButtons.Visible = Battle.HeadquartersSelected;
+        _trainHint.Visible = !_trainButtons.Visible;
         _queue.Text = Battle.Production.Count == 0 ? "COLA VACÍA  /  Producción disponible" : $"EN PRODUCCIÓN  /  {Battle.Production.Peek()} · {Battle.ProductionRemaining:0.0}s · {Battle.Production.Count}/8 en cola";
-        _status.Text = Battle.BuildMode ? (Battle.PlaceTruck?.BuildKind == UnitKind.Extractor ? "COLOCAR EXTRACTOR: haz clic en un depósito. Esc cancela." : "COLOCAR CENTRO DE MANDO: haz clic en el terreno. Esc cancela.") : Battle.Status;
+        _status.Text = Battle.BuildMode ? (Battle.PlaceTruck?.BuildKind == UnitKind.Extractor ? "COLOCAR EXTRACTOR: haz clic en un depósito. Esc cancela." : $"COLOCAR {Battlefield.BuildingName(Battle.PlaceTruck?.BuildKind ?? UnitKind.Headquarters)}: haz clic en el terreno. Esc cancela.") : Battle.Status;
         var truck = SelectedTruck();
         _build.Visible = truck != null && !Battle.Ended;
         if (truck != null)
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < _buildKinds.Length; i++)
             {
                 var kind = _buildKinds[i];
                 bool mine = truck.BuildKind == kind, ready = mine && truck.BuildReady;
@@ -159,13 +211,17 @@ public partial class BattleHud : Control
                 _ready[i].Modulate = new Color(1, 1, 1, ready ? 1 : 0);
                 _buildButtons[i].Disabled = truck.BuildKind != null && !mine;
                 _buildButtons[i].Text = ready ? $"{name}\nCOLOCAR" : mine ? $"{name}\nEN OBRAS · {truck.BuildRemaining:0.0} s"
-                    : $"{name}\n{Battlefield.Cost(kind)} · {Battlefield.BuildTime(kind):0} s";
+                    : $"{name}\n{Battlefield.Cost(kind)} · {Battlefield.BuildTime(kind):0} s\n"
+                      + (kind == UnitKind.PowerPlant ? $"ENERGÍA +{Battlefield.PowerPerPlant} %" : $"ENERGÍA {Battlefield.PowerUse(kind)} %");
             }
         _modal.Visible = Battle.Paused || Battle.Ended;
         _modalTitle.Text = Battle.Ended ? (Battle.Won ? "SECTOR ASEGURADO · VICTORIA" : "DERROTA") : "PAUSA TÁCTICA";
         _resume.Visible = !Battle.Ended;
         QueueRedraw();
         _map.QueueRedraw();
+        _powerText.Text = $"{Battle.PowerUsed + Battle.PowerReserved} %\nde {Battle.PowerCapacity} %";
+        _power.TooltipText = $"En uso: {Battle.PowerUsed} %\nReservada por obras: {Battle.PowerReserved} %\nLibre: {Mathf.Max(0, Battle.PowerFree)} %";
+        _power.QueueRedraw();
     }
 
     public override void _Input(InputEvent input)
@@ -187,7 +243,14 @@ public partial class BattleHud : Control
             DrawRect(new(point - new Vector2(19, 3), new(38, 5)), new("0a151d"));
             DrawRect(new(point - new Vector2(18, 2), new(36 * entity.Health / entity.MaxHealth, 3)), entity.Team == 0 ? Visuals.Cyan : Visuals.Red);
         }
-        if (Battle.Entities.Count(e => e.Team == 0 && e.Kind == UnitKind.Headquarters) > 1 && !Battle.Camera.IsPositionBehind(Battle.PlayerBase.Position))
+        foreach (var headquarters in Battle.Selection.Where(e => e.Kind == UnitKind.Headquarters && e.Alive && e.Rally != null))
+        {
+            var target = Battlefield.RallyTargetOf(headquarters);
+            Vector3 end = target?.Position ?? headquarters.Rally!.Value;
+            if (Battle.Camera.IsPositionBehind(headquarters.Position) || Battle.Camera.IsPositionBehind(end)) continue;
+            DrawDashedLine(Battle.Camera.UnprojectPosition(headquarters.Position), Battle.Camera.UnprojectPosition(end), new Color(target != null ? Visuals.Red : Visuals.Cyan, .7f), 2, 10);
+        }
+        if (Battle.Entities.Count(e => e.Team == 0 && e.Kind == UnitKind.Headquarters) > 1 &&!Battle.Camera.IsPositionBehind(Battle.PlayerBase.Position))
         {
             Vector2 main = Battle.Camera.UnprojectPosition(Battle.PlayerBase.Position + new Vector3(0, 7.5f, 0));
             var font = GetThemeDefaultFont();
@@ -200,6 +263,26 @@ public partial class BattleHud : Control
             var rect = new Rect2(Battle.DragStart, Battle.DragEnd - Battle.DragStart).Abs();
             DrawRect(rect, new Color(.28f, .9f, .83f, .10f)); DrawRect(rect, Visuals.Cyan, false, 1);
         }
+    }
+
+    // Vertical, segmented power gauge: solid for buildings standing, translucent for those under construction.
+    private void DrawPower()
+    {
+        var bar = new Rect2(new Vector2(_power.Size.X / 2 - 10, 0), new Vector2(20, _power.Size.Y));
+        _power.DrawRect(bar, new("0a161d"));
+        float used = Mathf.Min(1, Battle.PowerUsed / (float)Battle.PowerCapacity);
+        float total = Mathf.Min(1, (Battle.PowerUsed + Battle.PowerReserved) / (float)Battle.PowerCapacity);
+        Color color = total >= 1 ? Visuals.Red : total >= .8f ? new Color("ffcc83") : Visuals.Cyan;
+        Rect2 Fill(float share) => new(bar.Position.X, bar.End.Y - bar.Size.Y * share, bar.Size.X, bar.Size.Y * share);
+        _power.DrawRect(Fill(total), new Color(color, .35f));
+        _power.DrawRect(Fill(used), color);
+        int segments = Battle.PowerCapacity / 5;
+        for (int i = 1; i < segments; i++)
+        {
+            float y = bar.End.Y - bar.Size.Y * i / segments;
+            _power.DrawLine(new(bar.Position.X, y), new(bar.End.X, y), new("0a161d"), 2);
+        }
+        _power.DrawRect(bar, new("47616a"), false);
     }
 
     private void DrawMap()
@@ -215,7 +298,7 @@ public partial class BattleHud : Control
         foreach (var deposit in Battle.Deposits) _map.DrawCircle(ToMap(deposit), 3, Battle.DepositReserve[Battle.DepositIndex(deposit)] > 0 ? new("ffcc83") : new("4a4a4a"));
         foreach (var entity in Battle.Entities) _map.DrawCircle(ToMap(entity.Position), entity.IsBuilding ? 4 : 2, entity.Team == 0 ? Visuals.Cyan : Visuals.Red);
         var viewport = GetViewportRect().Size;
-        var corners = new[] { new Vector2(0, 86), new Vector2(viewport.X, 86), new Vector2(viewport.X, viewport.Y - 192), new Vector2(0, viewport.Y - 192) };
+        var corners = new[] { new Vector2(0, 86), new Vector2(viewport.X, 86), new Vector2(viewport.X, viewport.Y - 224), new Vector2(0, viewport.Y - 224) };
         for (int i = 0; i < 4; i++)
         {
             Vector2 a = ToMap(Battle.GroundPoint(corners[i])).Clamp(mapRect.Position, mapRect.End);
