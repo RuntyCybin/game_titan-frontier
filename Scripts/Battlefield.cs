@@ -16,7 +16,7 @@ public partial class Battlefield : Node3D
 	public Camera3D Camera = null!;
 	public CombatEntity PlayerBase = null!, EnemyBase = null!;
 	public BattleHud Hud = null!;
-	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000;
+	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800;
 	public int Credits = 4000, Wave;
 	public float[] DepositReserve = System.Array.Empty<float>();
 	public float NextWave = 55, ProductionRemaining;
@@ -75,11 +75,12 @@ public partial class Battlefield : Node3D
 	[Export] public PackedScene ArtilleryScene { get; set; } = null!;
 	[Export] public PackedScene HeadquartersScene { get; set; } = null!;
 	[Export] public PackedScene ExtractorScene { get; set; } = null!;
+	[Export] public PackedScene PowerPlantScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/PowerPlant.tscn");
 
 	public PackedScene SceneFor(UnitKind kind) => kind switch
 	{
 		UnitKind.Humvee => HumveeScene, UnitKind.Abrams => AbramsScene,
-		UnitKind.Artillery => ArtilleryScene, UnitKind.Puma => PumaScene, UnitKind.Leopard => LeopardScene, UnitKind.Truck => TruckScene, UnitKind.Headquarters => HeadquartersScene,
+		UnitKind.Artillery => ArtilleryScene, UnitKind.Puma => PumaScene, UnitKind.Leopard => LeopardScene, UnitKind.Truck => TruckScene, UnitKind.Headquarters => HeadquartersScene, UnitKind.PowerPlant => PowerPlantScene,
 		_ => ExtractorScene
 	};
 
@@ -169,8 +170,8 @@ public partial class Battlefield : Node3D
 		}
 		return gained;
 	}
-	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, _ => ExtractorCost };
-	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, _ => 10 };
+	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, _ => ExtractorCost };
+	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, _ => 10 };
 
 	public void Train(UnitKind kind)
 	{
@@ -210,14 +211,24 @@ public partial class Battlefield : Node3D
 		}
 	}
 
-	public static string BuildingName(UnitKind kind) => kind == UnitKind.Headquarters ? "CENTRO DE MANDO" : "EXTRACTOR";
+	public static string BuildingName(UnitKind kind) => kind switch { UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", _ => "EXTRACTOR" };
+
+	// Power, in percent: the player starts with 100 and every standing power plant adds 30. Every other
+	// building draws a share while it stands, and one under construction on a truck holds its share in reserve.
+	public const int BasePower = 100, PowerPerPlant = 30;
+	public int PowerCapacity => BasePower + Entities.Count(e => e.Team == 0 && e.Alive && e.Kind == UnitKind.PowerPlant) * PowerPerPlant;
+	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Extractor => 5, _ => 0 };
+	public int PowerUsed => Entities.Where(e => e.Team == 0 && e.Alive && e.IsBuilding).Sum(e => PowerUse(e.Kind));
+	public int PowerReserved => Entities.Where(e => e.Team == 0 && e.Alive && e.BuildKind != null).Sum(e => PowerUse(e.BuildKind!.Value));
+	public int PowerFree => PowerCapacity - PowerUsed - PowerReserved;
 
 	// Starts a building on an idle truck: pays up front, then counts down like a unit in production.
 	public bool StartConstruction(CombatEntity truck, UnitKind kind)
 	{
 		if (Ended || Paused || truck.Kind != UnitKind.Truck || !truck.Alive) return false;
-		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters) return false;
+		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant) return false;
 		if (truck.BuildKind != null) { Status = "Este Truck ya tiene una obra en curso."; return false; }
+		if (PowerUse(kind) > PowerFree) { Status = $"Energía insuficiente: {BuildingName(kind)} necesita {PowerUse(kind)} % y quedan {Mathf.Max(0, PowerFree)} %."; return false; }
 		if (Credits < Cost(kind)) { Status = "Monedas insuficientes."; return false; }
 		Credits -= Cost(kind);
 		truck.BuildKind = kind; truck.BuildRemaining = BuildTime(kind); truck.BuildReady = false;
@@ -257,7 +268,7 @@ public partial class Battlefield : Node3D
 		Spawn(kind, 0, spot);
 		PlaceTruck.BuildKind = null; PlaceTruck.BuildReady = false; PlaceTruck.BuildRemaining = 0;
 		PlaceTruck = null; BuildMode = false;
-		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : "Nuevo centro de mando operativo.";
+		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : "Nuevo centro de mando operativo.";
 		return true;
 	}
 
@@ -561,6 +572,7 @@ public partial class Battlefield : Node3D
 		try
 		{
 			if (Entities.Count != 10 || Income != BaseIncome + ExtractorRate) throw new Exception("Initial economy/entities");
+			if (PowerUsed != PowerUse(UnitKind.Headquarters) + PowerUse(UnitKind.Extractor) || PowerReserved != 0) throw new Exception("Initial power");
 			var editedTank = AbramsScene.Instantiate<CombatEntity>();
 			editedTank.MaxHealth = 333;
 			editedTank.Range = 17;
@@ -594,6 +606,14 @@ public partial class Battlefield : Node3D
 			truck.BuildKind = UnitKind.Extractor; truck.BuildReady = true;
 			if (BeginPlacement(truck) && PlaceBuilding(Deposits[1]) || Credits != before) throw new Exception("Duplicate extractor");
 			truck.BuildKind = null; truck.BuildReady = false; BuildMode = false; PlaceTruck = null;
+			var fillers = Enumerable.Range(0, 5).Select(i => Spawn(UnitKind.Headquarters, 0, new Vector3(i * 12, 0, MapSize / 2 - 10))).ToList();
+			int beforePower = Credits;
+			if (PowerUsed != PowerCapacity || StartConstruction(truck, UnitKind.Extractor) || Credits != beforePower || truck.BuildKind != null) throw new Exception("Power limit");
+			fillers.Add(Spawn(UnitKind.PowerPlant, 0, new Vector3(-24, 0, MapSize / 2 - 10)));
+			if (PowerCapacity != BasePower + PowerPerPlant || !StartConstruction(truck, UnitKind.Extractor) || PowerReserved != PowerUse(UnitKind.Extractor))
+				throw new Exception("Power plant capacity");
+			truck.BuildKind = null; truck.BuildRemaining = 0;
+			foreach (var filler in fillers) { Entities.Remove(filler); filler.QueueFree(); }
 			Entities.Remove(truck); truck.QueueFree();
 			var friendly = Entities.First(e => e.Team == 0 && e.Kind == UnitKind.Abrams);
 			var enemy = Spawn(UnitKind.Humvee, 1, friendly.Position + new Vector3(3, 0, 0));
