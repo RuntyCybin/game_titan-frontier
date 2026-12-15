@@ -16,7 +16,9 @@ public partial class Battlefield : Node3D
 	public Camera3D Camera = null!;
 	public CombatEntity PlayerBase = null!, EnemyBase = null!;
 	public BattleHud Hud = null!;
-	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5;
+	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5, DefenseTowerCost = 1200;
+	// Same reach as the Abrams (Range in DefenseTower.tscn); used to draw the range while placing a tower.
+	public const float DefenseTowerRange = 13;
 	public int Credits = 4000, Wave;
 	public float[] DepositReserve = System.Array.Empty<float>();
 	public float NextWave = 55, ProductionRemaining;
@@ -78,6 +80,7 @@ public partial class Battlefield : Node3D
 	[Export] public PackedScene ExtractorScene { get; set; } = null!;
 	[Export] public PackedScene PowerPlantScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/PowerPlant.tscn");
 	[Export] public PackedScene AirportScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/Airport.tscn");
+	[Export] public PackedScene DefenseTowerScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/DefenseTower.tscn");
 	[Export] public PackedScene F35Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F35.tscn");
 	[Export] public PackedScene F22Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F22.tscn");
 
@@ -85,7 +88,7 @@ public partial class Battlefield : Node3D
 	{
 		UnitKind.Humvee => HumveeScene, UnitKind.Abrams => AbramsScene,
 		UnitKind.Artillery => ArtilleryScene, UnitKind.Puma => PumaScene, UnitKind.Leopard => LeopardScene, UnitKind.Truck => TruckScene, UnitKind.Headquarters => HeadquartersScene, UnitKind.PowerPlant => PowerPlantScene,
-		UnitKind.Airport => AirportScene, UnitKind.F35 => F35Scene, UnitKind.F22 => F22Scene,
+		UnitKind.Airport => AirportScene, UnitKind.F35 => F35Scene, UnitKind.F22 => F22Scene, UnitKind.DefenseTower => DefenseTowerScene,
 		_ => ExtractorScene
 	};
 
@@ -153,7 +156,9 @@ public partial class Battlefield : Node3D
 			var ground = GroundPoint(GetViewport().GetMousePosition());
 			bool extractor = PlaceTruck?.BuildKind == UnitKind.Extractor;
 			var spot = extractor ? Deposits.OrderBy(p => p.DistanceSquaredTo(ground)).First() : new Vector3(ground.X, 0, ground.Z);
-			_buildPreview.Scale = extractor ? Vector3.One : Vector3.One * 1.9f;
+			// A tower shows its firing range while it is placed.
+			bool tower = PlaceTruck?.BuildKind == UnitKind.DefenseTower;
+			_buildPreview.Scale = extractor ? Vector3.One : tower ? Vector3.One * (DefenseTowerRange / 2.8f) : Vector3.One * 1.9f;
 			_buildPreview.Position = spot + new Vector3(0, .2f, 0);
 		}
 	}
@@ -176,7 +181,7 @@ public partial class Battlefield : Node3D
 		}
 		return gained;
 	}
-	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, UnitKind.Airport => AirportCost, UnitKind.F35 => 2500, UnitKind.F22 => 3500, _ => ExtractorCost };
+	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, UnitKind.Airport => AirportCost, UnitKind.F35 => 2500, UnitKind.F22 => 3500, UnitKind.DefenseTower => DefenseTowerCost, _ => ExtractorCost };
 	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, UnitKind.Airport => 15, UnitKind.F35 => 12, UnitKind.F22 => 15, _ => 10 };
 
 	public void Train(UnitKind kind)
@@ -261,7 +266,7 @@ public partial class Battlefield : Node3D
 	// building draws a share while it stands, and one under construction on a truck holds its share in reserve.
 	public const int BasePower = 100, PowerPerPlant = 30;
 	public int PowerCapacity => BasePower + Entities.Count(e => e.Team == 0 && e.Alive && e.Kind == UnitKind.PowerPlant) * PowerPerPlant;
-	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Airport => 10, UnitKind.Extractor => 5, _ => 0 };
+	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Airport => 10, UnitKind.Extractor => 5, UnitKind.DefenseTower => 5, _ => 0 };
 	public int PowerUsed => Entities.Where(e => e.Team == 0 && e.Alive && e.IsBuilding).Sum(e => PowerUse(e.Kind));
 	public int PowerReserved => Entities.Where(e => e.Team == 0 && e.Alive && e.BuildKind != null).Sum(e => PowerUse(e.BuildKind!.Value));
 	public int PowerFree => PowerCapacity - PowerUsed - PowerReserved;
@@ -270,7 +275,7 @@ public partial class Battlefield : Node3D
 	public bool StartConstruction(CombatEntity truck, UnitKind kind)
 	{
 		if (Ended || Paused || truck.Kind != UnitKind.Truck || !truck.Alive) return false;
-		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant && kind != UnitKind.Airport) return false;
+		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant && kind != UnitKind.Airport && kind != UnitKind.DefenseTower) return false;
 		if (truck.BuildKind != null) { Status = "Este Truck ya tiene una obra en curso."; return false; }
 		if (PowerUse(kind) > PowerFree) { Status = $"Energía insuficiente: {BuildingName(kind)} necesita {PowerUse(kind)} % y quedan {Mathf.Max(0, PowerFree)} %."; return false; }
 		if (Credits < Cost(kind)) { Status = "Monedas insuficientes."; return false; }
@@ -306,15 +311,19 @@ public partial class Battlefield : Node3D
 			spot = new(position.X, 0, position.Z);
 			if (Mathf.Abs(spot.X) > limit || Mathf.Abs(spot.Z) > limit) { Status = "Demasiado cerca del borde del mapa."; return false; }
 			if (PlaceTruck.Position.DistanceTo(spot) > 30) { Status = "Acerca el Truck a menos de 30 m del lugar."; return false; }
-			if (Entities.Any(e => e.Alive && e.IsBuilding && e.Position.DistanceTo(spot) < (kind == UnitKind.Airport || e.Kind == UnitKind.Airport ? 15 : 11))) { Status = "Hay otro edificio demasiado cerca."; return false; }
+			if (Entities.Any(e => e.Alive && e.IsBuilding && e.Position.DistanceTo(spot) < BuildingSpacing(kind, e.Kind))) { Status = "Hay otro edificio demasiado cerca."; return false; }
 			if (Deposits.Any(d => d.DistanceTo(spot) < (kind == UnitKind.Airport ? 10 : 7))) { Status = "No se puede construir sobre un depósito."; return false; }
 		}
 		Spawn(kind, 0, spot);
 		PlaceTruck.BuildKind = null; PlaceTruck.BuildReady = false; PlaceTruck.BuildRemaining = 0;
 		PlaceTruck = null; BuildMode = false;
-		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : kind == UnitKind.Airport ? $"Aeropuerto operativo: selecciónalo para fabricar cazas (máximo {AirportCapacity})." : "Nuevo centro de mando operativo.";
+		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : kind == UnitKind.DefenseTower ? "Torre defensora operativa: dispara sola a los enemigos a su alcance." : kind == UnitKind.Airport ? $"Aeropuerto operativo: selecciónalo para fabricar cazas (máximo {AirportCapacity})." : "Nuevo centro de mando operativo.";
 		return true;
 	}
+
+	// Minimum distance between two building centres: the airport needs room for its runway, a tower is small.
+	private static float BuildingSpacing(UnitKind a, UnitKind b) =>
+		a == UnitKind.Airport || b == UnitKind.Airport ? 15 : a == UnitKind.DefenseTower || b == UnitKind.DefenseTower ? 7 : 11;
 
 	private void LaunchWave()
 	{
@@ -682,6 +691,17 @@ public partial class Battlefield : Node3D
 			if (jet.Home != airport || jet.Pad != PadPosition(airport, 0) || AirportOccupancy(airport) != AirportCapacity) throw new Exception("Fighter roll-out");
 			airport.AirQueue.Clear(); Credits = creditsBeforeAir;
 			Entities.Remove(jet); jet.QueueFree(); Entities.Remove(airport); airport.QueueFree();
+			int creditsBeforeTower = Credits; Credits = 99999;
+			if (!StartConstruction(truck, UnitKind.DefenseTower) || Credits != 99999 - DefenseTowerCost) throw new Exception("Tower construction");
+			truck.BuildRemaining = 0; truck.BuildReady = true;
+			var towerSpot = truck.Position + new Vector3(0, 0, 10);
+			if (!BeginPlacement(truck) || !PlaceBuilding(towerSpot)) throw new Exception($"Tower placement: {Status}");
+			var tower = Entities.Last(e => e.Kind == UnitKind.DefenseTower);
+			var abramsTemplate = AbramsScene.Instantiate<CombatEntity>();
+			bool towerStats = tower.IsBuilding && tower.Range == abramsTemplate.Range && tower.Range == DefenseTowerRange && tower.Damage > 0;
+			abramsTemplate.Free();
+			if (!towerStats) throw new Exception("Tower stats");
+			Entities.Remove(tower); tower.QueueFree(); Credits = creditsBeforeTower;
 			Entities.Remove(truck); truck.QueueFree();
 			var friendly = Entities.First(e => e.Team == 0 && e.Kind == UnitKind.Abrams);
 			var enemy = Spawn(UnitKind.Humvee, 1, friendly.Position + new Vector3(3, 0, 0));

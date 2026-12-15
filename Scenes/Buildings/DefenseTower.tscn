@@ -1,0 +1,179 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/CombatEntity.cs" id="1_tower"]
+
+[sub_resource type="StandardMaterial3D" id="Material_foundation"]
+albedo_color = Color(0.09019608, 0.12941177, 0.16862746, 1)
+roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="Mesh_foundation"]
+top_radius = 2.1
+bottom_radius = 2.3
+height = 0.4
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_armor"]
+albedo_color = Color(0.20392157, 0.29411766, 0.34509805, 1)
+roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="Mesh_column"]
+top_radius = 1.0
+bottom_radius = 1.45
+height = 2.4
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_accent"]
+albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
+roughness = 0.78
+emission_enabled = true
+emission = Color(0.28235295, 0.89411765, 0.8352941, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="TorusMesh" id="Mesh_collar"]
+inner_radius = 1.0
+outer_radius = 1.2
+rings = 24
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="Material_upper"]
+albedo_color = Color(0.24, 0.34, 0.39, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Mesh_turret"]
+size = Vector3(1.7, 0.8, 1.9)
+
+[sub_resource type="BoxMesh" id="Mesh_mantlet"]
+size = Vector3(1.1, 0.55, 0.35)
+
+[sub_resource type="CylinderMesh" id="Mesh_barrel"]
+top_radius = 0.09
+bottom_radius = 0.11
+height = 1.8
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_sensor"]
+size = Vector3(0.9, 0.08, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_buttress"]
+size = Vector3(0.35, 1.2, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Material_selection"]
+albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
+roughness = 0.78
+emission_enabled = true
+emission = Color(0.28235295, 0.89411765, 0.8352941, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="TorusMesh" id="Mesh_selection"]
+inner_radius = 2.295
+outer_radius = 2.405
+rings = 32
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_range"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 0.24)
+
+[sub_resource type="TorusMesh" id="Mesh_range"]
+inner_radius = 12.955
+outer_radius = 13.045
+rings = 128
+ring_segments = 6
+
+[node name="DefenseTower" type="Node3D"]
+script = ExtResource("1_tower")
+Kind = 12
+MaxHealth = 900
+Speed = 0
+Range = 13
+Damage = 30
+FireInterval = 1.1
+Radius = 2
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Foundation" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("Material_foundation")
+mesh = SubResource("Mesh_foundation")
+
+[node name="Column" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_column")
+metadata/team_role = "armor"
+
+[node name="ButtressA" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.95, 0)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_buttress")
+metadata/team_role = "armor"
+
+[node name="ButtressB" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.95, 0)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_buttress")
+metadata/team_role = "armor"
+
+[node name="ButtressC" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.95, 1.35)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_buttress")
+metadata/team_role = "armor"
+
+[node name="ButtressD" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.95, -1.35)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_buttress")
+metadata/team_role = "armor"
+
+[node name="Collar" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_collar")
+metadata/team_role = "accent"
+
+[node name="Turret" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
+
+[node name="Housing" type="MeshInstance3D" parent="Body/Turret"]
+material_override = SubResource("Material_upper")
+mesh = SubResource("Mesh_turret")
+metadata/team_role = "turret"
+
+[node name="Mantlet" type="MeshInstance3D" parent="Body/Turret"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.05)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_mantlet")
+metadata/team_role = "armor"
+
+[node name="BarrelLeft" type="MeshInstance3D" parent="Body/Turret"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.28, 0, -1.9)
+material_override = SubResource("Material_foundation")
+mesh = SubResource("Mesh_barrel")
+
+[node name="BarrelRight" type="MeshInstance3D" parent="Body/Turret"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.28, 0, -1.9)
+material_override = SubResource("Material_foundation")
+mesh = SubResource("Mesh_barrel")
+
+[node name="Sensor" type="MeshInstance3D" parent="Body/Turret"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.4)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_sensor")
+metadata/team_role = "accent"
+
+[node name="SelectionRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+visible = false
+material_override = SubResource("Material_selection")
+mesh = SubResource("Mesh_selection")
+
+[node name="AttackRange" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0, 0.1, 0)
+visible = false
+material_override = SubResource("Material_range")
+cast_shadow = 0
+mesh = SubResource("Mesh_range")

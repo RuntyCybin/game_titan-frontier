@@ -15,9 +15,9 @@ public partial class BattleHud : Control
     private PanelContainer _build = null!;
     private Label _buildHint = null!, _trainHint = null!;
     private HBoxContainer _trainButtons = null!, _airButtons = null!;
-    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters, UnitKind.PowerPlant, UnitKind.Airport };
-    private readonly Label[] _ready = new Label[4];
-    private readonly Button[] _buildButtons = new Button[4];
+    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters, UnitKind.PowerPlant, UnitKind.Airport, UnitKind.DefenseTower };
+    private readonly Label[] _ready = new Label[5];
+    private readonly Button[] _buildButtons = new Button[5];
     private readonly Color _muted = new("93a7b3");
 
     public override void _Ready()
@@ -70,7 +70,7 @@ public partial class BattleHud : Control
         _status.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _status.CustomMinimumSize = new(490, 36);
 
-        _build = Panel(new(1, 1), new(1, 1), new(-766, -378, -18, -234));
+        _build = Panel(new(1, 1), new(1, 1), new(-956, -378, -18, -234));
         var buildColumn = new VBoxContainer(); _build.AddChild(buildColumn);
         _buildHint = Text(buildColumn, "CONSTRUCCIÓN / TRUCK", 12, Visuals.Cyan);
         var slots = new HBoxContainer(); slots.AddThemeConstantOverride("separation", 12); buildColumn.AddChild(slots);

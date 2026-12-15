@@ -2,7 +2,7 @@ using Godot;
 
 namespace Cybin;
 
-public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant, Airport, F35, F22 }
+public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant, Airport, F35, F22, DefenseTower }
 
 [Tool]
 public partial class CombatEntity : Node3D
@@ -41,17 +41,18 @@ public partial class CombatEntity : Node3D
 	public CombatEntity? Home;
 	public Vector3 Pad;
 	public const float FlightAltitude = 8;
-	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant || Kind == UnitKind.Airport;
+	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant || Kind == UnitKind.Airport || Kind == UnitKind.DefenseTower;
 	public bool IsAircraft => Kind == UnitKind.F35 || Kind == UnitKind.F22;
 	public bool Alive => Health > 0 && !IsQueuedForDeletion();
 	public bool HomeAlive => Home != null && IsInstanceValid(Home) && Home.Alive;
 	// Where the unit is drawn: aircraft fly above their ground position.
 	public Vector3 VisualCenter => IsAircraft && _body != null ? Position + Vector3.Up * _body.Position.Y : Position;
 	public string DisplayName => NameOf(Kind);
-	public static string NameOf(UnitKind kind) => kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", UnitKind.Airport => "AEROPUERTO", UnitKind.F35 => "F-35", UnitKind.F22 => "F-22", _ => "EXTRACTOR" };
+	public static string NameOf(UnitKind kind) => kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", UnitKind.Airport => "AEROPUERTO", UnitKind.F35 => "F-35", UnitKind.F22 => "F-22", UnitKind.DefenseTower => "TORRE DEFENSORA", _ => "EXTRACTOR" };
 	private MeshInstance3D _ring = null!;
 	private MeshInstance3D? _rangeRing;
 	private Node3D _body = null!;
+	private Node3D? _turret;
 	private float _cooldown;
 
 	public override void _Ready()
@@ -59,6 +60,7 @@ public partial class CombatEntity : Node3D
 		_body = GetNode<Node3D>("Body");
 		_ring = GetNode<MeshInstance3D>("SelectionRing");
 		_rangeRing = GetNodeOrNull<MeshInstance3D>("AttackRange");
+		_turret = GetNodeOrNull<Node3D>("Body/Turret");
 		// Each instance owns its indicator resources: changing one unit cannot resize another.
 		_ring.Mesh = (Mesh)_ring.Mesh.Duplicate();
 		_ring.MaterialOverride = (Material)_ring.MaterialOverride.Duplicate();
@@ -97,12 +99,12 @@ public partial class CombatEntity : Node3D
 			_previewRadius = Radius;
 		}
 		_ring.Visible = !Engine.IsEditorHint() && Selected;
-		if (_rangeRing != null) _rangeRing.Visible = !IsBuilding && (Engine.IsEditorHint() ? PreviewAttackRange : Selected);
+		if (_rangeRing != null) _rangeRing.Visible = (!IsBuilding || Damage > 0) && (Engine.IsEditorHint() ? PreviewAttackRange : Selected);
 		if (_previewTeam == Team) return;
 		_previewTeam = Team;
 		Color accent = Team == 0 ? Visuals.Cyan : Visuals.Red;
 		Color armor = Team == 0 ? new Color("344b58") : new Color("65443f");
-		foreach (Node child in _body.GetChildren())
+		foreach (Node child in _body.FindChildren("*", "MeshInstance3D", true, false))
 		{
 			if (child is not MeshInstance3D mesh || !mesh.HasMeta("team_role") || mesh.MaterialOverride is not StandardMaterial3D original) continue;
 			var material = (StandardMaterial3D)original.Duplicate();
@@ -172,8 +174,13 @@ public partial class CombatEntity : Node3D
 
 	private void Face(Vector3 point, float dt)
 	{
-		if (IsBuilding) return;
 		var dir = point - Position;
+		// A building stays put; only its turret, if it has one, swings to the target.
+		if (IsBuilding)
+		{
+			if (_turret != null) _turret.Rotation = new(0, Mathf.LerpAngle(_turret.Rotation.Y, Mathf.Atan2(-dir.X, -dir.Z), dt * 6), 0);
+			return;
+		}
 		_body.Rotation = new(0, Mathf.LerpAngle(_body.Rotation.Y, Mathf.Atan2(-dir.X, -dir.Z), dt * 8), 0);
 	}
 
