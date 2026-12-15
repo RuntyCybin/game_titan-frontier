@@ -2,7 +2,7 @@ using Godot;
 
 namespace Cybin;
 
-public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant }
+public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant, Airport, F35, F22 }
 
 [Tool]
 public partial class CombatEntity : Node3D
@@ -34,9 +34,21 @@ public partial class CombatEntity : Node3D
 	// Headquarters rally: where new vehicles drive after rolling out, or the enemy they go to attack.
 	public Vector3? Rally;
 	public CombatEntity? RallyTarget;
-	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant;
+	// Airport: fighters waiting to be built (paid up front) and the countdown of the first one.
+	public readonly System.Collections.Generic.Queue<UnitKind> AirQueue = new();
+	public float AirRemaining;
+	// Fighter: the airport it belongs to and its parking spot there.
+	public CombatEntity? Home;
+	public Vector3 Pad;
+	public const float FlightAltitude = 8;
+	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant || Kind == UnitKind.Airport;
+	public bool IsAircraft => Kind == UnitKind.F35 || Kind == UnitKind.F22;
 	public bool Alive => Health > 0 && !IsQueuedForDeletion();
-	public string DisplayName => Kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", _ => "EXTRACTOR" };
+	public bool HomeAlive => Home != null && IsInstanceValid(Home) && Home.Alive;
+	// Where the unit is drawn: aircraft fly above their ground position.
+	public Vector3 VisualCenter => IsAircraft && _body != null ? Position + Vector3.Up * _body.Position.Y : Position;
+	public string DisplayName => NameOf(Kind);
+	public static string NameOf(UnitKind kind) => kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", UnitKind.Airport => "AEROPUERTO", UnitKind.F35 => "F-35", UnitKind.F22 => "F-22", _ => "EXTRACTOR" };
 	private MeshInstance3D _ring = null!;
 	private MeshInstance3D? _rangeRing;
 	private Node3D _body = null!;
@@ -114,7 +126,13 @@ public partial class CombatEntity : Node3D
 		if (_rangeRing != null) _rangeRing.Visible = Selected && Damage > 0;
 		_cooldown -= dt;
 		if (!IsBuilding) ResolveOverlaps(dt);
-		if (Target != null && !Target.Alive) Target = null;
+		if (Target != null && !Target.Alive)
+		{
+			Target = null;
+			// Fighters head back to their parking spot once their target is destroyed.
+			if (IsAircraft && HomeAlive) { Destination = Pad; Moving = true; AttackMove = false; Follow = null; }
+		}
+		if (IsAircraft) Fly(dt);
 		if (Target == null && Damage > 0 && (!Moving || AttackMove || IsBuilding)) Target = Battle.NearestEnemy(this, Range);
 		if (Target != null)
 		{
@@ -144,6 +162,14 @@ public partial class CombatEntity : Node3D
 		}
 	}
 
+	// Parked on its airport spot a fighter sits on the apron facing the runway; otherwise it climbs to cruise altitude.
+	private void Fly(float dt)
+	{
+		bool parked = HomeAlive && !Moving && Target == null && Position.DistanceTo(Pad) < 1;
+		_body.Position = new(0, Mathf.MoveToward(_body.Position.Y, parked ? 0 : FlightAltitude, dt * 5), 0);
+		if (parked) Face(Position + Vector3.Forward, dt);
+	}
+
 	private void Face(Vector3 point, float dt)
 	{
 		if (IsBuilding) return;
@@ -157,7 +183,7 @@ public partial class CombatEntity : Node3D
 		Vector3 separation = Vector3.Zero;
 		foreach (var other in Battle.Entities)
 		{
-			if (other == this || !other.Alive) continue;
+			if (other == this || !other.Alive || other.IsAircraft != IsAircraft) continue;
 			Vector3 away = Position - other.Position;
 			float distance = away.Length();
 			float gap = Radius + other.Radius + .25f;
@@ -179,7 +205,7 @@ public partial class CombatEntity : Node3D
 	{
 		foreach (var other in Battle.Entities)
 		{
-			if (other == this || !other.Alive) continue;
+			if (other == this || !other.Alive || other.IsAircraft != IsAircraft) continue;
 			Vector3 away = Position - other.Position; away.Y = 0;
 			float distance = away.Length(), gap = Radius + other.Radius;
 			if (distance >= gap) continue;

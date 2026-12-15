@@ -1,0 +1,199 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/CombatEntity.cs" id="1_airport"]
+
+[sub_resource type="StandardMaterial3D" id="Material_foundation"]
+albedo_color = Color(0.09019608, 0.12941177, 0.16862746, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Mesh_foundation"]
+size = Vector3(13.4, 0.3, 10)
+
+[sub_resource type="StandardMaterial3D" id="Material_runway"]
+albedo_color = Color(0.16, 0.18, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_runway"]
+size = Vector3(12.6, 0.05, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_marking"]
+albedo_color = Color(0.85, 0.87, 0.85, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_centerline"]
+size = Vector3(1.0, 0.02, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Material_pad"]
+albedo_color = Color(0.22, 0.27, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_pad"]
+size = Vector3(2.1, 0.03, 3.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_armor"]
+albedo_color = Color(0.20392157, 0.29411766, 0.34509805, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Mesh_hangar"]
+size = Vector3(5.0, 1.4, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_upper"]
+albedo_color = Color(0.24, 0.34, 0.39, 1)
+roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="Mesh_tower"]
+top_radius = 0.4
+bottom_radius = 0.55
+height = 3.0
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Material_glass"]
+albedo_color = Color(0.12, 0.2, 0.24, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_cab"]
+size = Vector3(1.4, 0.7, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_accent"]
+albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
+roughness = 0.78
+emission_enabled = true
+emission = Color(0.28235295, 0.89411765, 0.8352941, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="Mesh_cab_roof"]
+size = Vector3(1.5, 0.08, 1.5)
+
+[sub_resource type="BoxMesh" id="Mesh_runway_light"]
+size = Vector3(0.2, 0.1, 2.4)
+
+[sub_resource type="BoxMesh" id="Mesh_hangar_strip"]
+size = Vector3(4.6, 0.12, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Material_selection"]
+albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
+roughness = 0.78
+emission_enabled = true
+emission = Color(0.28235295, 0.89411765, 0.8352941, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="TorusMesh" id="Mesh_selection"]
+inner_radius = 6.795
+outer_radius = 6.905
+rings = 48
+ring_segments = 8
+
+[node name="Airport" type="Node3D"]
+script = ExtResource("1_airport")
+Kind = 9
+MaxHealth = 900
+Speed = 0
+Range = 0.1
+Damage = 0
+FireInterval = 1
+Radius = 6.5
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Foundation" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.15, 0)
+material_override = SubResource("Material_foundation")
+mesh = SubResource("Mesh_foundation")
+
+[node name="Runway" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.33, -3.3)
+material_override = SubResource("Material_runway")
+mesh = SubResource("Mesh_runway")
+
+[node name="Centerline0" type="MeshInstance3D" parent="Body"]
+position = Vector3(-4.5, 0.37, -3.3)
+material_override = SubResource("Material_marking")
+mesh = SubResource("Mesh_centerline")
+
+[node name="Centerline1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-1.5, 0.37, -3.3)
+material_override = SubResource("Material_marking")
+mesh = SubResource("Mesh_centerline")
+
+[node name="Centerline2" type="MeshInstance3D" parent="Body"]
+position = Vector3(1.5, 0.37, -3.3)
+material_override = SubResource("Material_marking")
+mesh = SubResource("Mesh_centerline")
+
+[node name="Centerline3" type="MeshInstance3D" parent="Body"]
+position = Vector3(4.5, 0.37, -3.3)
+material_override = SubResource("Material_marking")
+mesh = SubResource("Mesh_centerline")
+
+[node name="RunwayLightWest" type="MeshInstance3D" parent="Body"]
+position = Vector3(-6.2, 0.38, -3.3)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_runway_light")
+metadata/team_role = "accent"
+
+[node name="RunwayLightEast" type="MeshInstance3D" parent="Body"]
+position = Vector3(6.2, 0.38, -3.3)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_runway_light")
+metadata/team_role = "accent"
+
+[node name="Pad0" type="MeshInstance3D" parent="Body"]
+position = Vector3(-4.8, 0.32, 0.2)
+material_override = SubResource("Material_pad")
+mesh = SubResource("Mesh_pad")
+
+[node name="Pad1" type="MeshInstance3D" parent="Body"]
+position = Vector3(-2.4, 0.32, 0.2)
+material_override = SubResource("Material_pad")
+mesh = SubResource("Mesh_pad")
+
+[node name="Pad2" type="MeshInstance3D" parent="Body"]
+position = Vector3(0, 0.32, 0.2)
+material_override = SubResource("Material_pad")
+mesh = SubResource("Mesh_pad")
+
+[node name="Pad3" type="MeshInstance3D" parent="Body"]
+position = Vector3(2.4, 0.32, 0.2)
+material_override = SubResource("Material_pad")
+mesh = SubResource("Mesh_pad")
+
+[node name="Pad4" type="MeshInstance3D" parent="Body"]
+position = Vector3(4.8, 0.32, 0.2)
+material_override = SubResource("Material_pad")
+mesh = SubResource("Mesh_pad")
+
+[node name="Hangar" type="MeshInstance3D" parent="Body"]
+position = Vector3(-3.4, 1.0, 3.9)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_hangar")
+metadata/team_role = "armor"
+
+[node name="HangarStrip" type="MeshInstance3D" parent="Body"]
+position = Vector3(-3.4, 1.45, 2.99)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_hangar_strip")
+metadata/team_role = "accent"
+
+[node name="Tower" type="MeshInstance3D" parent="Body"]
+position = Vector3(4.6, 1.8, 3.9)
+material_override = SubResource("Material_upper")
+mesh = SubResource("Mesh_tower")
+metadata/team_role = "upper"
+
+[node name="TowerCab" type="MeshInstance3D" parent="Body"]
+position = Vector3(4.6, 3.6, 3.9)
+material_override = SubResource("Material_glass")
+mesh = SubResource("Mesh_cab")
+
+[node name="TowerRoof" type="MeshInstance3D" parent="Body"]
+position = Vector3(4.6, 4.0, 3.9)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_cab_roof")
+metadata/team_role = "accent"
+
+[node name="SelectionRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+visible = false
+material_override = SubResource("Material_selection")
+mesh = SubResource("Mesh_selection")

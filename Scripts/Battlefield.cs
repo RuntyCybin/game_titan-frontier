@@ -16,7 +16,7 @@ public partial class Battlefield : Node3D
 	public Camera3D Camera = null!;
 	public CombatEntity PlayerBase = null!, EnemyBase = null!;
 	public BattleHud Hud = null!;
-	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800;
+	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5;
 	public int Credits = 4000, Wave;
 	public float[] DepositReserve = System.Array.Empty<float>();
 	public float NextWave = 55, ProductionRemaining;
@@ -29,6 +29,7 @@ public partial class Battlefield : Node3D
 	public bool Paused => GetTree().Paused;
 	// Vehicle production is offered only while one of the player's headquarters is selected.
 	public bool HeadquartersSelected => Selection.Any(e => e.Team == 0 && e.Kind == UnitKind.Headquarters && e.Alive);
+	public CombatEntity? SelectedAirport => Selection.FirstOrDefault(e => e.Team == 0 && e.Kind == UnitKind.Airport && e.Alive);
 	private Node3D _cameraRig = null!;
 	private bool _rotating;
 	private float _zoom = 50, _incomeTime;
@@ -76,11 +77,15 @@ public partial class Battlefield : Node3D
 	[Export] public PackedScene HeadquartersScene { get; set; } = null!;
 	[Export] public PackedScene ExtractorScene { get; set; } = null!;
 	[Export] public PackedScene PowerPlantScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/PowerPlant.tscn");
+	[Export] public PackedScene AirportScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/Airport.tscn");
+	[Export] public PackedScene F35Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F35.tscn");
+	[Export] public PackedScene F22Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F22.tscn");
 
 	public PackedScene SceneFor(UnitKind kind) => kind switch
 	{
 		UnitKind.Humvee => HumveeScene, UnitKind.Abrams => AbramsScene,
 		UnitKind.Artillery => ArtilleryScene, UnitKind.Puma => PumaScene, UnitKind.Leopard => LeopardScene, UnitKind.Truck => TruckScene, UnitKind.Headquarters => HeadquartersScene, UnitKind.PowerPlant => PowerPlantScene,
+		UnitKind.Airport => AirportScene, UnitKind.F35 => F35Scene, UnitKind.F22 => F22Scene,
 		_ => ExtractorScene
 	};
 
@@ -139,6 +144,7 @@ public partial class Battlefield : Node3D
 		NextWave -= dt;
 		if (NextWave <= 0) LaunchWave();
 		TickConstruction(dt);
+		TickAirports(dt);
 		UpdateRallyMarker();
 		if (BuildMode &&(PlaceTruck == null || !IsInstanceValid(PlaceTruck) || !PlaceTruck.Alive)) { BuildMode = false; PlaceTruck = null; }
 		_buildPreview.Visible = BuildMode;
@@ -170,8 +176,8 @@ public partial class Battlefield : Node3D
 		}
 		return gained;
 	}
-	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, _ => ExtractorCost };
-	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, _ => 10 };
+	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, UnitKind.Airport => AirportCost, UnitKind.F35 => 2500, UnitKind.F22 => 3500, _ => ExtractorCost };
+	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, UnitKind.Airport => 15, UnitKind.F35 => 12, UnitKind.F22 => 15, _ => 10 };
 
 	public void Train(UnitKind kind)
 	{
@@ -182,6 +188,44 @@ public partial class Battlefield : Node3D
 		Credits -= Cost(kind);
 		if (Production.Count == 0) ProductionRemaining = BuildTime(kind);
 		Production.Enqueue(kind); Status = "Fabricación iniciada.";
+	}
+
+	// Fighters based at an airport, counting the ones it is still building: it has room for AirportCapacity.
+	public int AirportOccupancy(CombatEntity airport) =>
+		Entities.Count(e => e.Alive && e.IsAircraft && e.Home == airport) + airport.AirQueue.Count;
+
+	public void TrainAircraft(CombatEntity airport, UnitKind kind)
+	{
+		if (Ended || Paused || !airport.Alive || airport.Kind != UnitKind.Airport) return;
+		if (AirportOccupancy(airport) >= AirportCapacity) { Status = $"Aeropuerto completo: máximo {AirportCapacity} cazas."; return; }
+		if (Credits < Cost(kind)) { Status = "Monedas insuficientes."; return; }
+		Credits -= Cost(kind);
+		if (airport.AirQueue.Count == 0) airport.AirRemaining = BuildTime(kind);
+		airport.AirQueue.Enqueue(kind); Status = "Fabricación de caza iniciada.";
+	}
+
+	public static Vector3 PadPosition(CombatEntity airport, int index) => airport.Position + new Vector3(-4.8f + 2.4f * index, 0, .2f);
+
+	private void TickAirports(float dt)
+	{
+		foreach (var airport in Entities.Where(e => e.Team == 0 && e.Kind == UnitKind.Airport && e.Alive && e.AirQueue.Count > 0).ToList())
+		{
+			airport.AirRemaining -= dt;
+			if (airport.AirRemaining > 0) continue;
+			var fighter = RollOutFighter(airport, airport.AirQueue.Dequeue());
+			airport.AirRemaining = airport.AirQueue.Count > 0 ? BuildTime(airport.AirQueue.Peek()) : 0;
+			Status = fighter.DisplayName + " listo en el aeropuerto.";
+		}
+	}
+
+	// A new fighter appears parked on the first free spot of its airport.
+	private CombatEntity RollOutFighter(CombatEntity airport, UnitKind kind)
+	{
+		var taken = Entities.Where(e => e.Alive && e.IsAircraft && e.Home == airport).Select(e => e.Pad).ToList();
+		int index = Enumerable.Range(0, AirportCapacity).First(i => !taken.Contains(PadPosition(airport, i)));
+		var fighter = Spawn(kind, 0, PadPosition(airport, index));
+		fighter.Home = airport; fighter.Pad = fighter.Position; fighter.Destination = fighter.Position;
+		return fighter;
 	}
 
 	private readonly Dictionary<CombatEntity, Tween> _doorTweens = new();
@@ -211,13 +255,13 @@ public partial class Battlefield : Node3D
 		}
 	}
 
-	public static string BuildingName(UnitKind kind) => kind switch { UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", _ => "EXTRACTOR" };
+	public static string BuildingName(UnitKind kind) => CombatEntity.NameOf(kind);
 
 	// Power, in percent: the player starts with 100 and every standing power plant adds 30. Every other
 	// building draws a share while it stands, and one under construction on a truck holds its share in reserve.
 	public const int BasePower = 100, PowerPerPlant = 30;
 	public int PowerCapacity => BasePower + Entities.Count(e => e.Team == 0 && e.Alive && e.Kind == UnitKind.PowerPlant) * PowerPerPlant;
-	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Extractor => 5, _ => 0 };
+	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Airport => 10, UnitKind.Extractor => 5, _ => 0 };
 	public int PowerUsed => Entities.Where(e => e.Team == 0 && e.Alive && e.IsBuilding).Sum(e => PowerUse(e.Kind));
 	public int PowerReserved => Entities.Where(e => e.Team == 0 && e.Alive && e.BuildKind != null).Sum(e => PowerUse(e.BuildKind!.Value));
 	public int PowerFree => PowerCapacity - PowerUsed - PowerReserved;
@@ -226,7 +270,7 @@ public partial class Battlefield : Node3D
 	public bool StartConstruction(CombatEntity truck, UnitKind kind)
 	{
 		if (Ended || Paused || truck.Kind != UnitKind.Truck || !truck.Alive) return false;
-		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant) return false;
+		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant && kind != UnitKind.Airport) return false;
 		if (truck.BuildKind != null) { Status = "Este Truck ya tiene una obra en curso."; return false; }
 		if (PowerUse(kind) > PowerFree) { Status = $"Energía insuficiente: {BuildingName(kind)} necesita {PowerUse(kind)} % y quedan {Mathf.Max(0, PowerFree)} %."; return false; }
 		if (Credits < Cost(kind)) { Status = "Monedas insuficientes."; return false; }
@@ -262,13 +306,13 @@ public partial class Battlefield : Node3D
 			spot = new(position.X, 0, position.Z);
 			if (Mathf.Abs(spot.X) > limit || Mathf.Abs(spot.Z) > limit) { Status = "Demasiado cerca del borde del mapa."; return false; }
 			if (PlaceTruck.Position.DistanceTo(spot) > 30) { Status = "Acerca el Truck a menos de 30 m del lugar."; return false; }
-			if (Entities.Any(e => e.Alive && e.IsBuilding && e.Position.DistanceTo(spot) < 11)) { Status = "Hay otro edificio demasiado cerca."; return false; }
-			if (Deposits.Any(d => d.DistanceTo(spot) < 7)) { Status = "No se puede construir sobre un depósito."; return false; }
+			if (Entities.Any(e => e.Alive && e.IsBuilding && e.Position.DistanceTo(spot) < (kind == UnitKind.Airport || e.Kind == UnitKind.Airport ? 15 : 11))) { Status = "Hay otro edificio demasiado cerca."; return false; }
+			if (Deposits.Any(d => d.DistanceTo(spot) < (kind == UnitKind.Airport ? 10 : 7))) { Status = "No se puede construir sobre un depósito."; return false; }
 		}
 		Spawn(kind, 0, spot);
 		PlaceTruck.BuildKind = null; PlaceTruck.BuildReady = false; PlaceTruck.BuildRemaining = 0;
 		PlaceTruck = null; BuildMode = false;
-		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : "Nuevo centro de mando operativo.";
+		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : kind == UnitKind.Airport ? $"Aeropuerto operativo: selecciónalo para fabricar cazas (máximo {AirportCapacity})." : "Nuevo centro de mando operativo.";
 		return true;
 	}
 
@@ -289,9 +333,9 @@ public partial class Battlefield : Node3D
 
 	public void Shoot(CombatEntity source, CombatEntity target)
 	{
-		Vector3 start = source.Position + new Vector3(0, source.IsBuilding ? 3 : 1.5f, 0);
+		Vector3 start = source.VisualCenter + new Vector3(0, source.IsBuilding ? 3 : source.IsAircraft ? .5f : 1.5f, 0);
 		Vector3 impactSide = (source.Position - target.Position).Normalized();
-		Vector3 end = target.Position + new Vector3(0, target.IsBuilding ? 1.8f : 1.1f, 0) + impactSide * target.Radius;
+		Vector3 end = target.VisualCenter + new Vector3(0, target.IsBuilding ? 1.8f : target.IsAircraft ? .5f : 1.1f, 0) + impactSide * target.Radius;
 		var trace = Visuals.Box(this, new(source.Kind == UnitKind.Artillery ? .16f : .07f, .07f, start.DistanceTo(end)), (start + end) / 2, source.Team == 0 ? Visuals.Cyan : Visuals.Red, true);
 		if (start.DistanceTo(end) > .01f) trace.LookAt(end);
 		var tween = CreateTween(); tween.TweenInterval(.09); tween.TweenCallback(Callable.From(trace.QueueFree));
@@ -320,7 +364,7 @@ public partial class Battlefield : Node3D
 	{
 		_pixelDestructionScene ??= GD.Load<PackedScene>("res://Scenes/Effects/PixelDestruction.tscn");
 		var explosion = _pixelDestructionScene.Instantiate<PixelImpact>();
-		explosion.Position = entity.Position + Vector3.Up * (entity.IsBuilding ? 1.8f : 1.0f);
+		explosion.Position = entity.VisualCenter + Vector3.Up * (entity.IsBuilding ? 1.8f : 1.0f);
 		if (entity.IsBuilding)
 		{
 			explosion.Amount = 72;
@@ -502,9 +546,12 @@ public partial class Battlefield : Node3D
 		if (rect.Size.Length() < 8)
 		{
 			var point = GroundPoint(DragEnd);
-			chosen = Entities.Where(e => e.Team == 0 && e.Position.DistanceTo(point) < e.Radius + 1).OrderBy(e => e.Position.DistanceSquaredTo(point)).Take(1);
+			// Fighters are picked where they are drawn, which is above their ground position while flying.
+			var fighter = Entities.Where(e => e.Team == 0 && e.IsAircraft && !Camera.IsPositionBehind(e.VisualCenter) && Camera.UnprojectPosition(e.VisualCenter).DistanceTo(DragEnd) < 28)
+				.OrderBy(e => Camera.UnprojectPosition(e.VisualCenter).DistanceSquaredTo(DragEnd)).Take(1).ToList();
+			chosen = fighter.Count > 0 ? fighter : Entities.Where(e => e.Team == 0 && !e.IsAircraft && e.Position.DistanceTo(point) < e.Radius + 1).OrderBy(e => e.Position.DistanceSquaredTo(point)).Take(1);
 		}
-		else chosen = Entities.Where(e => e.Team == 0 && !e.IsBuilding && !Camera.IsPositionBehind(e.Position) && rect.HasPoint(Camera.UnprojectPosition(e.Position)));
+		else chosen = Entities.Where(e => e.Team == 0 && !e.IsBuilding && !Camera.IsPositionBehind(e.VisualCenter) && rect.HasPoint(Camera.UnprojectPosition(e.VisualCenter)));
 		SetSelection(additive ? Selection.Concat(chosen).Distinct().ToArray() : chosen.ToArray());
 	}
 
@@ -522,13 +569,27 @@ public partial class Battlefield : Node3D
 		var units = Selection.Where(e => e.Alive && e.Team == 0 && !e.IsBuilding).ToArray();
 		if (units.Length == 0) return;
 		var target = EnemyAt(position);
+		float limit = MapSize / 2 - 3, back = 0;
+		// Fighters fly straight there instead of joining the column, spread around the clicked point.
+		var aircraft = units.Where(e => e.IsAircraft).ToArray();
+		for (int i = 0; i < aircraft.Length; i++)
+		{
+			var spot = position + (i == 0 ? Vector3.Zero : new Vector3(Mathf.Cos(i * 2.4f), 0, Mathf.Sin(i * 2.4f)) * 3.2f);
+			aircraft[i].Target = target; aircraft[i].Follow = null;
+			aircraft[i].Destination = new(Mathf.Clamp(spot.X, -limit, limit), 0, Mathf.Clamp(spot.Z, -limit, limit));
+			aircraft[i].Moving = true; aircraft[i].AttackMove = attackMove;
+		}
+		units = units.Where(e => !e.IsAircraft).ToArray();
+		Status = target != null ? "Objetivo fijado." : attackMove ? "Avanzando con ataque automático." : units.Length > 0 ? "Desplazamiento en columna." : "Cazas en vuelo.";
+		if (target != null) MarkTarget(target);
+		else MarkGround(position, attackMove ? Visuals.Red : Visuals.Cyan);
+		if (units.Length == 0) return;
 		// Single-file column: the vehicle nearest the destination leads, each other one follows the one
 		// ahead of it, and they stop in a line ending at the clicked point.
 		var centre = units.Aggregate(Vector3.Zero, (sum, e) => sum + e.Position) / units.Length;
 		var heading = new Vector3(position.X - centre.X, 0, position.Z - centre.Z);
 		heading = heading.LengthSquared() > .01f ? heading.Normalized() : Vector3.Forward;
 		units = units.OrderBy(e => e.Position.DistanceSquaredTo(position)).ToArray();
-		float limit = MapSize / 2 - 3, back = 0;
 		for (int i = 0; i < units.Length; i++)
 		{
 			var unit = units[i];
@@ -541,9 +602,6 @@ public partial class Battlefield : Node3D
 			unit.Heading = heading;
 			unit.Moving = true; unit.AttackMove = attackMove;
 		}
-		if (units.Length > 0) Status = target != null ? "Objetivo fijado." : attackMove ? "Avanzando con ataque automático." : "Desplazamiento en columna.";
-		if (target != null) MarkTarget(target);
-		else MarkGround(position, attackMove ? Visuals.Red : Visuals.Cyan);
 	}
 
 	private CombatEntity? EnemyAt(Vector3 position) => Entities.Where(e => e.Alive && e.Team == 1 && e.Position.DistanceTo(position) < e.Radius + 1)
@@ -614,6 +672,16 @@ public partial class Battlefield : Node3D
 				throw new Exception("Power plant capacity");
 			truck.BuildKind = null; truck.BuildRemaining = 0;
 			foreach (var filler in fillers) { Entities.Remove(filler); filler.QueueFree(); }
+			var airport = Spawn(UnitKind.Airport, 0, new Vector3(-40, 0, -MapSize / 2 + 12));
+			int creditsBeforeAir = Credits; Credits = 99999;
+			for (int i = 0; i < AirportCapacity; i++) TrainAircraft(airport, UnitKind.F35);
+			TrainAircraft(airport, UnitKind.F22);
+			if (airport.AirQueue.Count != AirportCapacity || Credits != 99999 - AirportCapacity * Cost(UnitKind.F35)) throw new Exception("Airport capacity");
+			airport.AirRemaining = 0; TickAirports(.01f);
+			var jet = Entities.Last(e => e.IsAircraft);
+			if (jet.Home != airport || jet.Pad != PadPosition(airport, 0) || AirportOccupancy(airport) != AirportCapacity) throw new Exception("Fighter roll-out");
+			airport.AirQueue.Clear(); Credits = creditsBeforeAir;
+			Entities.Remove(jet); jet.QueueFree(); Entities.Remove(airport); airport.QueueFree();
 			Entities.Remove(truck); truck.QueueFree();
 			var friendly = Entities.First(e => e.Team == 0 && e.Kind == UnitKind.Abrams);
 			var enemy = Spawn(UnitKind.Humvee, 1, friendly.Position + new Vector3(3, 0, 0));
