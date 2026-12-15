@@ -2,7 +2,7 @@ using Godot;
 
 namespace Cybin;
 
-public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant, Airport, F35, F22, DefenseTower }
+public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant, Airport, F35, F22, DefenseTower, MissileTower }
 
 [Tool]
 public partial class CombatEntity : Node3D
@@ -17,6 +17,14 @@ public partial class CombatEntity : Node3D
 	[Export(PropertyHint.Range, "0,1000,1")] public float Damage { get; set; } = 25;
 	[Export(PropertyHint.Range, "0.05,10,0.05")] public float FireInterval { get; set; } = 1.1f;
 	[Export(PropertyHint.Range, "0.1,10,0.05")] public float Radius { get; set; } = 1.25f;
+	// Truck: how far from itself it can place a building (0 for units that do not build).
+	[Export(PropertyHint.Range, "0,60,0.1")] public float BuildRange { get; set; }
+	// Fighters: missiles carried when full (0 for units with unlimited fire). Reloaded on the airport pad.
+	[Export(PropertyHint.Range, "0,20,1")] public int MissileCapacity { get; set; }
+	public int Missiles;
+	public const float RearmTime = 1.5f;
+	private float _rearm;
+	public bool OutOfMissiles => MissileCapacity > 0 && Missiles == 0;
 	[ExportGroup("Editor Preview")]
 	[Export] public bool PreviewAttackRange { get; set; }
 	public float Health;
@@ -41,14 +49,14 @@ public partial class CombatEntity : Node3D
 	public CombatEntity? Home;
 	public Vector3 Pad;
 	public const float FlightAltitude = 8;
-	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant || Kind == UnitKind.Airport || Kind == UnitKind.DefenseTower;
+	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant || Kind == UnitKind.Airport || Kind == UnitKind.DefenseTower || Kind == UnitKind.MissileTower;
 	public bool IsAircraft => Kind == UnitKind.F35 || Kind == UnitKind.F22;
 	public bool Alive => Health > 0 && !IsQueuedForDeletion();
 	public bool HomeAlive => Home != null && IsInstanceValid(Home) && Home.Alive;
 	// Where the unit is drawn: aircraft fly above their ground position.
 	public Vector3 VisualCenter => IsAircraft && _body != null ? Position + Vector3.Up * _body.Position.Y : Position;
 	public string DisplayName => NameOf(Kind);
-	public static string NameOf(UnitKind kind) => kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", UnitKind.Airport => "AEROPUERTO", UnitKind.F35 => "F-35", UnitKind.F22 => "F-22", UnitKind.DefenseTower => "TORRE DEFENSORA", _ => "EXTRACTOR" };
+	public static string NameOf(UnitKind kind) => kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", UnitKind.Airport => "AEROPUERTO", UnitKind.F35 => "F-35", UnitKind.F22 => "F-22", UnitKind.DefenseTower => "TORRE DEFENSORA", UnitKind.MissileTower => "TORRE DE MISILES", _ => "EXTRACTOR" };
 	private MeshInstance3D _ring = null!;
 	private MeshInstance3D? _rangeRing;
 	private Node3D _body = null!;
@@ -70,6 +78,7 @@ public partial class CombatEntity : Node3D
 			_rangeRing.MaterialOverride = (Material)_rangeRing.MaterialOverride.Duplicate();
 		}
 		Health = MaxHealth;
+		Missiles = MissileCapacity;
 		Destination = Position;
 		if (!Engine.IsEditorHint() && GetParent() is Battlefield battle) Battle = battle;
 		UpdatePreview();
@@ -77,6 +86,9 @@ public partial class CombatEntity : Node3D
 
 	private int _previewTeam = -1;
 	private float _previewRange = -1, _previewRadius = -1;
+	// The range circle shows how far the unit shoots or, for a builder that does not shoot, how far it builds.
+	private float RingRange => Damage > 0 ? Range : BuildRange;
+	private bool HasRangeRing => Damage > 0 || BuildRange > 0;
 
 	public override void _Process(double delta)
 	{
@@ -86,11 +98,11 @@ public partial class CombatEntity : Node3D
 	private void UpdatePreview()
 	{
 		if (_ring == null) return;
-		if (_previewRange != Range && _rangeRing?.Mesh is TorusMesh rangeMesh)
+		if (_previewRange != RingRange && _rangeRing?.Mesh is TorusMesh rangeMesh)
 		{
-			rangeMesh.OuterRadius = Mathf.Max(.1f, Range) + .045f;
-			rangeMesh.InnerRadius = Mathf.Max(.1f, Range) - .045f;
-			_previewRange = Range;
+			rangeMesh.OuterRadius = Mathf.Max(.1f, RingRange) + .045f;
+			rangeMesh.InnerRadius = Mathf.Max(.1f, RingRange) - .045f;
+			_previewRange = RingRange;
 		}
 		if (_previewRadius != Radius && _ring.Mesh is TorusMesh selectionMesh)
 		{
@@ -99,7 +111,7 @@ public partial class CombatEntity : Node3D
 			_previewRadius = Radius;
 		}
 		_ring.Visible = !Engine.IsEditorHint() && Selected;
-		if (_rangeRing != null) _rangeRing.Visible = (!IsBuilding || Damage > 0) && (Engine.IsEditorHint() ? PreviewAttackRange : Selected);
+		if (_rangeRing != null) _rangeRing.Visible = HasRangeRing && (Engine.IsEditorHint() ? PreviewAttackRange : Selected);
 		if (_previewTeam == Team) return;
 		_previewTeam = Team;
 		Color accent = Team == 0 ? Visuals.Cyan : Visuals.Red;
@@ -125,7 +137,7 @@ public partial class CombatEntity : Node3D
 		if (Engine.IsEditorHint() || Battle == null || !Alive || Battle.Ended) return;
 		float dt = (float)delta;
 		_ring.Visible = Selected;
-		if (_rangeRing != null) _rangeRing.Visible = Selected && Damage > 0;
+		if (_rangeRing != null) _rangeRing.Visible = HasRangeRing && (Selected || Battle.PlaceTruck == this);
 		_cooldown -= dt;
 		if (!IsBuilding) ResolveOverlaps(dt);
 		if (Target != null && !Target.Alive)
@@ -135,18 +147,16 @@ public partial class CombatEntity : Node3D
 			if (IsAircraft && HomeAlive) { Destination = Pad; Moving = true; AttackMove = false; Follow = null; }
 		}
 		if (IsAircraft) Fly(dt);
-		if (Target == null && Damage > 0 && (!Moving || AttackMove || IsBuilding)) Target = Battle.NearestEnemy(this, Range);
+		// A fighter with no missiles left drops its target and cannot pick another until it rearms.
+		if (OutOfMissiles && Target != null) { Target = null; ReturnToRearm(); }
+		if (Target == null && Damage > 0 && !OutOfMissiles && (!Moving || AttackMove || IsBuilding)) Target = Battle.NearestEnemy(this, Range);
 		if (Target != null)
 		{
 			var difference = Target.Position - Position;
 			if (difference.Length() <= Range + Target.Radius)
 			{
 				Face(Target.Position, dt);
-				if (_cooldown <= 0 && Damage > 0)
-				{
-					_cooldown = FireInterval;
-					Battle.Shoot(this, Target);
-				}
+				if (_cooldown <= 0 && Damage > 0) Fire(Target);
 				return;
 			}
 			if (!IsBuilding) MoveTowards(Target.Position, dt);
@@ -165,11 +175,31 @@ public partial class CombatEntity : Node3D
 	}
 
 	// Parked on its airport spot a fighter sits on the apron facing the runway; otherwise it climbs to cruise altitude.
+	// Landed on its pad, it is rearmed one missile every RearmTime seconds.
 	private void Fly(float dt)
 	{
 		bool parked = HomeAlive && !Moving && Target == null && Position.DistanceTo(Pad) < 1;
 		_body.Position = new(0, Mathf.MoveToward(_body.Position.Y, parked ? 0 : FlightAltitude, dt * 5), 0);
 		if (parked) Face(Position + Vector3.Forward, dt);
+		bool landed = parked && _body.Position.Y < .05f;
+		if (!landed || Missiles >= MissileCapacity) { _rearm = 0; return; }
+		_rearm += dt;
+		if (_rearm >= RearmTime) { _rearm = 0; Missiles++; }
+	}
+
+	// One shot (or missile) at the target. A fighter that has just fired its last missile flies home.
+	public void Fire(CombatEntity target)
+	{
+		_cooldown = FireInterval;
+		if (MissileCapacity > 0) Missiles--;
+		Battle.Shoot(this, target);
+		if (OutOfMissiles) { Target = null; ReturnToRearm(); }
+	}
+
+	private void ReturnToRearm()
+	{
+		if (!IsAircraft || !HomeAlive) return;
+		Destination = Pad; Moving = true; AttackMove = false; Follow = null;
 	}
 
 	private void Face(Vector3 point, float dt)
@@ -184,8 +214,36 @@ public partial class CombatEntity : Node3D
 		_body.Rotation = new(0, Mathf.LerpAngle(_body.Rotation.Y, Mathf.Atan2(-dir.X, -dir.Z), dt * 8), 0);
 	}
 
+	// Route around trees and rocks: waypoints to the goal it was planned for, and how long ago.
+	private System.Collections.Generic.List<Vector3>? _path;
+	private Vector3 _pathGoal;
+	private bool _pathPlanned;
+	private float _pathAge;
+	private int _pathIndex;
+	private const float ReplanDistance = 3, ReplanTime = 2.5f;
+
+	// Where to drive now to reach a point: straight at it when the way is clear, otherwise the next
+	// waypoint of a route around the obstacles (planned again when the goal moves or it gets old).
+	private Vector3 NextStep(Vector3 point, float dt)
+	{
+		var nav = Battle.Nav;
+		_pathAge += dt;
+		if (nav == null || nav.Clear(Position, point)) { _path = null; _pathPlanned = false; return point; }
+		bool stale = !_pathPlanned || _pathGoal.DistanceTo(point) > ReplanDistance || _pathAge > ReplanTime;
+		if (stale && Battle.TakePathSearch())
+		{
+			_path = nav.FindPath(Position, point);
+			_pathGoal = point; _pathPlanned = true; _pathAge = 0; _pathIndex = 0;
+		}
+		if (_path == null) return point;
+		while (_pathIndex < _path.Count - 1 && (Position.DistanceTo(_path[_pathIndex]) < 1.2f || nav.Clear(Position, _path[_pathIndex + 1]))) _pathIndex++;
+		// The route ends at the goal it was planned for; once there, head for the goal as it is now.
+		return _pathIndex == _path.Count - 1 && Position.DistanceTo(_path[_pathIndex]) < 1.2f ? point : _path[_pathIndex];
+	}
+
 	private void MoveTowards(Vector3 point, float dt)
 	{
+		if (!IsAircraft) point = NextStep(point, dt);
 		Vector3 direction = (point - Position).Normalized();
 		Vector3 separation = Vector3.Zero;
 		foreach (var other in Battle.Entities)
@@ -197,12 +255,49 @@ public partial class CombatEntity : Node3D
 			if (distance < gap && distance > .01f) separation += away / distance * (gap - distance) * 2;
 		}
 		if (direction.LengthSquared() > .0001f) Heading = direction;
-		var movement = direction + separation;
+		var movement = direction + separation + (IsAircraft ? Vector3.Zero : AvoidObstacles(direction, point));
 		if (movement.Length() > 1) movement = movement.Normalized();
 		Position += movement * Speed * dt;
 		float limit = Battle.MapSize / 2 - 3;
 		Position = new(Mathf.Clamp(Position.X, -limit, limit), 0, Mathf.Clamp(Position.Z, -limit, limit));
-		Face(point, dt);
+		if (!IsAircraft) PushOutOfObstacles();
+		Face(Position + (movement.LengthSquared() > .0001f ? movement : direction), dt);
+	}
+
+	// Steering around trees and rocks: a vehicle about to run into one veers to the side it is already
+	// closer to, harder the nearer and more head-on the obstacle is.
+	private const float AvoidLookAhead = 3.5f;
+	private Vector3 AvoidObstacles(Vector3 direction, Vector3 point)
+	{
+		if (direction.LengthSquared() < .0001f) return Vector3.Zero;
+		Vector3 avoidance = Vector3.Zero, right = direction.Cross(Vector3.Up);
+		float toPoint = Position.DistanceTo(point);
+		foreach (var obstacle in Battle.ObstaclesNear(Position, Radius + AvoidLookAhead + 4))
+		{
+			var to = obstacle.Center - Position;
+			float ahead = to.Dot(direction), clear = Radius + obstacle.Radius + .4f;
+			if (ahead <= 0 || ahead - obstacle.Radius > Mathf.Min(toPoint, AvoidLookAhead + Radius)) continue;
+			float side = to.Dot(right);
+			if (Mathf.Abs(side) >= clear) continue;
+			// Head-on: always pass on the same side (per vehicle) instead of dithering between the two.
+			float sign = Mathf.Abs(side) < .05f ? (GetInstanceId() % 2 == 0 ? 1 : -1) : -Mathf.Sign(side);
+			float closeness = 1 - Mathf.Clamp((ahead - clear) / AvoidLookAhead, 0, 1);
+			avoidance += right * sign * (1 - Mathf.Abs(side) / clear) * (.6f + closeness) * 1.6f;
+		}
+		return avoidance;
+	}
+
+	// Trees and rocks never move: a vehicle overlapping one is put back just outside it.
+	private void PushOutOfObstacles()
+	{
+		foreach (var obstacle in Battle.ObstaclesNear(Position, Radius + 4))
+		{
+			var away = Position - obstacle.Center; away.Y = 0;
+			float distance = away.Length(), gap = Radius + obstacle.Radius;
+			if (distance >= gap) continue;
+			if (distance < .001f) { away = Vector3.Right; distance = 1; }
+			Position += away / distance * (gap - distance);
+		}
 	}
 
 	// Hard collision: after steering, push apart any vehicles whose footprints still overlap.
@@ -221,6 +316,7 @@ public partial class CombatEntity : Node3D
 			push = other.IsBuilding ? Mathf.Min(push, 6 * dt) : push * .5f;
 			Position += away / distance * push;
 		}
+		if (!IsAircraft) PushOutOfObstacles();
 		float limit = Battle.MapSize / 2 - 3;
 		Position = new(Mathf.Clamp(Position.X, -limit, limit), 0, Mathf.Clamp(Position.Z, -limit, limit));
 	}

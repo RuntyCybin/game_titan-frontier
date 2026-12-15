@@ -15,9 +15,9 @@ public partial class BattleHud : Control
     private PanelContainer _build = null!;
     private Label _buildHint = null!, _trainHint = null!;
     private HBoxContainer _trainButtons = null!, _airButtons = null!;
-    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters, UnitKind.PowerPlant, UnitKind.Airport, UnitKind.DefenseTower };
-    private readonly Label[] _ready = new Label[5];
-    private readonly Button[] _buildButtons = new Button[5];
+    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters, UnitKind.PowerPlant, UnitKind.Airport, UnitKind.DefenseTower, UnitKind.MissileTower };
+    private readonly Label[] _ready = new Label[6];
+    private readonly Button[] _buildButtons = new Button[6];
     private readonly Color _muted = new("93a7b3");
 
     public override void _Ready()
@@ -48,7 +48,7 @@ public partial class BattleHud : Control
         var info = new VBoxContainer { CustomMinimumSize = new(230, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill }; columns.AddChild(info);
         Text(info, "CONTROL TÁCTICO", 12, Visuals.Cyan);
         _selection = Text(info, "", 17, Colors.White);
-        Text(info, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nCentro de mando + clic derecho: punto de reunión\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom\nTab: ejército · Espacio: base\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 12, _muted);
+        Text(info, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nCentro de mando + clic derecho: punto de reunión\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom · Botón central: girar / inclinar\nTab: ejército · Espacio: base · RePág / AvPág: inclinar\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 12, _muted);
         var production = new VBoxContainer { CustomMinimumSize = new(510, 0) }; columns.AddChild(production);
         Text(production, "FABRICACIÓN / DESPLIEGUE", 12, Visuals.Cyan);
         var buttons = _trainButtons = new HBoxContainer(); production.AddChild(buttons);
@@ -61,8 +61,8 @@ public partial class BattleHud : Control
         TrainButton(buttons, UnitKind.Artillery, "[R] ARTILLERÍA\n2000 · 10 s", "Gran alcance y daño de área; frágil.");
         TrainButton(buttons, UnitKind.Truck, "[V] TRUCK\n800 · 6 s", "Constructor: selecciónalo para construir Extractores y Centros de mando.");
         _airButtons = new HBoxContainer(); production.AddChild(_airButtons); production.MoveChild(_airButtons, buttons.GetIndex() + 1);
-        TrainButton(_airButtons, UnitKind.F35, "F-35\n2500 · 12 s", "Caza polivalente: rápido y con buen alcance.", () => TrainAircraft(UnitKind.F35));
-        TrainButton(_airButtons, UnitKind.F22, "F-22\n3500 · 15 s", "Caza de superioridad: el más rápido y con más daño.", () => TrainAircraft(UnitKind.F22));
+        TrainButton(_airButtons, UnitKind.F35, "F-35\n2500 · 12 s", "Caza polivalente: 6 misiles de 50 de daño, alcance 10 m. Vuelve al aeropuerto a recargar.", () => TrainAircraft(UnitKind.F35));
+        TrainButton(_airButtons, UnitKind.F22, "F-22\n3500 · 15 s", "Caza de superioridad, el más rápido: 4 misiles de 100 de daño, alcance 8 m. Vuelve al aeropuerto a recargar.", () => TrainAircraft(UnitKind.F22));
         // Keep the column as wide as the buttons, so hiding them does not shift the panel.
         production.CustomMinimumSize = new(Mathf.Max(510, buttons.GetCombinedMinimumSize().X), 0);
         _queue = Text(production, "", 13, _muted);
@@ -70,7 +70,9 @@ public partial class BattleHud : Control
         _status.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _status.CustomMinimumSize = new(490, 36);
 
-        _build = Panel(new(1, 1), new(1, 1), new(-956, -378, -18, -234));
+        _build = Panel(new(1, 1), new(1, 1), new(-1006, -378, -18, -234));
+        // Anchored to the right edge: if the buttons need more room, the panel grows to the left.
+        _build.GrowHorizontal = GrowDirection.Begin;
         var buildColumn = new VBoxContainer(); _build.AddChild(buildColumn);
         _buildHint = Text(buildColumn, "CONSTRUCCIÓN / TRUCK", 12, Visuals.Cyan);
         var slots = new HBoxContainer(); slots.AddThemeConstantOverride("separation", 12); buildColumn.AddChild(slots);
@@ -80,7 +82,7 @@ public partial class BattleHud : Control
             var column = new VBoxContainer(); slots.AddChild(column);
             _ready[i] = Text(column, "READY", 15, new("7dff9a")); _ready[i].HorizontalAlignment = HorizontalAlignment.Center;
             _buildButtons[i] = Button(column, "", "Pulsa para construir; cuando termine, pulsa READY y colócalo en el mapa.", () => BuildSlot(slot));
-            _buildButtons[i].CustomMinimumSize = new(172, 62);
+            _buildButtons[i].CustomMinimumSize = new(150, 62);
         }
         _build.Visible = false;
 
@@ -210,7 +212,7 @@ public partial class BattleHud : Control
     {
         _resources.Text = $"◈ {Battle.Credits:N0} monedas   +{Battle.Income}/s   ·   Reservas {Battle.TotalReserve:N0}";
         _wave.Text = $"OLEADA {Battle.Wave + 1:00}   /   {Mathf.CeilToInt(Battle.NextWave):00}s";
-        _selection.Text = Battle.Selection.Count == 1 ? Battle.Selection[0].DisplayName : $"{Battle.Selection.Count:00} UNIDADES SELECCIONADAS";
+        _selection.Text = Battle.Selection.Count == 1 ? Battle.Selection[0] is { MissileCapacity: > 0 } jet ? $"{jet.DisplayName}  ·  MISILES {jet.Missiles}/{jet.MissileCapacity}" : Battle.Selection[0].DisplayName : $"{Battle.Selection.Count:00} UNIDADES SELECCIONADAS";
         _trainButtons.Visible = Battle.HeadquartersSelected;
         var airport = Battle.SelectedAirport;
         _airButtons.Visible = !_trainButtons.Visible && airport != null;

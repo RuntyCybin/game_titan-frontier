@@ -23,8 +23,8 @@ shading_mode = 0
 albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 0.24)
 
 [sub_resource type="TorusMesh" id="TorusMesh_u7jm8"]
-inner_radius = 9.955
-outer_radius = 10.045
+inner_radius = 12.955
+outer_radius = 13.045
 rings = 128
 ring_segments = 6
 
@@ -37,6 +37,7 @@ Range = 1
 Damage = 0
 FireInterval = 1
 Radius = 1.7
+BuildRange = 13.0
 
 [node name="Body" parent="." instance=ExtResource("2_body")]
 

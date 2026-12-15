@@ -16,9 +16,11 @@ public partial class Battlefield : Node3D
 	public Camera3D Camera = null!;
 	public CombatEntity PlayerBase = null!, EnemyBase = null!;
 	public BattleHud Hud = null!;
-	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5, DefenseTowerCost = 1200;
+	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5, DefenseTowerCost = 1200, MissileTowerCost = 2000;
 	// Same reach as the Abrams (Range in DefenseTower.tscn); used to draw the range while placing a tower.
 	public const float DefenseTowerRange = 13;
+	// Missile tower reach (Range in MissileTower.tscn): longer than the gun tower, which it backs up.
+	public const float MissileTowerRange = 18;
 	public int Credits = 4000, Wave;
 	public float[] DepositReserve = System.Array.Empty<float>();
 	public float NextWave = 55, ProductionRemaining;
@@ -34,6 +36,11 @@ public partial class Battlefield : Node3D
 	public CombatEntity? SelectedAirport => Selection.FirstOrDefault(e => e.Team == 0 && e.Kind == UnitKind.Airport && e.Alive);
 	private Node3D _cameraRig = null!;
 	private bool _rotating;
+	// Camera tilt: its height angle over the ground, from MinElevation (low, towards the horizon) to
+	// MaxElevation (straight down), and its distance from the point it looks at.
+	public const float MinElevation = 20, MaxElevation = 90, TiltKeySpeed = 45;
+	public float Elevation { get; private set; }
+	private float _cameraDistance;
 	private float _zoom = 50, _incomeTime;
 	private readonly RandomNumberGenerator _rng = new();
 	private readonly Dictionary<int, List<CombatEntity>> _groups = new();
@@ -49,6 +56,8 @@ public partial class Battlefield : Node3D
 		_cameraRig = GetNode<Node3D>("CameraRig");
 		Camera = _cameraRig.GetNode<Camera3D>("Camera3D");
 		_zoom = Camera.Size;
+		_cameraDistance = Camera.Position.Length();
+		SetElevation(Mathf.RadToDeg(Mathf.Atan2(Camera.Position.Y, Camera.Position.Z)));
 		foreach (var entity in GetChildren().OfType<CombatEntity>())
 		{
 			entity.Battle = this;
@@ -59,6 +68,8 @@ public partial class Battlefield : Node3D
 		foreach (var deposit in GetNode<Node3D>("Map/Deposits").GetChildren().OfType<Node3D>())
 			Deposits.Add(ToLocal(deposit.GlobalPosition));
 		DepositReserve = Deposits.Select(_ => (float)DepositTotal).ToArray();
+		CollectObstacles(GetNode<Node3D>("Map"));
+		Nav = new NavGrid(MapSize, MapSize / 2 - 3, Obstacles);
 		_buildPreview = Visuals.Ring(this, 2.8f, Visuals.Cyan); _buildPreview.Visible = false;
 		_rallyMarker = Visuals.Ring(this, 1.4f, Visuals.Cyan); _rallyMarker.Visible = false;
 		var canvas = new CanvasLayer(); AddChild(canvas);
@@ -81,6 +92,7 @@ public partial class Battlefield : Node3D
 	[Export] public PackedScene PowerPlantScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/PowerPlant.tscn");
 	[Export] public PackedScene AirportScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/Airport.tscn");
 	[Export] public PackedScene DefenseTowerScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/DefenseTower.tscn");
+	[Export] public PackedScene MissileTowerScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/MissileTower.tscn");
 	[Export] public PackedScene F35Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F35.tscn");
 	[Export] public PackedScene F22Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F22.tscn");
 
@@ -88,7 +100,7 @@ public partial class Battlefield : Node3D
 	{
 		UnitKind.Humvee => HumveeScene, UnitKind.Abrams => AbramsScene,
 		UnitKind.Artillery => ArtilleryScene, UnitKind.Puma => PumaScene, UnitKind.Leopard => LeopardScene, UnitKind.Truck => TruckScene, UnitKind.Headquarters => HeadquartersScene, UnitKind.PowerPlant => PowerPlantScene,
-		UnitKind.Airport => AirportScene, UnitKind.F35 => F35Scene, UnitKind.F22 => F22Scene, UnitKind.DefenseTower => DefenseTowerScene,
+		UnitKind.Airport => AirportScene, UnitKind.F35 => F35Scene, UnitKind.F22 => F22Scene, UnitKind.DefenseTower => DefenseTowerScene, UnitKind.MissileTower => MissileTowerScene,
 		_ => ExtractorScene
 	};
 
@@ -126,6 +138,8 @@ public partial class Battlefield : Node3D
 		if (Input.IsPhysicalKeyPressed(Key.A) || Input.IsPhysicalKeyPressed(Key.Left)) pan.X -= 1;
 		if (Input.IsPhysicalKeyPressed(Key.D) || Input.IsPhysicalKeyPressed(Key.Right)) pan.X += 1;
 		_cameraRig.Position += _cameraRig.Basis * pan.Normalized() * dt * _zoom * .65f;
+		if (Input.IsPhysicalKeyPressed(Key.Pageup)) SetElevation(Elevation - TiltKeySpeed * dt);
+		if (Input.IsPhysicalKeyPressed(Key.Pagedown)) SetElevation(Elevation + TiltKeySpeed * dt);
 		float limit = MapSize / 2 - 7;
 		_cameraRig.Position = new(Mathf.Clamp(_cameraRig.Position.X, -limit, limit), 0, Mathf.Clamp(_cameraRig.Position.Z, -limit, limit));
 		_incomeTime += dt;
@@ -157,8 +171,8 @@ public partial class Battlefield : Node3D
 			bool extractor = PlaceTruck?.BuildKind == UnitKind.Extractor;
 			var spot = extractor ? Deposits.OrderBy(p => p.DistanceSquaredTo(ground)).First() : new Vector3(ground.X, 0, ground.Z);
 			// A tower shows its firing range while it is placed.
-			bool tower = PlaceTruck?.BuildKind == UnitKind.DefenseTower;
-			_buildPreview.Scale = extractor ? Vector3.One : tower ? Vector3.One * (DefenseTowerRange / 2.8f) : Vector3.One * 1.9f;
+			var placing = PlaceTruck?.BuildKind;
+			_buildPreview.Scale = extractor ? Vector3.One : placing == UnitKind.DefenseTower ? Vector3.One * (DefenseTowerRange / 2.8f) : placing == UnitKind.MissileTower ? Vector3.One * (MissileTowerRange / 2.8f) : Vector3.One * 1.9f;
 			_buildPreview.Position = spot + new Vector3(0, .2f, 0);
 		}
 	}
@@ -181,8 +195,8 @@ public partial class Battlefield : Node3D
 		}
 		return gained;
 	}
-	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, UnitKind.Airport => AirportCost, UnitKind.F35 => 2500, UnitKind.F22 => 3500, UnitKind.DefenseTower => DefenseTowerCost, _ => ExtractorCost };
-	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, UnitKind.Airport => 15, UnitKind.F35 => 12, UnitKind.F22 => 15, _ => 10 };
+	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, UnitKind.Airport => AirportCost, UnitKind.F35 => 2500, UnitKind.F22 => 3500, UnitKind.DefenseTower => DefenseTowerCost, UnitKind.MissileTower => MissileTowerCost, _ => ExtractorCost };
+	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, UnitKind.Airport => 15, UnitKind.F35 => 12, UnitKind.F22 => 15, UnitKind.MissileTower => 14, _ => 10 };
 
 	public void Train(UnitKind kind)
 	{
@@ -266,7 +280,7 @@ public partial class Battlefield : Node3D
 	// building draws a share while it stands, and one under construction on a truck holds its share in reserve.
 	public const int BasePower = 100, PowerPerPlant = 30;
 	public int PowerCapacity => BasePower + Entities.Count(e => e.Team == 0 && e.Alive && e.Kind == UnitKind.PowerPlant) * PowerPerPlant;
-	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Airport => 10, UnitKind.Extractor => 5, UnitKind.DefenseTower => 5, _ => 0 };
+	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Airport => 10, UnitKind.Extractor => 5, UnitKind.DefenseTower => 5, UnitKind.MissileTower => 10, _ => 0 };
 	public int PowerUsed => Entities.Where(e => e.Team == 0 && e.Alive && e.IsBuilding).Sum(e => PowerUse(e.Kind));
 	public int PowerReserved => Entities.Where(e => e.Team == 0 && e.Alive && e.BuildKind != null).Sum(e => PowerUse(e.BuildKind!.Value));
 	public int PowerFree => PowerCapacity - PowerUsed - PowerReserved;
@@ -275,7 +289,7 @@ public partial class Battlefield : Node3D
 	public bool StartConstruction(CombatEntity truck, UnitKind kind)
 	{
 		if (Ended || Paused || truck.Kind != UnitKind.Truck || !truck.Alive) return false;
-		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant && kind != UnitKind.Airport && kind != UnitKind.DefenseTower) return false;
+		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant && kind != UnitKind.Airport && kind != UnitKind.DefenseTower && kind != UnitKind.MissileTower) return false;
 		if (truck.BuildKind != null) { Status = "Este Truck ya tiene una obra en curso."; return false; }
 		if (PowerUse(kind) > PowerFree) { Status = $"Energía insuficiente: {BuildingName(kind)} necesita {PowerUse(kind)} % y quedan {Mathf.Max(0, PowerFree)} %."; return false; }
 		if (Credits < Cost(kind)) { Status = "Monedas insuficientes."; return false; }
@@ -303,27 +317,28 @@ public partial class Battlefield : Node3D
 			if (spot.DistanceTo(position) > 5) { Status = "Coloca el extractor sobre un depósito luminoso."; return false; }
 			if (Entities.Any(e => e.Alive && e.IsBuilding && e.Position.DistanceTo(spot) < 5)) { Status = "Este depósito ya está ocupado."; return false; }
 			if (DepositReserve[DepositIndex(spot)] <= 0) { Status = "Este depósito está agotado."; return false; }
-			if (PlaceTruck.Position.DistanceTo(spot) > 18) { Status = "Acerca el Truck a menos de 18 m del depósito."; return false; }
+			if (PlaceTruck.Position.DistanceTo(spot) > PlaceTruck.BuildRange) { Status = $"Acerca el Truck a menos de {PlaceTruck.BuildRange:0} m del depósito."; return false; }
 		}
 		else
 		{
 			float limit = MapSize / 2 - 8;
 			spot = new(position.X, 0, position.Z);
 			if (Mathf.Abs(spot.X) > limit || Mathf.Abs(spot.Z) > limit) { Status = "Demasiado cerca del borde del mapa."; return false; }
-			if (PlaceTruck.Position.DistanceTo(spot) > 30) { Status = "Acerca el Truck a menos de 30 m del lugar."; return false; }
+			if (PlaceTruck.Position.DistanceTo(spot) > PlaceTruck.BuildRange) { Status = $"Acerca el Truck a menos de {PlaceTruck.BuildRange:0} m del lugar."; return false; }
 			if (Entities.Any(e => e.Alive && e.IsBuilding && e.Position.DistanceTo(spot) < BuildingSpacing(kind, e.Kind))) { Status = "Hay otro edificio demasiado cerca."; return false; }
 			if (Deposits.Any(d => d.DistanceTo(spot) < (kind == UnitKind.Airport ? 10 : 7))) { Status = "No se puede construir sobre un depósito."; return false; }
 		}
 		Spawn(kind, 0, spot);
 		PlaceTruck.BuildKind = null; PlaceTruck.BuildReady = false; PlaceTruck.BuildRemaining = 0;
 		PlaceTruck = null; BuildMode = false;
-		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : kind == UnitKind.DefenseTower ? "Torre defensora operativa: dispara sola a los enemigos a su alcance." : kind == UnitKind.Airport ? $"Aeropuerto operativo: selecciónalo para fabricar cazas (máximo {AirportCapacity})." : "Nuevo centro de mando operativo.";
+		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : kind == UnitKind.DefenseTower ? "Torre defensora operativa: dispara sola a los enemigos a su alcance." : kind == UnitKind.MissileTower ? "Torre de misiles operativa: lanza misiles guiados a los enemigos a su alcance." : kind == UnitKind.Airport ? $"Aeropuerto operativo: selecciónalo para fabricar cazas (máximo {AirportCapacity})." : "Nuevo centro de mando operativo.";
 		return true;
 	}
 
 	// Minimum distance between two building centres: the airport needs room for its runway, a tower is small.
 	private static float BuildingSpacing(UnitKind a, UnitKind b) =>
-		a == UnitKind.Airport || b == UnitKind.Airport ? 15 : a == UnitKind.DefenseTower || b == UnitKind.DefenseTower ? 7 : 11;
+		a == UnitKind.Airport || b == UnitKind.Airport ? 15 : IsTower(a) || IsTower(b) ? 7 : 11;
+	private static bool IsTower(UnitKind kind) => kind == UnitKind.DefenseTower || kind == UnitKind.MissileTower;
 
 	private void LaunchWave()
 	{
@@ -342,6 +357,7 @@ public partial class Battlefield : Node3D
 
 	public void Shoot(CombatEntity source, CombatEntity target)
 	{
+		if (source.Kind == UnitKind.MissileTower || source.IsAircraft) { LaunchMissile(source, target); return; }
 		Vector3 start = source.VisualCenter + new Vector3(0, source.IsBuilding ? 3 : source.IsAircraft ? .5f : 1.5f, 0);
 		Vector3 impactSide = (source.Position - target.Position).Normalized();
 		Vector3 end = target.VisualCenter + new Vector3(0, target.IsBuilding ? 1.8f : target.IsAircraft ? .5f : 1.1f, 0) + impactSide * target.Radius;
@@ -366,6 +382,26 @@ public partial class Battlefield : Node3D
 				if (victim.Alive && victim.Team != source.Team && victim.Position.DistanceTo(target.Position) <= 3.5f) victim.TakeDamage(source.Damage);
 		}
 		else target.TakeDamage(source.Damage);
+	}
+
+	// Missile towers and fighters launch guided missiles, alternating left and right; damage lands on impact.
+	private bool _leftPod;
+	private void LaunchMissile(CombatEntity source, CombatEntity target)
+	{
+		var toward = target.Position - source.Position; toward.Y = 0;
+		toward = toward.LengthSquared() > .01f ? toward.Normalized() : Vector3.Forward;
+		_leftPod = !_leftPod;
+		var side = toward.Cross(Vector3.Up) * (_leftPod ? -.62f : .62f);
+		var missile = new Missile { Battle = this, Source = source, Target = target, Damage = source.Damage, Team = source.Team };
+		// Towers fire from their pods; fighters from under alternate wings.
+		missile.Position = source.IsAircraft ? source.VisualCenter + new Vector3(0, -.3f, 0) + side * .9f : source.Position + new Vector3(0, 4.4f, 0) + toward * 1.2f + side;
+		AddChild(missile);
+	}
+
+	public void MissileImpact(Missile missile)
+	{
+		Effects.MissileExplosion(this, missile.Position, missile.Team);
+		if (missile.Target is { } target && IsInstanceValid(target) && target.Alive && target.Team != missile.Team) target.TakeDamage(missile.Damage);
 	}
 
 	private PackedScene? _pixelDestructionScene;
@@ -477,6 +513,19 @@ public partial class Battlefield : Node3D
 
 	public void CenterCamera(Vector3 position) => _cameraRig.Position = new(position.X, 0, position.Z);
 
+	// Tilts the camera around the point it looks at. The camera is orthographic, so moving it back does not
+	// change the view; it only has to stay far enough that the bottom edge of the view still starts above
+	// the ground, and see far enough for the top edge to reach the ground when it is low.
+	public void SetElevation(float degrees)
+	{
+		Elevation = Mathf.Clamp(degrees, MinElevation, MaxElevation);
+		float angle = Mathf.DegToRad(Elevation), sin = Mathf.Sin(angle), cos = Mathf.Cos(angle), half = Camera.Size / 2;
+		float distance = Mathf.Max(_cameraDistance, (half * cos + 3) / sin);
+		Camera.Position = new(0, distance * sin, distance * cos);
+		Camera.Rotation = new(-angle, 0, 0);
+		Camera.Far = Mathf.Max(350, (distance * sin + half * cos) / sin + 40);
+	}
+
 	public override void _Input(InputEvent input)
 	{
 		if (input is InputEventKey key && key.Pressed && !key.Echo)
@@ -488,13 +537,13 @@ public partial class Battlefield : Node3D
 				GetViewport().SetInputAsHandled();
 			}
 		}
-		// Hold the middle button and drag horizontally to orbit the camera 360 degrees.
+		// Hold the middle button and drag: sideways orbits the camera 360 degrees, up and down tilts it.
 		if (input is InputEventMouseButton middle && middle.ButtonIndex == MouseButton.Middle)
 			_rotating = middle.Pressed && !Ended && !Paused;
 		if (input is InputEventMouseMotion orbit && _rotating)
 		{
 			if (Ended || Paused) _rotating = false;
-			else _cameraRig.RotateY(-orbit.Relative.X * .006f);
+			else { _cameraRig.RotateY(-orbit.Relative.X * .006f); SetElevation(Elevation + orbit.Relative.Y * .25f); }
 		}
 		// Release a selection even when the pointer ends over a HUD panel.
 		if (input is InputEventMouseButton release && !release.Pressed && release.ButtonIndex == MouseButton.Left && Dragging)
@@ -510,7 +559,7 @@ public partial class Battlefield : Node3D
 		if (input is InputEventMouseButton mouse && mouse.Pressed)
 		{
 			if (mouse.ButtonIndex == MouseButton.WheelUp || mouse.ButtonIndex == MouseButton.WheelDown)
-			{ _zoom = Mathf.Clamp(_zoom + (mouse.ButtonIndex == MouseButton.WheelUp ? -4 : 4), 26, 90); Camera.Size = _zoom; }
+			{ _zoom = Mathf.Clamp(_zoom + (mouse.ButtonIndex == MouseButton.WheelUp ? -4 : 4), 26, 90); Camera.Size = _zoom; SetElevation(Elevation); }
 			if (mouse.ButtonIndex == MouseButton.Left)
 			{
 				if (BuildMode) PlaceBuilding(GroundPoint(mouse.Position));
@@ -572,6 +621,92 @@ public partial class Battlefield : Node3D
 		foreach (var unit in list) { unit.Selected = true; Selection.Add(unit); }
 	}
 
+	// Map scenery that ground vehicles cannot drive through: every tree and rock, as a circle on the ground.
+	public readonly record struct Obstacle(Vector3 Center, float Radius);
+	public readonly List<Obstacle> Obstacles = new();
+	private const float ObstacleCell = 8, TreeRadius = 1.8f, MinRockRadius = .35f;
+	private readonly Dictionary<Vector2I, List<Obstacle>> _obstacleGrid = new();
+	public NavGrid? Nav;
+
+	// Route searches are spread over frames: a whole column ordered at once does not stall one frame.
+	private const int PathSearchesPerFrame = 4;
+	private ulong _pathFrame;
+	private int _pathSearches;
+	public bool TakePathSearch()
+	{
+		ulong frame = Engine.GetPhysicsFrames();
+		if (frame != _pathFrame) { _pathFrame = frame; _pathSearches = 0; }
+		return _pathSearches++ < PathSearchesPerFrame;
+	}
+
+	private void CollectObstacles(Node3D map)
+	{
+		foreach (var node in map.FindChildren("*", "Node3D", true, false).OfType<Node3D>())
+		{
+			if (node.GetParent() is Node { Name: var group } && group == "Trees")
+				AddObstacle(ToLocal(node.GlobalPosition), TreeRadius * node.GlobalBasis.Scale.X);
+			else if (node is MeshInstance3D { Mesh: not null } rock && rock.Name.ToString().Contains("Rock"))
+			{
+				// The rock's footprint, from its own size and scale: a circle as wide as its average half-width.
+				var size = rock.GetAabb().Size * rock.GlobalBasis.Scale;
+				float radius = (size.X + size.Z) / 4;
+				if (radius >= MinRockRadius) AddObstacle(ToLocal((rock.GlobalTransform * rock.GetAabb()).GetCenter()), radius);
+			}
+		}
+	}
+
+	private void AddObstacle(Vector3 center, float radius)
+	{
+		var obstacle = new Obstacle(new(center.X, 0, center.Z), radius);
+		Obstacles.Add(obstacle);
+		var from = CellOf(obstacle.Center - new Vector3(radius, 0, radius));
+		var to = CellOf(obstacle.Center + new Vector3(radius, 0, radius));
+		for (int x = from.X; x <= to.X; x++)
+			for (int z = from.Y; z <= to.Y; z++)
+			{
+				if (!_obstacleGrid.TryGetValue(new(x, z), out var cell)) _obstacleGrid[new(x, z)] = cell = new();
+				cell.Add(obstacle);
+			}
+	}
+
+	private static Vector2I CellOf(Vector3 p) => new(Mathf.FloorToInt(p.X / ObstacleCell), Mathf.FloorToInt(p.Z / ObstacleCell));
+
+	// Obstacles whose circle may come within reach of a point. The list is reused by the next call:
+	// read it before asking again.
+	private readonly List<Obstacle> _nearby = new();
+	private readonly HashSet<Obstacle> _nearbySeen = new();
+	public List<Obstacle> ObstaclesNear(Vector3 point, float reach)
+	{
+		_nearby.Clear(); _nearbySeen.Clear();
+		var from = CellOf(point - new Vector3(reach, 0, reach));
+		var to = CellOf(point + new Vector3(reach, 0, reach));
+		for (int x = from.X; x <= to.X; x++)
+			for (int z = from.Y; z <= to.Y; z++)
+				if (_obstacleGrid.TryGetValue(new(x, z), out var cell))
+					foreach (var obstacle in cell)
+						if (_nearbySeen.Add(obstacle)) _nearby.Add(obstacle);
+		return _nearby;
+	}
+
+	// Moves a point just outside any tree or rock it falls on, so a vehicle sent there can arrive.
+	public Vector3 FreeSpot(Vector3 point, float radius)
+	{
+		for (int pass = 0; pass < 4; pass++)
+		{
+			bool moved = false;
+			foreach (var obstacle in ObstaclesNear(point, radius + 4))
+			{
+				var away = point - obstacle.Center; away.Y = 0;
+				float gap = obstacle.Radius + radius + .2f, distance = away.Length();
+				if (distance >= gap) continue;
+				point = obstacle.Center + (distance > .01f ? away / distance : Vector3.Right) * gap;
+				moved = true;
+			}
+			if (!moved) break;
+		}
+		return point;
+	}
+
 	public void IssueOrder(Vector3 position, bool attackMove)
 	{
 		if (Ended || Paused) return;
@@ -605,7 +740,7 @@ public partial class Battlefield : Node3D
 			if (i > 0) back += units[i - 1].Radius + unit.Radius + .8f;
 			var slot = position - heading * back;
 			unit.Target = target;
-			unit.Destination = new(Mathf.Clamp(slot.X, -limit, limit), 0, Mathf.Clamp(slot.Z, -limit, limit));
+			unit.Destination = FreeSpot(new(Mathf.Clamp(slot.X, -limit, limit), 0, Mathf.Clamp(slot.Z, -limit, limit)), unit.Radius);
 			unit.Follow = i > 0 && target == null ? units[i - 1] : null;
 			unit.FollowGap = i > 0 ? units[i - 1].Radius + unit.Radius + .8f : 0;
 			unit.Heading = heading;
@@ -689,20 +824,80 @@ public partial class Battlefield : Node3D
 			airport.AirRemaining = 0; TickAirports(.01f);
 			var jet = Entities.Last(e => e.IsAircraft);
 			if (jet.Home != airport || jet.Pad != PadPosition(airport, 0) || AirportOccupancy(airport) != AirportCapacity) throw new Exception("Fighter roll-out");
+			// Fighter missiles: F-35 x2 and F-22 x4 an Abrams shot, 10 m and 8 m reach, 6 and 4 carried.
+			var abramsGun = AbramsScene.Instantiate<CombatEntity>(); var raptor = F22Scene.Instantiate<CombatEntity>();
+			bool fighterStats = jet.Kind == UnitKind.F35 && jet.Damage == 2 * abramsGun.Damage && jet.Range == 10 && jet.MissileCapacity == 6 && jet.Missiles == 6
+				&& raptor.Damage == 4 * abramsGun.Damage && raptor.Range == 8 && raptor.MissileCapacity == 4;
+			abramsGun.Free(); raptor.Free();
+			if (!fighterStats) throw new Exception("Fighter missile stats");
+			var prey = Spawn(UnitKind.Humvee, 1, jet.Position + new Vector3(0, 0, 8));
+			int missilesBefore = GetChildren().OfType<Missile>().Count();
+			for (int i = 0; i < 6; i++) jet.Fire(prey);
+			if (GetChildren().OfType<Missile>().Count() != missilesBefore + 6 || !jet.OutOfMissiles || jet.Target != null || !jet.Moving || jet.Destination != jet.Pad)
+				throw new Exception("Fighter out of missiles returns to rearm");
+			foreach (var spent in GetChildren().OfType<Missile>()) spent.QueueFree();
+			Entities.Remove(prey); prey.QueueFree();
 			airport.AirQueue.Clear(); Credits = creditsBeforeAir;
 			Entities.Remove(jet); jet.QueueFree(); Entities.Remove(airport); airport.QueueFree();
 			int creditsBeforeTower = Credits; Credits = 99999;
 			if (!StartConstruction(truck, UnitKind.DefenseTower) || Credits != 99999 - DefenseTowerCost) throw new Exception("Tower construction");
 			truck.BuildRemaining = 0; truck.BuildReady = true;
 			var towerSpot = truck.Position + new Vector3(0, 0, 10);
-			if (!BeginPlacement(truck) || !PlaceBuilding(towerSpot)) throw new Exception($"Tower placement: {Status}");
+			var abramsReach = AbramsScene.Instantiate<CombatEntity>();
+			bool sameReach = truck.BuildRange == abramsReach.Range;
+			abramsReach.Free();
+			if (!sameReach) throw new Exception("Truck build range");
+			if (!BeginPlacement(truck) || PlaceBuilding(truck.Position + new Vector3(0, 0, truck.BuildRange + 2)) || !Status.StartsWith("Acerca el Truck")) throw new Exception("Build beyond truck range");
+			if (!PlaceBuilding(towerSpot)) throw new Exception($"Tower placement: {Status}");
 			var tower = Entities.Last(e => e.Kind == UnitKind.DefenseTower);
 			var abramsTemplate = AbramsScene.Instantiate<CombatEntity>();
 			bool towerStats = tower.IsBuilding && tower.Range == abramsTemplate.Range && tower.Range == DefenseTowerRange && tower.Damage > 0;
+			float abramsShot = abramsTemplate.Damage;
 			abramsTemplate.Free();
 			if (!towerStats) throw new Exception("Tower stats");
-			Entities.Remove(tower); tower.QueueFree(); Credits = creditsBeforeTower;
+			Entities.Remove(tower); tower.QueueFree();
+			// Missile tower: built like the others; each missile deals three Abrams shots, on impact only.
+			if (!StartConstruction(truck, UnitKind.MissileTower) || Credits != 99999 - DefenseTowerCost - MissileTowerCost) throw new Exception("Missile tower construction");
+			truck.BuildRemaining = 0; truck.BuildReady = true;
+			if (!BeginPlacement(truck) || !PlaceBuilding(towerSpot)) throw new Exception($"Missile tower placement: {Status}");
+			var launcher = Entities.Last(e => e.Kind == UnitKind.MissileTower);
+			if (!launcher.IsBuilding || launcher.Damage != 3 * abramsShot || launcher.Range != MissileTowerRange || Missile.TrailLength != 5) throw new Exception("Missile tower stats");
+			var mark = Spawn(UnitKind.Abrams, 1, launcher.Position + new Vector3(0, 0, 10));
+			Shoot(launcher, mark);
+			var missile = GetChildren().OfType<Missile>().LastOrDefault();
+			if (missile == null || mark.Health != mark.MaxHealth) throw new Exception("Missile launch");
+			MissileImpact(missile);
+			if (mark.Health != mark.MaxHealth - 3 * abramsShot) throw new Exception("Missile damage");
+			missile.QueueFree(); Entities.Remove(mark); mark.QueueFree();
+			Entities.Remove(launcher); launcher.QueueFree(); Credits = creditsBeforeTower;
 			Entities.Remove(truck); truck.QueueFree();
+			// Scenery blocks vehicles: there are obstacles, a spot on one is moved off it, and a route
+			// across a rock goes around it instead of through it.
+			if (Obstacles.Count == 0 || Nav == null) throw new Exception("Map obstacles");
+			// Camera tilt: clamped to its range, and at both ends, zoomed fully out, the bottom edge of the
+			// view starts above the ground and the centre of the screen still points at the rig on the ground.
+			float startElevation = Elevation, startSize = Camera.Size;
+			Camera.Size = 90;
+			foreach (float tilt in new[] { 0f, 200f })
+			{
+				SetElevation(tilt);
+				var view = GetViewport().GetVisibleRect().Size;
+				var aimed = GroundPoint(view / 2);
+				var rig = _cameraRig.GlobalPosition;
+				if (Elevation != (tilt < 1 ? MinElevation : MaxElevation) || Camera.ProjectRayOrigin(new(view.X / 2, view.Y)).Y <= 0
+					|| new Vector2(aimed.X - rig.X, aimed.Z - rig.Z).Length() > .5f)
+					throw new Exception($"Camera tilt {tilt}");
+			}
+			Camera.Size = startSize; SetElevation(startElevation);
+			var rock = Obstacles.Where(o => o.Radius > 1 && Mathf.Abs(o.Center.X) < MapSize / 2 - 20 && Mathf.Abs(o.Center.Z) < MapSize / 2 - 20)
+				.OrderBy(o => o.Center.DistanceTo(PlayerBase.Position)).First();
+			var freed = FreeSpot(rock.Center, 1.5f);
+			if (Obstacles.Any(o => o.Center.DistanceTo(freed) < o.Radius + 1.5f)) throw new Exception("Free spot on obstacle");
+			var routeStart = FreeSpot(rock.Center - new Vector3(rock.Radius + 4, 0, 0), 1.5f);
+			var routeEnd = FreeSpot(rock.Center + new Vector3(rock.Radius + 4, 0, 0), 1.5f);
+			var route = Nav.FindPath(routeStart, routeEnd);
+			if (Nav.Clear(routeStart, routeEnd) || route == null || route.Prepend(routeStart).Zip(route).Any(leg => !Nav.Clear(leg.First, leg.Second)))
+				throw new Exception("Route around obstacle");
 			var friendly = Entities.First(e => e.Team == 0 && e.Kind == UnitKind.Abrams);
 			var enemy = Spawn(UnitKind.Humvee, 1, friendly.Position + new Vector3(3, 0, 0));
 			IssueOrder(enemy.Position, false);
