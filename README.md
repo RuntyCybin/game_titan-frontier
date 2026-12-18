@@ -36,7 +36,7 @@ Empiezas con 4000 monedas y recibes 20 por segundo, más 60 por cada extractor a
 | --- | --- |
 | Clic izquierdo / arrastrar | Seleccionar unidad / grupo |
 | Mayús + selección | Añadir unidades |
-| Clic derecho | Mover en formación o atacar enemigo |
+| Clic derecho | Mover en formación o atacar enemigo. En el suelo, cuatro flechas se cierran sobre el punto con un anillo que se estrecha (turquesa al mover, rojo al avanzar atacando) |
 | F, después clic izquierdo | Avanzar atacando enemigos encontrados |
 | X | Detener movimiento y cancelar objetivo; mantiene defensa automática |
 | WASD / flechas | Desplazar cámara |
@@ -50,6 +50,7 @@ Empiezas con 4000 monedas y recibes 20 por segundo, más 60 por cada extractor a
 | Seleccionar un aeropuerto → botón F-35 o F-22 | Fabricar un caza (máximo 5 por aeropuerto, contando los que están en cola) |
 | Seleccionar Truck → botón de edificio | Construir extractor o centro de mando (ver «Construcción con el Truck») |
 | Seleccionar un centro de mando + clic derecho | Fijar su punto de reunión: los vehículos nuevos van allí. Sobre un enemigo, lo atacan al salir (el Truck solo se desplaza). Clic derecho sobre el propio centro de mando lo elimina |
+| Vehículos seleccionados + clic derecho sobre un taller | Llevarlos al taller: el primero aparca en la plataforma para repararse y mejorarse (ver «Taller») |
 | Doble clic derecho sobre un centro de mando propio | Convertirlo en principal: los vehículos nuevos salen de él |
 | Esc / clic derecho | Cancelar orden de ataque o construcción |
 | Esc sin orden pendiente | Pausar / continuar |
@@ -68,15 +69,24 @@ La interfaz también ofrece botones de producción, pausa y reinicio. Límite: 6
 
 ### Construcción con el Truck
 
-Los edificios solo se construyen con un Truck. Selecciona un Truck (clic sobre él) y aparece el panel **CONSTRUCCIÓN** sobre la barra inferior, con **Extractor** (1000 monedas, 8 s), **Centro de mando** (5000 monedas, 20 s), **Estación eléctrica** (800 monedas, 10 s), **Aeropuerto** (3000 monedas, 15 s), **Torre defensora** (1200 monedas, 10 s) y **Torre de misiles** (2000 monedas, 14 s). Al pulsar un botón se paga y empieza la cuenta atrás; cada Truck construye de uno en uno. Al terminar aparece el cartel **READY** sobre el botón: púlsalo y coloca el edificio en el mapa con un clic (Esc o clic derecho cancelan sin perder la obra). El Truck tiene un radio de construcción de 13 m, el mismo alcance que el Abrams: al seleccionarlo, o mientras colocas su edificio, se ve ese círculo a su alrededor. El extractor debe ir sobre un depósito libre dentro de ese radio; el resto, en terreno libre dentro de ese radio, fuera de los depósitos y a más de 11 m de otro edificio (15 m si uno de los dos es un aeropuerto; 7 m si uno es una torre). Si el Truck muere durante la obra, se pierde. Perder un centro de mando solo es derrota si no te queda ninguno.
+Los edificios solo se construyen con un Truck. Selecciona un Truck (clic sobre él) y aparece el panel **CONSTRUCCIÓN** sobre la barra inferior, con **Extractor** (1000 monedas, 8 s), **Centro de mando** (5000 monedas, 20 s), **Estación eléctrica** (800 monedas, 10 s), **Aeropuerto** (3000 monedas, 15 s), **Torre defensora** (1200 monedas, 10 s), **Torre de misiles** (2000 monedas, 14 s) y **Taller** (1500 monedas, 12 s). Al pulsar un botón se paga y empieza la cuenta atrás; cada Truck construye de uno en uno. Al terminar aparece el cartel **READY** sobre el botón: púlsalo y coloca el edificio en el mapa con un clic (Esc o clic derecho cancelan sin perder la obra). El Truck tiene un radio de construcción de 13 m, el mismo alcance que el Abrams: al seleccionarlo, o mientras colocas su edificio, se ve ese círculo a su alrededor. El extractor debe ir sobre un depósito libre dentro de ese radio; el resto, en terreno libre dentro de ese radio, fuera de los depósitos y a más de 11 m de otro edificio (15 m si uno de los dos es un aeropuerto; 7 m si uno es una torre). Si el Truck muere durante la obra, se pierde. Perder un centro de mando solo es derrota si no te queda ninguno.
 
-**Energía.** La barra vertical de la derecha muestra la energía consumida sobre la capacidad disponible: 100 % de base más 30 % por cada estación eléctrica en pie. Cada edificio propio consume mientras esté en pie: centro de mando 15 %, aeropuerto 10 %, extractor 5 %, torre defensora 5 % y torre de misiles 10 % (al empezar, 20 %); la estación eléctrica no consume. Si destruyen una estación, la capacidad baja y la barra puede quedar en rojo, pero los edificios siguen funcionando. Una obra en curso reserva su consumo (tramo translúcido) desde que se paga. Si un edificio no cabe en la energía libre, el Truck no puede empezarlo y no se cobra. Al destruirse un edificio, su energía se libera. La barra pasa a ámbar desde el 80 % y a rojo al llegar al 100 %.
+**Energía.** La barra vertical de la derecha muestra la energía consumida sobre la capacidad disponible: 100 % de base más 30 % por cada estación eléctrica en pie. Cada edificio propio consume mientras esté en pie: centro de mando 15 %, aeropuerto 10 %, extractor 5 %, torre defensora 5 %, torre de misiles 10 % y taller 5 % (al empezar, 20 %); la estación eléctrica no consume. Si destruyen una estación, la capacidad baja y la barra puede quedar en rojo, pero los edificios siguen funcionando. Una obra en curso reserva su consumo (tramo translúcido) desde que se paga. Si un edificio no cabe en la energía libre, el Truck no puede empezarlo y no se cobra. Al destruirse un edificio, su energía se libera. La barra pasa a ámbar desde el 80 % y a rojo al llegar al 100 %.
 
 **Aeropuerto y cazas.** Selecciona un aeropuerto propio para fabricar cazas: **F-35** (2500 monedas, 12 s) y **F-22** (3500 monedas, 15 s; el más rápido). Los cazas disparan misiles guiados, con la misma estela de humo y explosión que los de la torre de misiles. El F-35 lleva 6 misiles de 50 de daño (el doble que el Abrams) con 10 m de alcance; el F-22 lleva 4 de 100 de daño (el cuádruple) con 8 m. Al gastar el último misil, el caza suelta su objetivo y vuelve a su plaza; aparcado, recarga un misil cada 1,5 s. Sin misiles no ataca, aunque se le puede seguir moviendo. Con un solo caza seleccionado, el panel indica los misiles que le quedan. Cada aeropuerto tiene 5 plazas, y los cazas en cola también ocupan plaza. Un caza nuevo aparece aparcado en su plaza; despega al recibir una orden o para defenderse de un enemigo a su alcance. Vuelan a 8 m de altura y pasan por encima de vehículos y edificios. Tras destruir su objetivo vuelven a su plaza; tras una orden de movimiento se quedan sobrevolando ese punto. Si se destruye el aeropuerto, sus cazas siguen en servicio pero ya no tienen dónde volver.
 
 **Torre defensora.** Edificio fijo con una torreta doble que gira hacia su objetivo y dispara sola al enemigo más cercano dentro de su alcance: 13 m, el mismo que el Abrams. Hace 30 de daño cada 1,1 s y tiene 900 de vida. Al colocarla, el círculo de la vista previa muestra su alcance; al seleccionarla, se ve el mismo círculo alrededor.
 
 **Torre de misiles.** Edificio fijo con dos lanzadores que giran hacia el objetivo. Cada 3 s lanza un misil guiado contra el enemigo más cercano a menos de 18 m. El misil persigue a su objetivo y deja una estela de humo de 5 m. Al impactar en el blindaje hace 75 de daño, el triple de un disparo del Abrams, con destello de luz, bola de fuego, chispas, metralla, humo oscuro que sube, onda expansiva en el suelo y una marca de quemado que se desvanece en unos segundos. Si el objetivo muere antes, el misil estalla donde lo vio por última vez sin hacer daño. Tiene 800 de vida.
+
+**Taller.** Edificio con una plataforma en la que cabe cualquier vehículo terrestre, bajo un pórtico con grúa. Con vehículos seleccionados, clic derecho sobre el taller: el primero de la columna aparca en el centro de la plataforma (los vehículos pueden pasar por encima; no los empuja como otros edificios). Mientras un vehículo está parado en la plataforma, si está dañado se repara poco a poco, un 5 % de su vida por segundo, con chispas de soldadura y la luz de la grúa parpadeando. Al seleccionar el taller o el vehículo aparcado se abre el menú **TALLER**, que muestra el estado de la reparación y dos mejoras; cada vehículo solo puede llevar una:
+
+| Mejora | Coste | Daño | Cadencia | Alcance |
+|---|---|---|---|---|
+| Torreta metralleta | 600 | 6 por disparo | 0,3 s | 10 m |
+| Torreta de misiles | 1200 | 50 por misil (doble que el Abrams) | 4 s | 14 m |
+
+La torreta se monta en el techo del vehículo y dispara sola al enemigo más cercano a su alcance (o al objetivo del vehículo, si está a tiro), también mientras se mueve y además de su arma propia. Así, incluso un Truck puede armarse. Los misiles de la torreta son los mismos misiles guiados de la torre, con su estela y su explosión. El nombre de la mejora aparece junto al del vehículo al seleccionarlo. El taller tiene 1000 de vida.
 
 | Puma | 600 | 5 s | Vehículo de combate de infantería: ágil y económico |
 | Artillería | 2000 | 10 s | Largo alcance y daño de área; necesita protección |
@@ -112,6 +122,7 @@ Los cambios en escenas se ven en el editor al guardarlos; los cambios en código
 - `Scripts/NavGrid.cs`: rejilla de paso para vehículos terrestres a partir de árboles y rocas, con búsqueda de rutas A* que los rodean.
 - `Scripts/BattleHud.cs`: interfaz, minimapa interactivo, selección, barras de salud y pausa.
 - `Scripts/Visuals.cs`: primitivas, materiales y anillos de selección.
+- `Scripts/MoveMarker.cs`: efecto de las flechas que marcan el destino de una orden de movimiento.
 - `Scenes/Main.tscn`: punto de entrada con instancias editables del mapa, los vehículos y edificios iniciales.
 
 ## Validación

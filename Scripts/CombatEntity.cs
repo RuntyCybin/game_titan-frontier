@@ -2,7 +2,10 @@ using Godot;
 
 namespace Cybin;
 
-public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant, Airport, F35, F22, DefenseTower, MissileTower }
+public enum UnitKind { Humvee, Abrams, Artillery, Headquarters, Extractor, Puma, Leopard, Truck, PowerPlant, Airport, F35, F22, DefenseTower, MissileTower, Workshop }
+
+// Extra weapon a ground vehicle can have fitted on a workshop platform (one per vehicle).
+public enum VehicleUpgrade { None, MachineGun, MissileLauncher }
 
 [Tool]
 public partial class CombatEntity : Node3D
@@ -49,14 +52,28 @@ public partial class CombatEntity : Node3D
 	public CombatEntity? Home;
 	public Vector3 Pad;
 	public const float FlightAltitude = 8;
-	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant || Kind == UnitKind.Airport || Kind == UnitKind.DefenseTower || Kind == UnitKind.MissileTower;
+	// Workshop upgrade: an extra turret on the roof that fires on its own at the nearest enemy in its
+	// reach, even while the vehicle drives, alongside the vehicle's own weapon.
+	public VehicleUpgrade Upgrade { get; private set; }
+	private Node3D? _mount;
+	private CombatEntity? _upgradeTarget;
+	private float _upgradeCooldown;
+	public static string UpgradeName(VehicleUpgrade upgrade) => upgrade == VehicleUpgrade.MachineGun ? "TORRETA METRALLETA" : "TORRETA DE MISILES";
+	// Machine gun: light, fast bursts. Missile turret: one guided missile of two Abrams shots every 4 s.
+	public static float UpgradeDamage(VehicleUpgrade upgrade) => upgrade == VehicleUpgrade.MachineGun ? 6 : 50;
+	public static float UpgradeInterval(VehicleUpgrade upgrade) => upgrade == VehicleUpgrade.MachineGun ? .3f : 4;
+	public static float UpgradeRange(VehicleUpgrade upgrade) => upgrade == VehicleUpgrade.MachineGun ? 10 : 14;
+	// Where the upgrade's shots and missiles leave from: the front of the roof turret.
+	public Vector3 UpgradeMuzzle => _mount == null ? VisualCenter + Vector3.Up * 1.5f
+		: _mount.GlobalPosition + Vector3.Up * (Upgrade == VehicleUpgrade.MachineGun ? .14f : .45f) - _mount.GlobalBasis.Z.Normalized() * .8f;
+	public bool IsBuilding => Kind == UnitKind.Headquarters || Kind == UnitKind.Extractor || Kind == UnitKind.PowerPlant || Kind == UnitKind.Airport || Kind == UnitKind.DefenseTower || Kind == UnitKind.MissileTower || Kind == UnitKind.Workshop;
 	public bool IsAircraft => Kind == UnitKind.F35 || Kind == UnitKind.F22;
 	public bool Alive => Health > 0 && !IsQueuedForDeletion();
 	public bool HomeAlive => Home != null && IsInstanceValid(Home) && Home.Alive;
 	// Where the unit is drawn: aircraft fly above their ground position.
 	public Vector3 VisualCenter => IsAircraft && _body != null ? Position + Vector3.Up * _body.Position.Y : Position;
 	public string DisplayName => NameOf(Kind);
-	public static string NameOf(UnitKind kind) => kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", UnitKind.Airport => "AEROPUERTO", UnitKind.F35 => "F-35", UnitKind.F22 => "F-22", UnitKind.DefenseTower => "TORRE DEFENSORA", UnitKind.MissileTower => "TORRE DE MISILES", _ => "EXTRACTOR" };
+	public static string NameOf(UnitKind kind) => kind switch { UnitKind.Humvee => "HUMVEE", UnitKind.Abrams => "ABRAMS", UnitKind.Artillery => "ARTILLERÍA", UnitKind.Puma => "PUMA", UnitKind.Leopard => "LEOPARD", UnitKind.Truck => "TRUCK", UnitKind.Headquarters => "CENTRO DE MANDO", UnitKind.PowerPlant => "ESTACIÓN ELÉCTRICA", UnitKind.Airport => "AEROPUERTO", UnitKind.F35 => "F-35", UnitKind.F22 => "F-22", UnitKind.DefenseTower => "TORRE DEFENSORA", UnitKind.MissileTower => "TORRE DE MISILES", UnitKind.Workshop => "TALLER", _ => "EXTRACTOR" };
 	private MeshInstance3D _ring = null!;
 	private MeshInstance3D? _rangeRing;
 	private Node3D _body = null!;
@@ -147,6 +164,7 @@ public partial class CombatEntity : Node3D
 			if (IsAircraft && HomeAlive) { Destination = Pad; Moving = true; AttackMove = false; Follow = null; }
 		}
 		if (IsAircraft) Fly(dt);
+		if (Upgrade != VehicleUpgrade.None) FireUpgrade(dt);
 		// A fighter with no missiles left drops its target and cannot pick another until it rearms.
 		if (OutOfMissiles && Target != null) { Target = null; ReturnToRearm(); }
 		if (Target == null && Damage > 0 && !OutOfMissiles && (!Moving || AttackMove || IsBuilding)) Target = Battle.NearestEnemy(this, Range);
@@ -194,6 +212,82 @@ public partial class CombatEntity : Node3D
 		if (MissileCapacity > 0) Missiles--;
 		Battle.Shoot(this, target);
 		if (OutOfMissiles) { Target = null; ReturnToRearm(); }
+	}
+
+	// The roof turret keeps the vehicle's target while it is in reach, otherwise takes the nearest enemy,
+	// swings round to it and fires; with nothing to shoot it turns back to face forward.
+	private void FireUpgrade(float dt)
+	{
+		_upgradeCooldown -= dt;
+		float range = UpgradeRange(Upgrade);
+		bool InReach(CombatEntity? enemy) => enemy != null && IsInstanceValid(enemy) && enemy.Alive && enemy.Team != Team && enemy.Position.DistanceTo(Position) <= range + enemy.Radius;
+		if (!InReach(_upgradeTarget)) _upgradeTarget = InReach(Target) ? Target : Battle.NearestEnemy(this, range);
+		float aim = 0;
+		if (_upgradeTarget != null)
+		{
+			var dir = _upgradeTarget.Position - Position;
+			aim = Mathf.Atan2(-dir.X, -dir.Z) - _body.Rotation.Y;
+		}
+		if (_mount != null) _mount.Rotation = new(0, Mathf.LerpAngle(_mount.Rotation.Y, aim, dt * 10), 0);
+		if (_upgradeTarget == null || _upgradeCooldown > 0) return;
+		_upgradeCooldown = UpgradeInterval(Upgrade);
+		Battle.FireUpgrade(this, _upgradeTarget);
+	}
+
+	// Fits the workshop upgrade: the turret model goes on the highest point of the roof.
+	public void InstallUpgrade(VehicleUpgrade upgrade)
+	{
+		if (upgrade == VehicleUpgrade.None || Upgrade != VehicleUpgrade.None) return;
+		Upgrade = upgrade;
+		_upgradeCooldown = 0;
+		var toBody = _body.GlobalTransform.AffineInverse();
+		var boxes = new System.Collections.Generic.List<Aabb>();
+		Aabb? bounds = null;
+		foreach (Node child in _body.FindChildren("*", "MeshInstance3D", true, false))
+			if (child is MeshInstance3D { Mesh: not null } mesh)
+			{
+				var box = toBody * mesh.GlobalTransform * mesh.GetAabb();
+				boxes.Add(box);
+				bounds = bounds?.Merge(box) ?? box;
+			}
+		var whole = bounds ?? new Aabb(Vector3.Zero, new Vector3(1, 2, 1));
+		// The roof is the top of the broad parts: antennas, barrels and other thin pieces do not count.
+		float footprint = whole.Size.X * whole.Size.Z, roof = 0;
+		foreach (var box in boxes)
+			if (box.Size.X * box.Size.Z >= footprint * .12f) roof = Mathf.Max(roof, box.End.Y);
+		var top = new Aabb(whole.Position, new Vector3(whole.Size.X, (roof > 0 ? roof : whole.End.Y) - whole.Position.Y, whole.Size.Z));
+		// Built at real size whatever the scale of the vehicle model.
+		var scale = _body.Scale;
+		_mount = new Node3D { Name = "Upgrade", Position = new(0, top.End.Y, top.GetCenter().Z), Scale = new(1 / scale.X, 1 / scale.Y, 1 / scale.Z) };
+		_body.AddChild(_mount);
+		Color accent = Team == 0 ? Visuals.Cyan : Visuals.Red;
+		Color armor = Team == 0 ? new Color("344b58") : new Color("65443f");
+		MeshInstance3D Part(Mesh mesh, Vector3 position, Color color, bool glow = false, Vector3? rotation = null)
+		{
+			var part = new MeshInstance3D { Mesh = mesh, Position = position, MaterialOverride = Visuals.Material(color, glow), RotationDegrees = rotation ?? Vector3.Zero };
+			_mount.AddChild(part);
+			return part;
+		}
+		var dark = new Color("1a2228");
+		if (upgrade == VehicleUpgrade.MachineGun)
+		{
+			Part(new CylinderMesh { TopRadius = .3f, BottomRadius = .34f, Height = .12f, RadialSegments = 10 }, new(0, .06f, 0), armor);
+			Part(new BoxMesh { Size = new(.5f, .26f, .55f) }, new(0, .25f, .05f), armor.Lightened(.15f));
+			Part(new BoxMesh { Size = new(.18f, .2f, .3f) }, new(.34f, .24f, .1f), armor);
+			Part(new CylinderMesh { TopRadius = .04f, BottomRadius = .05f, Height = .9f, RadialSegments = 8 }, new(0, .28f, -.62f), dark, false, new(-90, 0, 0));
+			Part(new CylinderMesh { TopRadius = .065f, BottomRadius = .065f, Height = .14f, RadialSegments = 8 }, new(0, .28f, -1.04f), dark, false, new(-90, 0, 0));
+			Part(new BoxMesh { Size = new(.52f, .04f, .12f) }, new(0, .39f, -.12f), accent, true);
+		}
+		else
+		{
+			Part(new CylinderMesh { TopRadius = .34f, BottomRadius = .38f, Height = .14f, RadialSegments = 10 }, new(0, .07f, 0), armor);
+			Part(new BoxMesh { Size = new(.26f, .3f, .3f) }, new(0, .28f, 0), armor);
+			Part(new BoxMesh { Size = new(.9f, .46f, .8f) }, new(0, .6f, .05f), armor.Lightened(.15f), false, new(8, 0, 0));
+			// Four tubes in a 2 x 2 block, their caps lit in the team colour.
+			for (int i = 0; i < 4; i++)
+				Part(new CylinderMesh { TopRadius = .09f, BottomRadius = .09f, Height = .06f, RadialSegments = 8 }, new(i % 2 == 0 ? -.21f : .21f, i < 2 ? .5f : .72f, -.37f), accent, true, new(-82, 0, 0));
+			Part(new BoxMesh { Size = new(.92f, .05f, .1f) }, new(0, .86f, .3f), accent, true, new(8, 0, 0));
+		}
 	}
 
 	private void ReturnToRearm()
@@ -248,7 +342,8 @@ public partial class CombatEntity : Node3D
 		Vector3 separation = Vector3.Zero;
 		foreach (var other in Battle.Entities)
 		{
-			if (other == this || !other.Alive || other.IsAircraft != IsAircraft) continue;
+			// A workshop platform is driven onto, not around.
+			if (other == this || !other.Alive || other.IsAircraft != IsAircraft || other.Kind == UnitKind.Workshop) continue;
 			Vector3 away = Position - other.Position;
 			float distance = away.Length();
 			float gap = Radius + other.Radius + .25f;
@@ -307,7 +402,8 @@ public partial class CombatEntity : Node3D
 	{
 		foreach (var other in Battle.Entities)
 		{
-			if (other == this || !other.Alive || other.IsAircraft != IsAircraft) continue;
+			// A workshop platform is driven onto, not around.
+			if (other == this || !other.Alive || other.IsAircraft != IsAircraft || other.Kind == UnitKind.Workshop) continue;
 			Vector3 away = Position - other.Position; away.Y = 0;
 			float distance = away.Length(), gap = Radius + other.Radius;
 			if (distance >= gap) continue;

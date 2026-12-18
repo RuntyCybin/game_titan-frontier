@@ -121,6 +121,13 @@ public static class Effects
 		return burst;
 	}
 
+	// Welding sparks: a small spray of white-hot sparks that fall and cool to orange.
+	public static void WeldSparks(Node3D parent, Vector3 at)
+	{
+		var sparks = Burst(parent, at, 10, .45f, Puff(.07f), 2, 5, 70, new(0, -9, 0));
+		sparks.ColorRamp = Ramp((0, new Color(1, 1, .9f)), (.4f, new Color(1, .8f, .4f)), (1, new Color(1, .45f, .1f, 0)));
+	}
+
 	// Missile explosion: flash, fireball, sparks, flying debris, rising smoke, a shockwave on the
 	// ground and a scorch mark that fades away. Ground effects are skipped for hits high in the air.
 	public static void MissileExplosion(Node3D parent, Vector3 at, int team)

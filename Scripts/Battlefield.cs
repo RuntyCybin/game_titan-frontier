@@ -16,7 +16,7 @@ public partial class Battlefield : Node3D
 	public Camera3D Camera = null!;
 	public CombatEntity PlayerBase = null!, EnemyBase = null!;
 	public BattleHud Hud = null!;
-	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5, DefenseTowerCost = 1200, MissileTowerCost = 2000;
+	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5, DefenseTowerCost = 1200, MissileTowerCost = 2000, WorkshopCost = 1500, MachineGunCost = 600, MissileLauncherCost = 1200;
 	// Same reach as the Abrams (Range in DefenseTower.tscn); used to draw the range while placing a tower.
 	public const float DefenseTowerRange = 13;
 	// Missile tower reach (Range in MissileTower.tscn): longer than the gun tower, which it backs up.
@@ -93,6 +93,7 @@ public partial class Battlefield : Node3D
 	[Export] public PackedScene AirportScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/Airport.tscn");
 	[Export] public PackedScene DefenseTowerScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/DefenseTower.tscn");
 	[Export] public PackedScene MissileTowerScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/MissileTower.tscn");
+	[Export] public PackedScene WorkshopScene { get; set; } = GD.Load<PackedScene>("res://Scenes/Buildings/Workshop.tscn");
 	[Export] public PackedScene F35Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F35.tscn");
 	[Export] public PackedScene F22Scene { get; set; } = GD.Load<PackedScene>("res://Scenes/Units/F22.tscn");
 
@@ -100,7 +101,7 @@ public partial class Battlefield : Node3D
 	{
 		UnitKind.Humvee => HumveeScene, UnitKind.Abrams => AbramsScene,
 		UnitKind.Artillery => ArtilleryScene, UnitKind.Puma => PumaScene, UnitKind.Leopard => LeopardScene, UnitKind.Truck => TruckScene, UnitKind.Headquarters => HeadquartersScene, UnitKind.PowerPlant => PowerPlantScene,
-		UnitKind.Airport => AirportScene, UnitKind.F35 => F35Scene, UnitKind.F22 => F22Scene, UnitKind.DefenseTower => DefenseTowerScene, UnitKind.MissileTower => MissileTowerScene,
+		UnitKind.Airport => AirportScene, UnitKind.F35 => F35Scene, UnitKind.F22 => F22Scene, UnitKind.DefenseTower => DefenseTowerScene, UnitKind.MissileTower => MissileTowerScene, UnitKind.Workshop => WorkshopScene,
 		_ => ExtractorScene
 	};
 
@@ -162,6 +163,7 @@ public partial class Battlefield : Node3D
 		if (NextWave <= 0) LaunchWave();
 		TickConstruction(dt);
 		TickAirports(dt);
+		TickWorkshops(dt);
 		UpdateRallyMarker();
 		if (BuildMode &&(PlaceTruck == null || !IsInstanceValid(PlaceTruck) || !PlaceTruck.Alive)) { BuildMode = false; PlaceTruck = null; }
 		_buildPreview.Visible = BuildMode;
@@ -195,8 +197,8 @@ public partial class Battlefield : Node3D
 		}
 		return gained;
 	}
-	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, UnitKind.Airport => AirportCost, UnitKind.F35 => 2500, UnitKind.F22 => 3500, UnitKind.DefenseTower => DefenseTowerCost, UnitKind.MissileTower => MissileTowerCost, _ => ExtractorCost };
-	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, UnitKind.Airport => 15, UnitKind.F35 => 12, UnitKind.F22 => 15, UnitKind.MissileTower => 14, _ => 10 };
+	public static int Cost(UnitKind kind) => kind switch { UnitKind.Humvee => 300, UnitKind.Abrams => 1000, UnitKind.Puma => 600, UnitKind.Leopard => 1500, UnitKind.Artillery => 2000, UnitKind.Truck => 800, UnitKind.Headquarters => HeadquartersCost, UnitKind.PowerPlant => PowerPlantCost, UnitKind.Airport => AirportCost, UnitKind.F35 => 2500, UnitKind.F22 => 3500, UnitKind.DefenseTower => DefenseTowerCost, UnitKind.MissileTower => MissileTowerCost, UnitKind.Workshop => WorkshopCost, _ => ExtractorCost };
+	public static float BuildTime(UnitKind kind) => kind switch { UnitKind.Humvee => 4, UnitKind.Abrams => 7, UnitKind.Puma => 5, UnitKind.Leopard => 8, UnitKind.Truck => 6, UnitKind.Headquarters => 20, UnitKind.Extractor => 8, UnitKind.PowerPlant => 10, UnitKind.Airport => 15, UnitKind.F35 => 12, UnitKind.F22 => 15, UnitKind.MissileTower => 14, UnitKind.Workshop => 12, _ => 10 };
 
 	public void Train(UnitKind kind)
 	{
@@ -280,7 +282,7 @@ public partial class Battlefield : Node3D
 	// building draws a share while it stands, and one under construction on a truck holds its share in reserve.
 	public const int BasePower = 100, PowerPerPlant = 30;
 	public int PowerCapacity => BasePower + Entities.Count(e => e.Team == 0 && e.Alive && e.Kind == UnitKind.PowerPlant) * PowerPerPlant;
-	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Airport => 10, UnitKind.Extractor => 5, UnitKind.DefenseTower => 5, UnitKind.MissileTower => 10, _ => 0 };
+	public static int PowerUse(UnitKind kind) => kind switch { UnitKind.Headquarters => 15, UnitKind.Airport => 10, UnitKind.Extractor => 5, UnitKind.DefenseTower => 5, UnitKind.MissileTower => 10, UnitKind.Workshop => 5, _ => 0 };
 	public int PowerUsed => Entities.Where(e => e.Team == 0 && e.Alive && e.IsBuilding).Sum(e => PowerUse(e.Kind));
 	public int PowerReserved => Entities.Where(e => e.Team == 0 && e.Alive && e.BuildKind != null).Sum(e => PowerUse(e.BuildKind!.Value));
 	public int PowerFree => PowerCapacity - PowerUsed - PowerReserved;
@@ -289,7 +291,7 @@ public partial class Battlefield : Node3D
 	public bool StartConstruction(CombatEntity truck, UnitKind kind)
 	{
 		if (Ended || Paused || truck.Kind != UnitKind.Truck || !truck.Alive) return false;
-		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant && kind != UnitKind.Airport && kind != UnitKind.DefenseTower && kind != UnitKind.MissileTower) return false;
+		if (kind != UnitKind.Extractor && kind != UnitKind.Headquarters && kind != UnitKind.PowerPlant && kind != UnitKind.Airport && kind != UnitKind.DefenseTower && kind != UnitKind.MissileTower && kind != UnitKind.Workshop) return false;
 		if (truck.BuildKind != null) { Status = "Este Truck ya tiene una obra en curso."; return false; }
 		if (PowerUse(kind) > PowerFree) { Status = $"Energía insuficiente: {BuildingName(kind)} necesita {PowerUse(kind)} % y quedan {Mathf.Max(0, PowerFree)} %."; return false; }
 		if (Credits < Cost(kind)) { Status = "Monedas insuficientes."; return false; }
@@ -331,7 +333,7 @@ public partial class Battlefield : Node3D
 		Spawn(kind, 0, spot);
 		PlaceTruck.BuildKind = null; PlaceTruck.BuildReady = false; PlaceTruck.BuildRemaining = 0;
 		PlaceTruck = null; BuildMode = false;
-		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : kind == UnitKind.DefenseTower ? "Torre defensora operativa: dispara sola a los enemigos a su alcance." : kind == UnitKind.MissileTower ? "Torre de misiles operativa: lanza misiles guiados a los enemigos a su alcance." : kind == UnitKind.Airport ? $"Aeropuerto operativo: selecciónalo para fabricar cazas (máximo {AirportCapacity})." : "Nuevo centro de mando operativo.";
+		Status = kind == UnitKind.Extractor ? $"Extractor operativo. +{ExtractorRate} monedas por segundo." : kind == UnitKind.PowerPlant ? $"Estación eléctrica operativa. +{PowerPerPlant} % de energía." : kind == UnitKind.DefenseTower ? "Torre defensora operativa: dispara sola a los enemigos a su alcance." : kind == UnitKind.MissileTower ? "Torre de misiles operativa: lanza misiles guiados a los enemigos a su alcance." : kind == UnitKind.Workshop ? "Taller operativo: lleva un vehículo a su plataforma para repararlo y mejorarlo." : kind == UnitKind.Airport ? $"Aeropuerto operativo: selecciónalo para fabricar cazas (máximo {AirportCapacity})." : "Nuevo centro de mando operativo.";
 		return true;
 	}
 
@@ -357,26 +359,11 @@ public partial class Battlefield : Node3D
 
 	public void Shoot(CombatEntity source, CombatEntity target)
 	{
-		if (source.Kind == UnitKind.MissileTower || source.IsAircraft) { LaunchMissile(source, target); return; }
+		if (source.Kind == UnitKind.MissileTower || source.IsAircraft) { LaunchMissile(source, target, source.Damage); return; }
 		Vector3 start = source.VisualCenter + new Vector3(0, source.IsBuilding ? 3 : source.IsAircraft ? .5f : 1.5f, 0);
-		Vector3 impactSide = (source.Position - target.Position).Normalized();
-		Vector3 end = target.VisualCenter + new Vector3(0, target.IsBuilding ? 1.8f : target.IsAircraft ? .5f : 1.1f, 0) + impactSide * target.Radius;
-		var trace = Visuals.Box(this, new(source.Kind == UnitKind.Artillery ? .16f : .07f, .07f, start.DistanceTo(end)), (start + end) / 2, source.Team == 0 ? Visuals.Cyan : Visuals.Red, true);
-		if (start.DistanceTo(end) > .01f) trace.LookAt(end);
-		var tween = CreateTween(); tween.TweenInterval(.09); tween.TweenCallback(Callable.From(trace.QueueFree));
-		_pixelImpactScene ??= GD.Load<PackedScene>("res://Scenes/Effects/PixelImpact.tscn");
-		var impact = _pixelImpactScene.Instantiate<PixelImpact>();
-		impact.Position = end;
-		if (source.Kind == UnitKind.Artillery)
-		{
-			impact.Amount = 20;
-			impact.InitialVelocityMax = 6;
-			impact.ScaleAmountMin = .85f;
-			impact.ScaleAmountMax = 1.7f;
-		}
-		// Keep the burst in the battlefield so a lethal hit cannot delete it with its target.
-		AddChild(impact);
-		if (source.Kind == UnitKind.Artillery)
+		bool artillery = source.Kind == UnitKind.Artillery;
+		Tracer(source, start, target, artillery ? .16f : .07f, artillery ? 2 : 1);
+		if (artillery)
 		{
 			foreach (var victim in Entities.ToArray())
 				if (victim.Alive && victim.Team != source.Team && victim.Position.DistanceTo(target.Position) <= 3.5f) victim.TakeDamage(source.Damage);
@@ -384,18 +371,111 @@ public partial class Battlefield : Node3D
 		else target.TakeDamage(source.Damage);
 	}
 
+	// A shot's tracer from the muzzle to the target's hull and the burst where it hits; weight scales the
+	// burst (2 for artillery, below 1 for a machine-gun round).
+	private void Tracer(CombatEntity source, Vector3 start, CombatEntity target, float width, float weight)
+	{
+		Vector3 impactSide = (source.Position - target.Position).Normalized();
+		Vector3 end = target.VisualCenter + new Vector3(0, target.IsBuilding ? 1.8f : target.IsAircraft ? .5f : 1.1f, 0) + impactSide * target.Radius;
+		var trace = Visuals.Box(this, new(width, width, start.DistanceTo(end)), (start + end) / 2, source.Team == 0 ? Visuals.Cyan : Visuals.Red, true);
+		if (start.DistanceTo(end) > .01f) trace.LookAt(end);
+		var tween = CreateTween(); tween.TweenInterval(weight < 1 ? .05 : .09); tween.TweenCallback(Callable.From(trace.QueueFree));
+		_pixelImpactScene ??= GD.Load<PackedScene>("res://Scenes/Effects/PixelImpact.tscn");
+		var impact = _pixelImpactScene.Instantiate<PixelImpact>();
+		impact.Position = end;
+		if (weight > 1)
+		{
+			impact.Amount = 20;
+			impact.InitialVelocityMax = 6;
+			impact.ScaleAmountMin = .85f;
+			impact.ScaleAmountMax = 1.7f;
+		}
+		else if (weight < 1)
+		{
+			impact.Amount = Mathf.Max(2, impact.Amount / 2);
+			impact.ScaleAmountMin *= .6f;
+			impact.ScaleAmountMax *= .6f;
+		}
+		// Keep the burst in the battlefield so a lethal hit cannot delete it with its target.
+		AddChild(impact);
+	}
+
 	// Missile towers and fighters launch guided missiles, alternating left and right; damage lands on impact.
+	// A vehicle's missile turret launches from its roof (from).
 	private bool _leftPod;
-	private void LaunchMissile(CombatEntity source, CombatEntity target)
+	private void LaunchMissile(CombatEntity source, CombatEntity target, float damage, Vector3? from = null)
 	{
 		var toward = target.Position - source.Position; toward.Y = 0;
 		toward = toward.LengthSquared() > .01f ? toward.Normalized() : Vector3.Forward;
 		_leftPod = !_leftPod;
 		var side = toward.Cross(Vector3.Up) * (_leftPod ? -.62f : .62f);
-		var missile = new Missile { Battle = this, Source = source, Target = target, Damage = source.Damage, Team = source.Team };
-		// Towers fire from their pods; fighters from under alternate wings.
-		missile.Position = source.IsAircraft ? source.VisualCenter + new Vector3(0, -.3f, 0) + side * .9f : source.Position + new Vector3(0, 4.4f, 0) + toward * 1.2f + side;
+		var missile = new Missile { Battle = this, Source = source, Target = target, Damage = damage, Team = source.Team };
+		// Towers fire from their pods; fighters from under alternate wings; roof turrets from alternate tubes.
+		missile.Position = from is { } muzzle ? muzzle + side * .35f
+			: source.IsAircraft ? source.VisualCenter + new Vector3(0, -.3f, 0) + side * .9f : source.Position + new Vector3(0, 4.4f, 0) + toward * 1.2f + side;
 		AddChild(missile);
+	}
+
+	// A shot from a vehicle's workshop upgrade: a machine-gun round, or a guided missile.
+	public void FireUpgrade(CombatEntity source, CombatEntity target)
+	{
+		float damage = CombatEntity.UpgradeDamage(source.Upgrade);
+		if (source.Upgrade == VehicleUpgrade.MissileLauncher) { LaunchMissile(source, target, damage, source.UpgradeMuzzle); return; }
+		Tracer(source, source.UpgradeMuzzle, target, .04f, .5f);
+		target.TakeDamage(damage);
+	}
+
+	// Workshop: a ground vehicle standing still on the platform is repaired a share of its health every
+	// second, and can be fitted with one upgrade.
+	public const float WorkshopPadRadius = 1.6f, RepairShare = .05f;
+	public static int UpgradeCost(VehicleUpgrade upgrade) => upgrade == VehicleUpgrade.MachineGun ? MachineGunCost : MissileLauncherCost;
+
+	// The vehicle on a workshop's platform: one of its team's ground vehicles, stopped near the centre.
+	public CombatEntity? VehicleOnPad(CombatEntity workshop) => Entities
+		.Where(e => e.Alive && e.Team == workshop.Team && !e.IsBuilding && !e.IsAircraft && !e.Moving && e.Position.DistanceTo(workshop.Position) < WorkshopPadRadius)
+		.OrderBy(e => e.Position.DistanceSquaredTo(workshop.Position)).FirstOrDefault();
+
+	public CombatEntity? WorkshopUnder(CombatEntity vehicle) => vehicle.IsBuilding || vehicle.IsAircraft ? null
+		: Entities.FirstOrDefault(w => w.Alive && w.Kind == UnitKind.Workshop && w.Team == vehicle.Team && VehicleOnPad(w) == vehicle);
+
+	// The vehicle the workshop menu is for: the one on the platform of a selected workshop, or a selected
+	// vehicle that is on a platform.
+	public CombatEntity? SelectedWorkshopVehicle => Selection
+		.Where(e => e.Alive && e.Team == 0)
+		.Select(e => e.Kind == UnitKind.Workshop ? VehicleOnPad(e) : WorkshopUnder(e) != null ? e : null)
+		.FirstOrDefault(v => v != null);
+
+	private readonly Dictionary<CombatEntity, float> _weldTimers = new();
+	private void TickWorkshops(float dt)
+	{
+		foreach (var workshop in Entities.Where(e => e.Alive && e.Kind == UnitKind.Workshop).ToList())
+		{
+			var vehicle = VehicleOnPad(workshop);
+			bool repairing = vehicle != null && vehicle.Health < vehicle.MaxHealth;
+			if (repairing) vehicle!.Health = Mathf.Min(vehicle.MaxHealth, vehicle.Health + vehicle.MaxHealth * RepairShare * dt);
+			// Welding while it works: a flickering light from the hoist and sparks off the hull.
+			if (workshop.GetNodeOrNull<OmniLight3D>("Body/WeldLight") is { } light) light.LightEnergy = repairing ? _rng.RandfRange(.8f, 3.2f) : 0;
+			_weldTimers.TryGetValue(workshop, out float timer);
+			timer -= dt;
+			if (repairing && timer <= 0)
+			{
+				timer = .35f;
+				Effects.WeldSparks(this, vehicle!.Position + new Vector3(_rng.RandfRange(-.7f, .7f), _rng.RandfRange(1.1f, 1.9f), _rng.RandfRange(-.9f, .9f)));
+			}
+			_weldTimers[workshop] = timer;
+		}
+	}
+
+	public bool BuyUpgrade(CombatEntity vehicle, VehicleUpgrade upgrade)
+	{
+		if (Ended || Paused || upgrade == VehicleUpgrade.None || !vehicle.Alive || vehicle.Team != 0) return false;
+		if (WorkshopUnder(vehicle) == null) { Status = "Lleva el vehículo a la plataforma de un taller para mejorarlo."; return false; }
+		if (vehicle.Upgrade != VehicleUpgrade.None) { Status = $"{vehicle.DisplayName} ya lleva {CombatEntity.UpgradeName(vehicle.Upgrade)}."; return false; }
+		if (Credits < UpgradeCost(upgrade)) { Status = "Monedas insuficientes."; return false; }
+		Credits -= UpgradeCost(upgrade);
+		vehicle.InstallUpgrade(upgrade);
+		Status = $"{CombatEntity.UpgradeName(upgrade)} instalada en {vehicle.DisplayName}.";
+		return true;
 	}
 
 	public void MissileImpact(Missile missile)
@@ -421,7 +501,7 @@ public partial class Battlefield : Node3D
 		}
 		// Lives independently of the destroyed unit and cleans itself up when finished.
 		AddChild(explosion);
-		Selection.Remove(entity); Entities.Remove(entity); _doorTweens.Remove(entity);
+		Selection.Remove(entity); Entities.Remove(entity); _doorTweens.Remove(entity); _weldTimers.Remove(entity);
 		if (entity.Team == 1 && !entity.IsBuilding)
 		{
 			int bounty = Cost(entity.Kind) / 10;
@@ -713,6 +793,9 @@ public partial class Battlefield : Node3D
 		var units = Selection.Where(e => e.Alive && e.Team == 0 && !e.IsBuilding).ToArray();
 		if (units.Length == 0) return;
 		var target = EnemyAt(position);
+		// Right-click on one of our workshops: the column ends with its leader parked on the platform centre.
+		var workshop = Entities.FirstOrDefault(e => e.Alive && e.Team == 0 && e.Kind == UnitKind.Workshop && e.Position.DistanceTo(position) < e.Radius);
+		if (workshop != null) position = workshop.Position;
 		float limit = MapSize / 2 - 3, back = 0;
 		// Fighters fly straight there instead of joining the column, spread around the clicked point.
 		var aircraft = units.Where(e => e.IsAircraft).ToArray();
@@ -724,7 +807,7 @@ public partial class Battlefield : Node3D
 			aircraft[i].Moving = true; aircraft[i].AttackMove = attackMove;
 		}
 		units = units.Where(e => !e.IsAircraft).ToArray();
-		Status = target != null ? "Objetivo fijado." : attackMove ? "Avanzando con ataque automático." : units.Length > 0 ? "Desplazamiento en columna." : "Cazas en vuelo.";
+		Status = target != null ? "Objetivo fijado." : workshop != null && units.Length > 0 ? "Rumbo al taller: en la plataforma se repara y se puede mejorar." : attackMove ? "Avanzando con ataque automático." : units.Length > 0 ? "Desplazamiento en columna." : "Cazas en vuelo.";
 		if (target != null) MarkTarget(target);
 		else MarkGround(position, attackMove ? Visuals.Red : Visuals.Cyan);
 		if (units.Length == 0) return;
@@ -763,10 +846,11 @@ public partial class Battlefield : Node3D
 		click.Play(target.Radius);
 	}
 
+	// Arrowheads closing in on the clicked point (see MoveMarker).
 	private void MarkGround(Vector3 position, Color color)
 	{
-		var marker = Visuals.Ring(this, 1, color); marker.Position = position + new Vector3(0, .12f, 0);
-		var tween = CreateTween(); tween.TweenProperty(marker, "scale", Vector3.One * .1f, .6); tween.TweenCallback(Callable.From(marker.QueueFree));
+		// Grown with the zoom so it keeps about the same size on screen.
+		MoveMarker.Play(this, position, color).Scale = Vector3.One * Mathf.Max(.7f, Camera.Size / 28);
 	}
 
 	private void RunSmokeChecks()
@@ -869,6 +953,39 @@ public partial class Battlefield : Node3D
 			MissileImpact(missile);
 			if (mark.Health != mark.MaxHealth - 3 * abramsShot) throw new Exception("Missile damage");
 			missile.QueueFree(); Entities.Remove(mark); mark.QueueFree();
+			// Workshop: built like the others. A damaged vehicle stopped on its platform is repaired; there,
+			// and only there, it can be fitted with one paid upgrade, which then fires by itself.
+			int beforeShop = Credits;
+			if (!StartConstruction(truck, UnitKind.Workshop) || Credits != beforeShop - WorkshopCost) throw new Exception("Workshop construction");
+			truck.BuildRemaining = 0; truck.BuildReady = true;
+			if (!BeginPlacement(truck) || !PlaceBuilding(truck.Position + new Vector3(6, 0, -9))) throw new Exception($"Workshop placement: {Status}");
+			var shop = Entities.Last(e => e.Kind == UnitKind.Workshop);
+			var patient = Spawn(UnitKind.Abrams, 0, shop.Position + new Vector3(5, 0, 0));
+			if (VehicleOnPad(shop) != null || BuyUpgrade(patient, VehicleUpgrade.MachineGun) || patient.Upgrade != VehicleUpgrade.None) throw new Exception("Upgrade off the platform");
+			patient.Position = shop.Position + new Vector3(.3f, 0, 0);
+			patient.Health = patient.MaxHealth / 2;
+			TickWorkshops(1);
+			if (!Mathf.IsEqualApprox(patient.Health, patient.MaxHealth * (.5f + RepairShare))) throw new Exception("Workshop repair");
+			SetSelection(new[] { shop });
+			if (SelectedWorkshopVehicle != patient) throw new Exception("Workshop menu vehicle");
+			int beforeUpgrade = Credits;
+			if (!BuyUpgrade(patient, VehicleUpgrade.MachineGun) || Credits != beforeUpgrade - MachineGunCost || patient.GetNodeOrNull("Body/Upgrade") == null) throw new Exception("Machine gun upgrade");
+			if (BuyUpgrade(patient, VehicleUpgrade.MissileLauncher) || Credits != beforeUpgrade - MachineGunCost || patient.Upgrade != VehicleUpgrade.MachineGun) throw new Exception("Second upgrade");
+			var foe = Spawn(UnitKind.Humvee, 1, shop.Position + new Vector3(0, 0, 6));
+			FireUpgrade(patient, foe);
+			if (foe.Health != foe.MaxHealth - CombatEntity.UpgradeDamage(VehicleUpgrade.MachineGun)) throw new Exception("Machine gun damage");
+			// An unarmed truck parked on the platform (nearer the centre) gets the missile turret instead.
+			var hauler = Spawn(UnitKind.Truck, 0, shop.Position);
+			if (VehicleOnPad(shop) != hauler || !BuyUpgrade(hauler, VehicleUpgrade.MissileLauncher)) throw new Exception("Missile turret upgrade");
+			float foeHealth = foe.Health;
+			FireUpgrade(hauler, foe);
+			var turretMissile = GetChildren().OfType<Missile>().Last();
+			if (turretMissile.Source != hauler || foe.Health != foeHealth) throw new Exception("Missile turret launch");
+			MissileImpact(turretMissile);
+			if (foe.Health != foeHealth - CombatEntity.UpgradeDamage(VehicleUpgrade.MissileLauncher)) throw new Exception("Missile turret damage");
+			SetSelection(Array.Empty<CombatEntity>());
+			foreach (var spent in GetChildren().OfType<Missile>()) spent.QueueFree();
+			foreach (var extra in new[] { patient, hauler, foe, shop }) { Entities.Remove(extra); extra.QueueFree(); }
 			Entities.Remove(launcher); launcher.QueueFree(); Credits = creditsBeforeTower;
 			Entities.Remove(truck); truck.QueueFree();
 			// Scenery blocks vehicles: there are obstacles, a spot on one is moved off it, and a route

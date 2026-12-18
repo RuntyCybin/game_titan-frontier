@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/CombatEntity.cs" id="1_workshop"]
+
+[sub_resource type="StandardMaterial3D" id="Material_foundation"]
+albedo_color = Color(0.09019608, 0.12941177, 0.16862746, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Mesh_slab"]
+size = Vector3(7.4, 0.06, 7.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_plate"]
+albedo_color = Color(0.2, 0.235, 0.255, 1)
+metallic = 0.4
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="Mesh_plate"]
+size = Vector3(6.2, 0.03, 6.2)
+
+[sub_resource type="StandardMaterial3D" id="Material_accent"]
+albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
+roughness = 0.78
+emission_enabled = true
+emission = Color(0.28235295, 0.89411765, 0.8352941, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="Mesh_edge_long"]
+size = Vector3(6.2, 0.03, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_edge_side"]
+size = Vector3(0.12, 0.03, 6.2)
+
+[sub_resource type="TorusMesh" id="Mesh_pad_ring"]
+inner_radius = 1.5
+outer_radius = 1.62
+rings = 48
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="Material_armor"]
+albedo_color = Color(0.20392157, 0.29411766, 0.34509805, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+size = Vector3(0.4, 4.6, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_post_foot"]
+size = Vector3(0.8, 0.3, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Material_upper"]
+albedo_color = Color(0.24, 0.34, 0.39, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Mesh_beam"]
+size = Vector3(7.3, 0.45, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_hoist"]
+size = Vector3(0.9, 0.5, 0.7)
+
+[sub_resource type="CylinderMesh" id="Mesh_cable"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.0
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="Mesh_tool"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_lamp"]
+size = Vector3(0.5, 0.08, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_bench"]
+size = Vector3(5.2, 1.0, 0.7)
+
+[sub_resource type="BoxMesh" id="Mesh_rack"]
+size = Vector3(5.2, 1.6, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_bench_stripe"]
+size = Vector3(5.22, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_rack_tool"]
+size = Vector3(0.14, 0.9, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Material_dark"]
+albedo_color = Color(0.1, 0.12, 0.14, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Material_selection"]
+albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
+roughness = 0.78
+emission_enabled = true
+emission = Color(0.28235295, 0.89411765, 0.8352941, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="TorusMesh" id="Mesh_selection"]
+inner_radius = 3.895
+outer_radius = 4.005
+rings = 48
+ring_segments = 8
+
+[node name="Workshop" type="Node3D"]
+script = ExtResource("1_workshop")
+Kind = 14
+MaxHealth = 1000
+Speed = 0
+Range = 1
+Damage = 0
+Radius = 3.6
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Slab" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+material_override = SubResource("Material_foundation")
+mesh = SubResource("Mesh_slab")
+
+[node name="Plate" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+material_override = SubResource("Material_plate")
+mesh = SubResource("Mesh_plate")
+
+[node name="EdgeFront" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -3.04)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_edge_long")
+metadata/team_role = "accent"
+
+[node name="EdgeBack" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 3.04)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_edge_long")
+metadata/team_role = "accent"
+
+[node name="EdgeLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.04, 0.09, 0)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_edge_side")
+metadata/team_role = "accent"
+
+[node name="EdgeRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.04, 0.09, 0)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_edge_side")
+metadata/team_role = "accent"
+
+[node name="PadRing" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0, 0.095, 0)
+material_override = SubResource("Material_accent")
+cast_shadow = 0
+mesh = SubResource("Mesh_pad_ring")
+metadata/team_role = "accent"
+
+[node name="FootLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 0.15, 0)
+material_override = SubResource("Material_foundation")
+mesh = SubResource("Mesh_post_foot")
+
+[node name="FootRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 0.15, 0)
+material_override = SubResource("Material_foundation")
+mesh = SubResource("Mesh_post_foot")
+
+[node name="PostLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 2.3, 0)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_post")
+metadata/team_role = "armor"
+
+[node name="PostRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 2.3, 0)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_post")
+metadata/team_role = "armor"
+
+[node name="Beam" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
+material_override = SubResource("Material_upper")
+mesh = SubResource("Mesh_beam")
+metadata/team_role = "upper"
+
+[node name="LampLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 4.96, 0)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_lamp")
+metadata/team_role = "accent"
+
+[node name="LampRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 4.96, 0)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_lamp")
+metadata/team_role = "accent"
+
+[node name="Hoist" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 0)
+material_override = SubResource("Material_upper")
+mesh = SubResource("Mesh_hoist")
+metadata/team_role = "turret"
+
+[node name="Cable" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+material_override = SubResource("Material_dark")
+mesh = SubResource("Mesh_cable")
+
+[node name="Tool" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15, 0)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_tool")
+metadata/team_role = "accent"
+
+[node name="WeldLight" type="OmniLight3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="Bench" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 3.95)
+material_override = SubResource("Material_armor")
+mesh = SubResource("Mesh_bench")
+metadata/team_role = "armor"
+
+[node name="BenchStripe" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 3.59)
+material_override = SubResource("Material_accent")
+mesh = SubResource("Mesh_bench_stripe")
+metadata/team_role = "accent"
+
+[node name="Rack" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 4.25)
+material_override = SubResource("Material_upper")
+mesh = SubResource("Mesh_rack")
+metadata/team_role = "upper"
+
+[node name="RackToolA" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.9, 4.14)
+material_override = SubResource("Material_dark")
+mesh = SubResource("Mesh_rack_tool")
+
+[node name="RackToolB" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.92, -0.39, 0, 0.39, 0.92, 0, 0, 0, 1, -0.9, 1.9, 4.14)
+material_override = SubResource("Material_dark")
+mesh = SubResource("Mesh_rack_tool")
+
+[node name="RackToolC" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.9, 4.14)
+material_override = SubResource("Material_dark")
+mesh = SubResource("Mesh_rack_tool")
+
+[node name="RackToolD" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.92, 0.39, 0, -0.39, 0.92, 0, 0, 0, 1, 1.8, 1.9, 4.14)
+material_override = SubResource("Material_dark")
+mesh = SubResource("Mesh_rack_tool")
+
+[node name="SelectionRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+visible = false
+material_override = SubResource("Material_selection")
+mesh = SubResource("Mesh_selection")
