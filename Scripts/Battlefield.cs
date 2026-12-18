@@ -704,7 +704,7 @@ public partial class Battlefield : Node3D
 	// Map scenery that ground vehicles cannot drive through: every tree and rock, as a circle on the ground.
 	public readonly record struct Obstacle(Vector3 Center, float Radius);
 	public readonly List<Obstacle> Obstacles = new();
-	private const float ObstacleCell = 8, TreeRadius = 1.8f, MinRockRadius = .35f;
+	private const float ObstacleCell = 8, TreeRadius = 1.8f, CactusRadius = .7f, MinRockRadius = .35f;
 	private readonly Dictionary<Vector2I, List<Obstacle>> _obstacleGrid = new();
 	public NavGrid? Nav;
 
@@ -725,6 +725,8 @@ public partial class Battlefield : Node3D
 		{
 			if (node.GetParent() is Node { Name: var group } && group == "Trees")
 				AddObstacle(ToLocal(node.GlobalPosition), TreeRadius * node.GlobalBasis.Scale.X);
+			else if (node.GetParent() is Node { Name: var desert } && desert == "Cacti")
+				AddObstacle(ToLocal(node.GlobalPosition), CactusRadius * node.GlobalBasis.Scale.X);
 			else if (node is MeshInstance3D { Mesh: not null } rock && rock.Name.ToString().Contains("Rock"))
 			{
 				// The rock's footprint, from its own size and scale: a circle as wide as its average half-width.
@@ -850,7 +852,9 @@ public partial class Battlefield : Node3D
 	private void MarkGround(Vector3 position, Color color)
 	{
 		// Grown with the zoom so it keeps about the same size on screen.
-		MoveMarker.Play(this, position, color).Scale = Vector3.One * Mathf.Max(.7f, Camera.Size / 28);
+		// An attack-move (red) keeps a larger marker than a plain move.
+		float size = color == Visuals.Red ? Mathf.Max(.7f, Camera.Size / 28) : Mathf.Max(.28f, Camera.Size / 70);
+		MoveMarker.Play(this, position, color).Scale = Vector3.One * size;
 	}
 
 	private void RunSmokeChecks()

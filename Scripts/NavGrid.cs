@@ -9,7 +9,7 @@ namespace Cybin;
 public sealed class NavGrid
 {
 	public const float Cell = 1.5f, Clearance = 1.2f;
-	private const int MaxExpansions = 40000, SearchRadius = 8;
+	private const int MaxExpansions = 120000, SearchRadius = 8;
 	private readonly int _size;
 	private readonly float _half;
 	private readonly bool[] _blocked;

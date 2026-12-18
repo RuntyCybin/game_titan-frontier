@@ -16,9 +16,9 @@ El proyecto arranca en **Scenes/UI/MainMenu.tscn**. Hay tres escenarios disponib
 
 | Mapa | Distribución | Escena de partida |
 | --- | --- | --- |
-| Frontera de Titanio | Zona industrial con carreteras, caminos de tierra, bosques y rocas; 240 × 240 m; 5 depósitos; bases al suroeste y noreste | `Scenes/Main.tscn` |
-| Cuenca de Ámbar | Llanura desértica; 240 × 240 m; 7 depósitos; bases al oeste y este, con recursos al norte y sur | `Scenes/AmberSkirmish.tscn` |
-| Valle Esmeralda | Pradera verde con bosques; 480 × 480 m (el doble que los otros); 15 depósitos; bases al oeste y este | `Scenes/EmeraldSkirmish.tscn` |
+| Frontera de Titanio | Zona industrial con carreteras, caminos de tierra, bosques y rocas; 320 × 320 m; 5 depósitos; bases al suroeste y noreste | `Scenes/Main.tscn` |
+| Cuenca de Ámbar | Llanura desértica con carreteras de tierra y cactus; 320 × 320 m; 7 depósitos; bases al oeste y este, con recursos al norte y sur | `Scenes/AmberSkirmish.tscn` |
+| Valle Esmeralda | Pradera verde con bosques y caminos; 640 × 640 m (el doble que los otros); 15 depósitos; bases al oeste y este | `Scenes/EmeraldSkirmish.tscn` |
 
 Las vistas tácticas del menú leen las posiciones de bases y depósitos de las escenas reales. Selecciona una tarjeta y pulsa **Iniciar escaramuza**. El menú admite navegación con Tab y activación con Enter/Espacio. **Salir** cierra el juego.
 
@@ -65,7 +65,7 @@ La interfaz también ofrece botones de producción, pausa y reinicio. Límite: 6
 | Leopard | 1500 | 8 s | Carro de combate pesado con cañón de gran calibre |
 | Truck | 800 | 6 s | Constructor desarmado: levanta extractores y centros de mando |
 
-**Terreno.** Los árboles y las rocas del mapa son obstáculos sólidos: los vehículos no los atraviesan, los rodean buscando una ruta y, si mandas uno sobre un árbol o una roca, se detiene justo al lado. Los cazas pasan por encima.
+**Terreno.** Los árboles, los cactus y las rocas del mapa son obstáculos sólidos: los vehículos no los atraviesan, los rodean buscando una ruta y, si mandas uno sobre un árbol o una roca, se detiene justo al lado. Los cazas pasan por encima.
 
 ### Construcción con el Truck
 
@@ -105,6 +105,7 @@ Abre `Scenes/Main.tscn`: el mapa, los depósitos, la cámara y las diez entidade
 | `Scenes/Units/Truck.tscn` | Truck constructor |
 | `Scenes/Maps/TitaniumFrontier.tscn` | Suelo, carretera, rocas, iluminación y posiciones de depósitos |
 | `Scenes/Maps/EmeraldValley.tscn` | Mapa verde con árboles (`Tree.tscn`) y 15 depósitos; su tamaño se declara con `MapSize` en `Scenes/EmeraldSkirmish.tscn` |
+| `Scenes/Maps/Cactus.tscn` | Cactus (saguaro) del desierto de la Cuenca de Ámbar; los vehículos lo rodean como a los árboles |
 | `Scenes/Maps/TitaniumDeposit.tscn` | Modelo compartido de los depósitos |
 
 Selecciona la raíz de una unidad o edificio para editar **Team**, **Max Health**, **Speed**, **Range**, **Damage**, **Fire Interval** y **Radius** en el Inspector. Las estadísticas se leen de la escena; ya no se sustituyen por valores fijos al iniciar. Activa **Editor Preview → Preview Attack Range** para ver el círculo tenue y ajustar **Range** visualmente. Esta opción solo previsualiza el alcance en el editor: durante la partida aparece al seleccionar el vehículo.
@@ -119,7 +120,7 @@ Los cambios en escenas se ven en el editor al guardarlos; los cambios en código
 
 - `Scripts/Battlefield.cs`: registro de entidades y depósitos de la escena, economía, producción mediante PackedScene, órdenes, grupos, oleadas y estado de partida.
 - `Scripts/CombatEntity.cs`: estadísticas, vehículos y edificios, movimiento con separación local, esquiva de obstáculos, adquisición de objetivos y salud.
-- `Scripts/NavGrid.cs`: rejilla de paso para vehículos terrestres a partir de árboles y rocas, con búsqueda de rutas A* que los rodean.
+- `Scripts/NavGrid.cs`: rejilla de paso para vehículos terrestres a partir de árboles, cactus y rocas, con búsqueda de rutas A* que los rodean.
 - `Scripts/BattleHud.cs`: interfaz, minimapa interactivo, selección, barras de salud y pausa.
 - `Scripts/Visuals.cs`: primitivas, materiales y anillos de selección.
 - `Scripts/MoveMarker.cs`: efecto de las flechas que marcan el destino de una orden de movimiento.

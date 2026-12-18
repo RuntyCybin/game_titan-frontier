@@ -157,6 +157,7 @@ public partial class CombatEntity : Node3D
 		if (_rangeRing != null) _rangeRing.Visible = HasRangeRing && (Selected || Battle.PlaceTruck == this);
 		_cooldown -= dt;
 		if (!IsBuilding) ResolveOverlaps(dt);
+		Recoil(dt);
 		if (Target != null && !Target.Alive)
 		{
 			Target = null;
@@ -209,6 +210,7 @@ public partial class CombatEntity : Node3D
 	public void Fire(CombatEntity target)
 	{
 		_cooldown = FireInterval;
+		if (RecoilAngle > 0) _recoil = 0;
 		if (MissileCapacity > 0) Missiles--;
 		Battle.Shoot(this, target);
 		if (OutOfMissiles) { Target = null; ReturnToRearm(); }
@@ -296,6 +298,26 @@ public partial class CombatEntity : Node3D
 		Destination = Pad; Moving = true; AttackMove = false; Follow = null;
 	}
 
+	// Recoil: a tank's cannon shot rocks the whole vehicle back onto its rear axle (the nose lifts),
+	// then it settles forward again with a small swing past level before coming to rest.
+	public const float RecoilTime = .6f;
+	private float RecoilAngle => Kind switch { UnitKind.Abrams => 4, UnitKind.Leopard => 4.5f, _ => 0 };
+	private float _recoil = -1, _pitch;
+
+	private void Recoil(float dt)
+	{
+		if (_recoil < 0) return;
+		_recoil += dt;
+		float t = _recoil, kick = .06f, angle = Mathf.DegToRad(RecoilAngle);
+		if (t >= RecoilTime) { _recoil = -1; _pitch = 0; }
+		else _pitch = t < kick ? angle * t / kick : angle * Mathf.Exp(-(t - kick) * 7) * Mathf.Cos((t - kick) * 13);
+		_body.Rotation = new(_pitch, _body.Rotation.Y, 0);
+		// Pivot on the rear axle while the nose is up, on the front axle on the swing forward: the body is
+		// shifted so that axle stays on the ground while it tilts.
+		float axle = Radius * .75f * (_pitch >= 0 ? 1 : -1);
+		_body.Position = new Basis(Vector3.Up, _body.Rotation.Y) * new Vector3(0, Mathf.Sin(_pitch) * axle, axle * (1 - Mathf.Cos(_pitch)));
+	}
+
 	private void Face(Vector3 point, float dt)
 	{
 		var dir = point - Position;
@@ -305,7 +327,7 @@ public partial class CombatEntity : Node3D
 			if (_turret != null) _turret.Rotation = new(0, Mathf.LerpAngle(_turret.Rotation.Y, Mathf.Atan2(-dir.X, -dir.Z), dt * 6), 0);
 			return;
 		}
-		_body.Rotation = new(0, Mathf.LerpAngle(_body.Rotation.Y, Mathf.Atan2(-dir.X, -dir.Z), dt * 8), 0);
+		_body.Rotation = new(_pitch, Mathf.LerpAngle(_body.Rotation.Y, Mathf.Atan2(-dir.X, -dir.Z), dt * 8), 0);
 	}
 
 	// Route around trees and rocks: waypoints to the goal it was planned for, and how long ago.
