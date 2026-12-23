@@ -1,44 +1,29 @@
-[gd_scene format=3]
-
-[sub_resource type="StandardMaterial3D" id="m_sand"]
-albedo_color = Color(0.6784, 0.5961, 0.4392, 1)
-roughness = 0.88
-
-[sub_resource type="StandardMaterial3D" id="m_light"]
-albedo_color = Color(0.7569, 0.6745, 0.5098, 1)
-roughness = 0.88
+[gd_scene format=3 uid="uid://cphl8m7sv7fyl"]
 
 [sub_resource type="StandardMaterial3D" id="m_dark"]
 albedo_color = Color(0.502, 0.4431, 0.3412, 1)
 roughness = 0.88
 
-[sub_resource type="StandardMaterial3D" id="m_rubber"]
-albedo_color = Color(0.1451, 0.1686, 0.1686, 1)
-roughness = 0.88
-
-[sub_resource type="StandardMaterial3D" id="m_steel"]
-albedo_color = Color(0.2824, 0.3137, 0.2941, 1)
-roughness = 0.88
-
-[sub_resource type="StandardMaterial3D" id="m_glass"]
-albedo_color = Color(0.1451, 0.2471, 0.2863, 1)
-roughness = 0.88
-
-[sub_resource type="StandardMaterial3D" id="m_accent"]
-albedo_color = Color(0.2824, 0.8941, 0.8353, 1)
-roughness = 0.88
-emission_enabled = true
-emission = Color(0.2824, 0.8941, 0.8353, 1)
-emission_energy_multiplier = 1.5
-
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
 size = Vector3(1.84, 0.4, 3.7)
+
+[sub_resource type="StandardMaterial3D" id="m_sand"]
+albedo_color = Color(0.6784, 0.5961, 0.4392, 1)
+roughness = 0.88
 
 [sub_resource type="BoxMesh" id="BoxMesh_2"]
 size = Vector3(1.7, 0.34, 1.3)
 
+[sub_resource type="StandardMaterial3D" id="m_light"]
+albedo_color = Color(0.7569, 0.6745, 0.5098, 1)
+roughness = 0.88
+
 [sub_resource type="BoxMesh" id="BoxMesh_3"]
-size = Vector3(0.9, 0.08, 1.0)
+size = Vector3(0.9, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="m_steel"]
+albedo_color = Color(0.2824, 0.3137, 0.2941, 1)
+roughness = 0.88
 
 [sub_resource type="BoxMesh" id="BoxMesh_4"]
 size = Vector3(1.2, 0.38, 0.07)
@@ -67,6 +52,10 @@ size = Vector3(0.06, 0.7, 0.75)
 [sub_resource type="BoxMesh" id="BoxMesh_12"]
 size = Vector3(0.06, 0.7, 0.75)
 
+[sub_resource type="StandardMaterial3D" id="m_glass"]
+albedo_color = Color(0.1451, 0.2471, 0.2863, 1)
+roughness = 0.88
+
 [sub_resource type="BoxMesh" id="BoxMesh_13"]
 size = Vector3(0.07, 0.32, 0.5)
 
@@ -75,6 +64,13 @@ size = Vector3(0.07, 0.32, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_15"]
 size = Vector3(0.1, 0.3, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="m_accent"]
+albedo_color = Color(0.2824, 0.8941, 0.8353, 1)
+roughness = 0.88
+emission_enabled = true
+emission = Color(0.2824, 0.8941, 0.8353, 1)
+emission_energy_multiplier = 1.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_16"]
 size = Vector3(0.05, 0.07, 1.55)
@@ -123,6 +119,10 @@ size = Vector3(1.5, 0.4, 0.06)
 
 [sub_resource type="BoxMesh" id="BoxMesh_31"]
 size = Vector3(1.2, 0.25, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="m_rubber"]
+albedo_color = Color(0.1451, 0.1686, 0.1686, 1)
+roughness = 0.88
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_32"]
 top_radius = 0.47
@@ -190,7 +190,6 @@ size = Vector3(0.3, 0.3, 0.45)
 [sub_resource type="CylinderMesh" id="CylinderMesh_44"]
 top_radius = 0.045
 bottom_radius = 0.045
-height = 2.0
 radial_segments = 8
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_45"]
@@ -211,259 +210,248 @@ radial_segments = 6
 [sub_resource type="BoxMesh" id="BoxMesh_48"]
 size = Vector3(0.15, 0.5, 0.5)
 
-[node name="Body" type="Node3D"]
+[node name="Body" type="Node3D" unique_id=1417056106]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 
-[node name="Chassis" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.85, 0)
+[node name="Chassis" type="MeshInstance3D" parent="." unique_id=434986176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 material_override = SubResource("m_dark")
 mesh = SubResource("BoxMesh_1")
 
-[node name="Hood" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.2, -1.2)
+[node name="Hood" type="MeshInstance3D" parent="." unique_id=1909601714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.2)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_2")
 
-[node name="HoodRidge" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.4, -1.15)
+[node name="HoodRidge" type="MeshInstance3D" parent="." unique_id=712628939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1.15)
 material_override = SubResource("m_light")
 mesh = SubResource("BoxMesh_3")
 
-[node name="Grille" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.1, -1.87)
+[node name="Grille" type="MeshInstance3D" parent="." unique_id=1447283862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1.87)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_4")
 
-[node name="FrontBumper" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.72, -1.9)
+[node name="FrontBumper" type="MeshInstance3D" parent="." unique_id=1354913163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -1.9)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_5")
 
-[node name="RearBumper" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.72, 1.9)
+[node name="RearBumper" type="MeshInstance3D" parent="." unique_id=636037496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 1.9)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_6")
 
-[node name="LeftHeadlight" type="MeshInstance3D" parent="."]
-position = Vector3(-0.7, 1.2, -1.88)
+[node name="LeftHeadlight" type="MeshInstance3D" parent="." unique_id=560701078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.2, -1.88)
 material_override = SubResource("m_light")
 mesh = SubResource("BoxMesh_7")
 
-[node name="LeftFrontFender" type="MeshInstance3D" parent="."]
-position = Vector3(-0.93, 1.28, -1.15)
+[node name="LeftFrontFender" type="MeshInstance3D" parent="." unique_id=1898705451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 1.28, -1.15)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_8")
 
-[node name="LeftRearFender" type="MeshInstance3D" parent="."]
-position = Vector3(-0.93, 1.28, 1.2)
+[node name="LeftRearFender" type="MeshInstance3D" parent="." unique_id=484944200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 1.28, 1.2)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_9")
 
-[node name="LeftSill" type="MeshInstance3D" parent="."]
-position = Vector3(-0.92, 0.85, 0.05)
+[node name="LeftSill" type="MeshInstance3D" parent="." unique_id=383332195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.85, 0.05)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_10")
 
-[node name="LeftDoor" type="MeshInstance3D" parent="."]
-position = Vector3(-0.92, 1.6, -0.1)
+[node name="LeftDoor" type="MeshInstance3D" parent="." unique_id=756391102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 1.6, -0.1)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_11")
 
-[node name="LeftRearDoor" type="MeshInstance3D" parent="."]
-position = Vector3(-0.92, 1.6, 0.75)
+[node name="LeftRearDoor" type="MeshInstance3D" parent="." unique_id=664830111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 1.6, 0.75)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_12")
 
-[node name="LeftDoorWindow" type="MeshInstance3D" parent="."]
-position = Vector3(-0.93, 1.88, -0.1)
+[node name="LeftDoorWindow" type="MeshInstance3D" parent="." unique_id=955359683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 1.88, -0.1)
 material_override = SubResource("m_glass")
 mesh = SubResource("BoxMesh_13")
 
-[node name="LeftRearWindow" type="MeshInstance3D" parent="."]
-position = Vector3(-0.93, 1.88, 0.75)
+[node name="LeftRearWindow" type="MeshInstance3D" parent="." unique_id=1896794574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 1.88, 0.75)
 material_override = SubResource("m_glass")
 mesh = SubResource("BoxMesh_14")
 
-[node name="LeftMirror" type="MeshInstance3D" parent="."]
-position = Vector3(-1.07, 1.75, -0.5)
+[node name="LeftMirror" type="MeshInstance3D" parent="." unique_id=206578368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07, 1.75, -0.5)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_15")
 
-[node name="LeftTrim" type="MeshInstance3D" parent="."]
-position = Vector3(-0.955, 1.3, 0.3)
+[node name="LeftTrim" type="MeshInstance3D" parent="." unique_id=2016251260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.955, 1.3, 0.3)
 material_override = SubResource("m_accent")
 mesh = SubResource("BoxMesh_16")
 metadata/team_role = "accent"
 
-[node name="RightHeadlight" type="MeshInstance3D" parent="."]
-position = Vector3(0.7, 1.2, -1.88)
+[node name="RightHeadlight" type="MeshInstance3D" parent="." unique_id=670028497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.2, -1.88)
 material_override = SubResource("m_light")
 mesh = SubResource("BoxMesh_17")
 
-[node name="RightFrontFender" type="MeshInstance3D" parent="."]
-position = Vector3(0.93, 1.28, -1.15)
+[node name="RightFrontFender" type="MeshInstance3D" parent="." unique_id=654720233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.28, -1.15)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_18")
 
-[node name="RightRearFender" type="MeshInstance3D" parent="."]
-position = Vector3(0.93, 1.28, 1.2)
+[node name="RightRearFender" type="MeshInstance3D" parent="." unique_id=1870117303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.28, 1.2)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_19")
 
-[node name="RightSill" type="MeshInstance3D" parent="."]
-position = Vector3(0.92, 0.85, 0.05)
+[node name="RightSill" type="MeshInstance3D" parent="." unique_id=546698137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.85, 0.05)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_20")
 
-[node name="RightDoor" type="MeshInstance3D" parent="."]
-position = Vector3(0.92, 1.6, -0.1)
+[node name="RightDoor" type="MeshInstance3D" parent="." unique_id=1729544439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 1.6, -0.1)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_21")
 
-[node name="RightRearDoor" type="MeshInstance3D" parent="."]
-position = Vector3(0.92, 1.6, 0.75)
+[node name="RightRearDoor" type="MeshInstance3D" parent="." unique_id=64936908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 1.6, 0.75)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_22")
 
-[node name="RightDoorWindow" type="MeshInstance3D" parent="."]
-position = Vector3(0.93, 1.88, -0.1)
+[node name="RightDoorWindow" type="MeshInstance3D" parent="." unique_id=998634660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.88, -0.1)
 material_override = SubResource("m_glass")
 mesh = SubResource("BoxMesh_23")
 
-[node name="RightRearWindow" type="MeshInstance3D" parent="."]
-position = Vector3(0.93, 1.88, 0.75)
+[node name="RightRearWindow" type="MeshInstance3D" parent="." unique_id=2021738602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.88, 0.75)
 material_override = SubResource("m_glass")
 mesh = SubResource("BoxMesh_24")
 
-[node name="RightMirror" type="MeshInstance3D" parent="."]
-position = Vector3(1.07, 1.75, -0.5)
+[node name="RightMirror" type="MeshInstance3D" parent="." unique_id=900015954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.07, 1.75, -0.5)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_25")
 
-[node name="RightTrim" type="MeshInstance3D" parent="."]
-position = Vector3(0.955, 1.3, 0.3)
+[node name="RightTrim" type="MeshInstance3D" parent="." unique_id=47200691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 1.3, 0.3)
 material_override = SubResource("m_accent")
 mesh = SubResource("BoxMesh_26")
 metadata/team_role = "accent"
 
-[node name="Cab" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.6, 0.45)
+[node name="Cab" type="MeshInstance3D" parent="." unique_id=1143864477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.45)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_27")
 
-[node name="Roof" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.02, 0.45)
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=803317446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0.45)
 material_override = SubResource("m_light")
 mesh = SubResource("BoxMesh_28")
 
-[node name="CargoBox" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.45, 1.55)
+[node name="CargoBox" type="MeshInstance3D" parent="." unique_id=1543240959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 1.55)
 material_override = SubResource("m_sand")
 mesh = SubResource("BoxMesh_29")
 
-[node name="Windshield" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.85, -0.6)
-rotation_degrees = Vector3(-28, 0, 0)
+[node name="Windshield" type="MeshInstance3D" parent="." unique_id=159397018]
+transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 0, 1.85, -0.6)
 material_override = SubResource("m_glass")
 mesh = SubResource("BoxMesh_30")
 
-[node name="RearGlass" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.85, 1.52)
+[node name="RearGlass" type="MeshInstance3D" parent="." unique_id=431502909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 1.52)
 material_override = SubResource("m_glass")
 mesh = SubResource("BoxMesh_31")
 
-[node name="LeftFrontWheel" type="MeshInstance3D" parent="."]
-position = Vector3(-1.0, 0.47, -1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="LeftFrontWheel" type="MeshInstance3D" parent="." unique_id=555588659]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0.47, -1.2)
 material_override = SubResource("m_rubber")
 mesh = SubResource("CylinderMesh_32")
 
-[node name="LeftFrontHub" type="MeshInstance3D" parent="."]
-position = Vector3(-1.0, 0.47, -1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="LeftFrontHub" type="MeshInstance3D" parent="." unique_id=1746968201]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0.47, -1.2)
 material_override = SubResource("m_steel")
 mesh = SubResource("CylinderMesh_33")
 
-[node name="LeftRearWheel" type="MeshInstance3D" parent="."]
-position = Vector3(-1.0, 0.47, 1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="LeftRearWheel" type="MeshInstance3D" parent="." unique_id=1440351776]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0.47, 1.2)
 material_override = SubResource("m_rubber")
 mesh = SubResource("CylinderMesh_34")
 
-[node name="LeftRearHub" type="MeshInstance3D" parent="."]
-position = Vector3(-1.0, 0.47, 1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="LeftRearHub" type="MeshInstance3D" parent="." unique_id=1492729208]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1, 0.47, 1.2)
 material_override = SubResource("m_steel")
 mesh = SubResource("CylinderMesh_35")
 
-[node name="RightFrontWheel" type="MeshInstance3D" parent="."]
-position = Vector3(1.0, 0.47, -1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="RightFrontWheel" type="MeshInstance3D" parent="." unique_id=1863286684]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1, 0.47, -1.2)
 material_override = SubResource("m_rubber")
 mesh = SubResource("CylinderMesh_36")
 
-[node name="RightFrontHub" type="MeshInstance3D" parent="."]
-position = Vector3(1.0, 0.47, -1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="RightFrontHub" type="MeshInstance3D" parent="." unique_id=657328052]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1, 0.47, -1.2)
 material_override = SubResource("m_steel")
 mesh = SubResource("CylinderMesh_37")
 
-[node name="RightRearWheel" type="MeshInstance3D" parent="."]
-position = Vector3(1.0, 0.47, 1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="RightRearWheel" type="MeshInstance3D" parent="." unique_id=1674850930]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1, 0.47, 1.2)
 material_override = SubResource("m_rubber")
 mesh = SubResource("CylinderMesh_38")
 
-[node name="RightRearHub" type="MeshInstance3D" parent="."]
-position = Vector3(1.0, 0.47, 1.2)
-rotation_degrees = Vector3(0, 0, 90)
+[node name="RightRearHub" type="MeshInstance3D" parent="." unique_id=1886798288]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1, 0.47, 1.2)
 material_override = SubResource("m_steel")
 mesh = SubResource("CylinderMesh_39")
 
-[node name="WeaponRing" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.15, 0.35)
+[node name="WeaponRing" type="MeshInstance3D" parent="." unique_id=1783416872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0.35)
 material_override = SubResource("m_steel")
 mesh = SubResource("CylinderMesh_40")
 
-[node name="WeaponHousing" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.5, 0.35)
+[node name="WeaponHousing" type="MeshInstance3D" parent="." unique_id=1489386615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0.35)
 material_override = SubResource("m_light")
 mesh = SubResource("BoxMesh_41")
 
-[node name="WeaponSensor" type="MeshInstance3D" parent="."]
-position = Vector3(-0.5, 2.52, 0.05)
+[node name="WeaponSensor" type="MeshInstance3D" parent="." unique_id=1661740236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.52, 0.05)
 material_override = SubResource("m_steel")
 mesh = SubResource("BoxMesh_42")
 
-[node name="AmmoBox" type="MeshInstance3D" parent="."]
-position = Vector3(0.52, 2.45, 0.5)
+[node name="AmmoBox" type="MeshInstance3D" parent="." unique_id=1363182404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 2.45, 0.5)
 material_override = SubResource("m_dark")
 mesh = SubResource("BoxMesh_43")
 
-[node name="Barrel" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.6, -0.85)
-rotation_degrees = Vector3(90, 0, 0)
+[node name="Barrel" type="MeshInstance3D" parent="." unique_id=1804042014]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.6, -0.85)
 material_override = SubResource("m_steel")
 mesh = SubResource("CylinderMesh_44")
 
-[node name="BarrelShroud" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.6, -0.2)
-rotation_degrees = Vector3(90, 0, 0)
+[node name="BarrelShroud" type="MeshInstance3D" parent="." unique_id=658500734]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.6, -0.2)
 material_override = SubResource("m_dark")
 mesh = SubResource("CylinderMesh_45")
 
-[node name="WeaponLight" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.78, 0.5)
+[node name="WeaponLight" type="MeshInstance3D" parent="." unique_id=405954618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.78, 0.5)
 material_override = SubResource("m_accent")
 mesh = SubResource("BoxMesh_46")
 metadata/team_role = "accent"
 
-[node name="Antenna" type="MeshInstance3D" parent="."]
-position = Vector3(0.78, 2.65, 1.65)
+[node name="Antenna" type="MeshInstance3D" parent="." unique_id=624541209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 2.65, 1.65)
 material_override = SubResource("m_steel")
 mesh = SubResource("CylinderMesh_47")
 
-[node name="SpareWheelMount" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.6, 1.98)
+[node name="SpareWheelMount" type="MeshInstance3D" parent="." unique_id=2030936182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 1.98)
 material_override = SubResource("m_dark")
 mesh = SubResource("BoxMesh_48")

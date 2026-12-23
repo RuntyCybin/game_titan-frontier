@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b1bnyvyrmgksw"]
 
-[ext_resource type="Script" path="res://Scripts/CombatEntity.cs" id="1_esh06"]
+[ext_resource type="Script" uid="uid://btl5xcnhqysar" path="res://Scripts/CombatEntity.cs" id="1_esh06"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhihk"]
 albedo_color = Color(0.09019608, 0.12941177, 0.16862746, 1)

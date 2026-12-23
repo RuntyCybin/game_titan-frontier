@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dodx5443hlp8l"]
 
+[ext_resource type="PackedScene" path="res://Scenes/Maps/Cactus.tscn" id="2_o1bwt"]
 [ext_resource type="PackedScene" path="res://Scenes/Maps/TitaniumDeposit.tscn" id="deposit"]
 
 [sub_resource type="Environment" id="environment"]
@@ -47,7 +48,7 @@ albedo_color = Color(0.75, 0.47, 0.19, 1)
 
 [sub_resource type="TorusMesh" id="central_ring"]
 inner_radius = 23.7
-outer_radius = 24
+outer_radius = 24.0
 
 [sub_resource type="StandardMaterial3D" id="rock"]
 albedo_color = Color(0.26, 0.15, 0.09, 1)
@@ -56,6 +57,12 @@ albedo_color = Color(0.26, 0.15, 0.09, 1)
 
 [sub_resource type="BoxMesh" id="mark"]
 size = Vector3(2, 0.025, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtftl"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_h01n4"]
+height = 1.0
+radial_segments = 16
 
 [node name="AmberBasin" type="Node3D" unique_id=1600860385]
 
@@ -70,1418 +77,2112 @@ shadow_enabled = true
 directional_shadow_max_distance = 140.0
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=1588437240]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 0, -0.4, 0)
 material_override = SubResource("sand")
 mesh = SubResource("ground")
 
 [node name="EastWestRoad" type="MeshInstance3D" parent="." unique_id=122452831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 0, -0.06, 0)
 material_override = SubResource("road")
 mesh = SubResource("route")
 
 [node name="NorthSouthRoad" type="MeshInstance3D" parent="." unique_id=1473952386]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 0, -0.04, 0)
 material_override = SubResource("road")
 mesh = SubResource("crossing")
 
 [node name="PlayerPlatform" type="MeshInstance3D" parent="." unique_id=1349788605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.9165, -0.02, 77.0058)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -118.55533, -0.02, 102.6744)
 material_override = SubResource("pad")
 mesh = SubResource("player_platform")
 
 [node name="EnemyPlatform" type="MeshInstance3D" parent="." unique_id=161545464]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, -0.02, -36)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 96, -0.02, -48)
 material_override = SubResource("pad")
 mesh = SubResource("platform")
 
 [node name="CentralMarking" type="MeshInstance3D" parent="." unique_id=1444810034]
-transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 0.1, 0, 0, 0, 1.3333334, 0, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("central_ring")
 
 [node name="BorderRocks" type="Node3D" parent="." unique_id=503859486]
 
 [node name="Rock0" type="MeshInstance3D" parent="BorderRocks" unique_id=440723448]
-transform = Transform3D(1.4544, -0.1274, 7.9404, 0.6272, 4.9726, 0, -11.8454, 1.0374, 0.975, -112, 2.5, -116)
+transform = Transform3D(1.4544, -0.1274, 7.9404, 0.6272, 4.9726, 0, -11.8454, 1.0374, 0.975, -149.33334, 2.5, -154.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock1" type="MeshInstance3D" parent="BorderRocks" unique_id=926644264]
-transform = Transform3D(6.8902, -0.9052, 4, 0.4181, 4.9726, 0, -3.978, 0.5226, 6.9282, -92, 2.5, -112)
+transform = Transform3D(6.8902, -0.9052, 4, 0.4181, 4.9726, 0, -3.978, 0.5226, 6.9282, -122.66667, 2.5, -149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock2" type="MeshInstance3D" parent="BorderRocks" unique_id=1450127505]
-transform = Transform3D(9.2846, -0.9758, 2.867, 0.5226, 4.9726, 0, -3.564, 0.3746, 7.4686, -72, 2.5, -116)
+transform = Transform3D(9.2846, -0.9758, 2.867, 0.5226, 4.9726, 0, -3.564, 0.3746, 7.4686, -96, 2.5, -154.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock3" type="MeshInstance3D" parent="BorderRocks" unique_id=362569911]
-transform = Transform3D(11.9342, -1.2544, 0, 0.6272, 5.9671, 0, 0, 0, 8, -52, 3, -116)
+transform = Transform3D(11.9342, -1.2544, 0, 0.6272, 5.9671, 0, 0, 0, 8, -69.333336, 3, -154.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock4" type="MeshInstance3D" parent="BorderRocks" unique_id=1125703585]
-transform = Transform3D(5.9226, -0.6224, 0.975, 0.3136, 2.9836, 0, -0.7272, 0.0764, 7.9404, -32, 1.5, -110)
+transform = Transform3D(5.9226, -0.6224, 0.975, 0.3136, 2.9836, 0, -0.7272, 0.0764, 7.9404, -42.666668, 1.5, -146.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock5" type="MeshInstance3D" parent="BorderRocks" unique_id=1714499013]
-transform = Transform3D(8.6128, -0.9052, 4, 0.5226, 4.9726, 0, -4.9726, 0.5226, 6.9282, -12, 2.5, -110)
+transform = Transform3D(8.6128, -0.9052, 4, 0.5226, 4.9726, 0, -4.9726, 0.5226, 6.9282, -16, 2.5, -146.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock6" type="MeshInstance3D" parent="BorderRocks" unique_id=157559350]
-transform = Transform3D(4.8984, -0.2574, 6.304, 0.4181, 1.989, 0, -6.2696, 0.3294, 4.9252, 8, 1, -110)
+transform = Transform3D(4.8984, -0.2574, 6.304, 0.4181, 1.989, 0, -6.2696, 0.3294, 4.9252, 10.666667, 1, -146.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock7" type="MeshInstance3D" parent="BorderRocks" unique_id=1071793533]
-transform = Transform3D(12.058, -0.5432, 4, 0.7317, 2.9836, 0, -6.9616, 0.3136, 6.9282, 28, 1.5, -110)
+transform = Transform3D(12.058, -0.5432, 4, 0.7317, 2.9836, 0, -6.9616, 0.3136, 6.9282, 37.333336, 1.5, -146.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock8" type="MeshInstance3D" parent="BorderRocks" unique_id=840076516]
-transform = Transform3D(4.9896, -0.4496, 7.4686, 0.7317, 5.9671, 0, -12.9986, 1.171, 2.867, 48, 3, -112)
+transform = Transform3D(4.9896, -0.4496, 7.4686, 0.7317, 5.9671, 0, -12.9986, 1.171, 2.867, 64, 3, -149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock9" type="MeshInstance3D" parent="BorderRocks" unique_id=570986904]
-transform = Transform3D(3.6878, -0.323, 7.6084, 0.6272, 4.9726, 0, -11.3502, 0.9942, 2.4722, 68, 2.5, -112)
+transform = Transform3D(3.6878, -0.323, 7.6084, 0.6272, 4.9726, 0, -11.3502, 0.9942, 2.4722, 90.66667, 2.5, -149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock10" type="MeshInstance3D" parent="BorderRocks" unique_id=584261806]
-transform = Transform3D(8.7812, -0.7384, 3.7558, 0.5226, 3.9781, 0, -4.669, 0.3926, 7.0636, 88, 2, -112)
+transform = Transform3D(8.7812, -0.7384, 3.7558, 0.5226, 3.9781, 0, -4.669, 0.3926, 7.0636, 117.333336, 2, -149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock11" type="MeshInstance3D" parent="BorderRocks" unique_id=1918470850]
-transform = Transform3D(4.4344, -0.7768, 5.353, 0.3136, 4.9726, 0, -3.9928, 0.6994, 5.9452, -112, 2.5, 110)
+transform = Transform3D(4.4344, -0.7768, 5.353, 0.3136, 4.9726, 0, -3.9928, 0.6994, 5.9452, -149.33334, 2.5, 146.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock12" type="MeshInstance3D" parent="BorderRocks" unique_id=559526246]
-transform = Transform3D(12.9094, -0.3876, 2.9968, 0.7317, 1.989, 0, -5.2158, 0.1566, 7.4174, -92, 1, 112)
+transform = Transform3D(12.9094, -0.3876, 2.9968, 0.7317, 1.989, 0, -5.2158, 0.1566, 7.4174, -122.66667, 1, 149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock13" type="MeshInstance3D" parent="BorderRocks" unique_id=1443892867]
-transform = Transform3D(9.7278, -1.0224, 1.6632, 0.5226, 4.9726, 0, -2.0678, 0.2174, 7.8252, -72, 2.5, 114)
+transform = Transform3D(9.7278, -1.0224, 1.6632, 0.5226, 4.9726, 0, -2.0678, 0.2174, 7.8252, -96, 2.5, 152)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock14" type="MeshInstance3D" parent="BorderRocks" unique_id=1944592648]
-transform = Transform3D(9.894, -0.52, 4.4736, 0.6272, 2.9836, 0, -6.6736, 0.3508, 6.6324, -52, 1.5, 110)
+transform = Transform3D(9.894, -0.52, 4.4736, 0.6272, 2.9836, 0, -6.6736, 0.3508, 6.6324, -69.333336, 1.5, 146.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock15" type="MeshInstance3D" parent="BorderRocks" unique_id=1684064923]
-transform = Transform3D(6.0948, -0.8008, 5.1424, 0.4181, 4.9726, 0, -5.1142, 0.6718, 6.1284, -32, 2.5, 112)
+transform = Transform3D(6.0948, -0.8008, 5.1424, 0.4181, 4.9726, 0, -5.1142, 0.6718, 6.1284, -42.666668, 2.5, 149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock16" type="MeshInstance3D" parent="BorderRocks" unique_id=1585958994]
-transform = Transform3D(11.8454, -0.415, 0.975, 0.6272, 1.989, 0, -1.4544, 0.051, 7.9404, -12, 1, 114)
+transform = Transform3D(11.8454, -0.415, 0.975, 0.6272, 1.989, 0, -1.4544, 0.051, 7.9404, -16, 1, 152)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock17" type="MeshInstance3D" parent="BorderRocks" unique_id=727336765]
-transform = Transform3D(8.8688, -0.9322, 5.353, 0.6272, 5.9671, 0, -7.9856, 0.8394, 5.9452, 8, 3, 116)
+transform = Transform3D(8.8688, -0.9322, 5.353, 0.6272, 5.9671, 0, -7.9856, 0.8394, 5.9452, 10.666667, 3, 154.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock18" type="MeshInstance3D" parent="BorderRocks" unique_id=188540375]
-transform = Transform3D(6.3242, -0.3324, 6.7844, 0.6272, 2.9836, 0, -10.1208, 0.5318, 4.2394, 28, 1.5, 114)
+transform = Transform3D(6.3242, -0.3324, 6.7844, 0.6272, 2.9836, 0, -10.1208, 0.5318, 4.2394, 37.333336, 1.5, 152)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock19" type="MeshInstance3D" parent="BorderRocks" unique_id=885912929]
-transform = Transform3D(5.3238, -0.2798, 5.9452, 0.4181, 1.989, 0, -5.9126, 0.3108, 5.353, 48, 1, 110)
+transform = Transform3D(5.3238, -0.2798, 5.9452, 0.4181, 1.989, 0, -5.9126, 0.3108, 5.353, 64, 1, 146.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock20" type="MeshInstance3D" parent="BorderRocks" unique_id=207305567]
-transform = Transform3D(7.9514, -1.2536, 0.2792, 0.4181, 5.9671, 0, -0.2776, 0.0438, 7.9952, 68, 3, 116)
+transform = Transform3D(7.9514, -1.2536, 0.2792, 0.4181, 5.9671, 0, -0.2776, 0.0438, 7.9952, 90.66667, 3, 154.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock21" type="MeshInstance3D" parent="BorderRocks" unique_id=675512009]
-transform = Transform3D(5.9672, -0.5226, 6.9282, 0.6272, 4.9726, 0, -10.3354, 0.9052, 4, 88, 2.5, 112)
+transform = Transform3D(5.9672, -0.5226, 6.9282, 0.6272, 4.9726, 0, -10.3354, 0.9052, 4, 117.333336, 2.5, 149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock22" type="MeshInstance3D" parent="BorderRocks" unique_id=2089916806]
-transform = Transform3D(9.8228, -1.0324, 1.2514, 0.5226, 4.9726, 0, -1.5558, 0.1636, 7.9016, -110, 2.5, -112)
+transform = Transform3D(9.8228, -1.0324, 1.2514, 0.5226, 4.9726, 0, -1.5558, 0.1636, 7.9016, -146.66667, 2.5, -149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock23" type="MeshInstance3D" parent="BorderRocks" unique_id=689371909]
-transform = Transform3D(3.0732, -0.1938, 7.6084, 0.5226, 2.9836, 0, -9.4584, 0.5964, 2.4722, -116, 1.5, -92)
+transform = Transform3D(3.0732, -0.1938, 7.6084, 0.5226, 2.9836, 0, -9.4584, 0.5964, 2.4722, -154.66667, 1.5, -122.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock24" type="MeshInstance3D" parent="BorderRocks" unique_id=1084973556]
-transform = Transform3D(2.0678, -0.087, 7.8252, 0.5226, 1.989, 0, -9.7278, 0.409, 1.6632, -112, 1, -72)
+transform = Transform3D(2.0678, -0.087, 7.8252, 0.5226, 1.989, 0, -9.7278, 0.409, 1.6632, -149.33334, 1, -96)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock25" type="MeshInstance3D" parent="BorderRocks" unique_id=130073800]
-transform = Transform3D(7.6184, -0.9608, 5.1424, 0.5226, 5.9671, 0, -6.3926, 0.8062, 6.1284, -116, 3, -52)
+transform = Transform3D(7.6184, -0.9608, 5.1424, 0.5226, 5.9671, 0, -6.3926, 0.8062, 6.1284, -154.66667, 3, -69.333336)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock26" type="MeshInstance3D" parent="BorderRocks" unique_id=1427241206]
-transform = Transform3D(11.472, -0.8038, 2.205, 0.6272, 3.9781, 0, -3.2896, 0.2304, 7.69, -112, 2, -32)
+transform = Transform3D(11.472, -0.8038, 2.205, 0.6272, 3.9781, 0, -3.2896, 0.2304, 7.69, -149.33334, 2, -42.666668)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock27" type="MeshInstance3D" parent="BorderRocks" unique_id=3669423]
-transform = Transform3D(13.7878, -1.2422, 1.1134, 0.7317, 5.9671, 0, -1.9378, 0.1746, 7.9222, -110, 3, -12)
+transform = Transform3D(13.7878, -1.2422, 1.1134, 0.7317, 5.9671, 0, -1.9378, 0.1746, 7.9222, -146.66667, 3, -16)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock28" type="MeshInstance3D" parent="BorderRocks" unique_id=53937433]
-transform = Transform3D(7.6184, -0.4804, 5.1424, 0.5226, 2.9836, 0, -6.3926, 0.4032, 6.1284, -116, 1.5, 8)
+transform = Transform3D(7.6184, -0.4804, 5.1424, 0.5226, 2.9836, 0, -6.3926, 0.4032, 6.1284, -154.66667, 1.5, 10.666667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock29" type="MeshInstance3D" parent="BorderRocks" unique_id=1420708597]
-transform = Transform3D(5.9672, -0.6272, 0, 0.3136, 2.9836, 0, 0, 0, 8, -112, 1.5, 28)
+transform = Transform3D(5.9672, -0.6272, 0, 0.3136, 2.9836, 0, 0, 0, 8, -149.33334, 1.5, 37.333336)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock30" type="MeshInstance3D" parent="BorderRocks" unique_id=1707375488]
-transform = Transform3D(12.2936, -0.3692, 3.7558, 0.7317, 1.989, 0, -6.5366, 0.1962, 7.0636, -112, 1, 48)
+transform = Transform3D(12.2936, -0.3692, 3.7558, 0.7317, 1.989, 0, -6.5366, 0.1962, 7.0636, -149.33334, 1, 64)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock31" type="MeshInstance3D" parent="BorderRocks" unique_id=2077148396]
-transform = Transform3D(9.0134, -0.7578, 3.381, 0.5226, 3.9781, 0, -4.203, 0.3534, 7.2504, -112, 2, 68)
+transform = Transform3D(9.0134, -0.7578, 3.381, 0.5226, 3.9781, 0, -4.203, 0.3534, 7.2504, -149.33334, 2, 90.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock32" type="MeshInstance3D" parent="BorderRocks" unique_id=1581808948]
-transform = Transform3D(7.9514, -1.2536, 0.2792, 0.4181, 5.9671, 0, -0.2776, 0.0438, 7.9952, -116, 3, 88)
+transform = Transform3D(7.9514, -1.2536, 0.2792, 0.4181, 5.9671, 0, -0.2776, 0.0438, 7.9952, -154.66667, 3, 117.333336)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock33" type="MeshInstance3D" parent="BorderRocks" unique_id=1044787380]
-transform = Transform3D(0.6246, -0.0438, 7.989, 0.6272, 3.9781, 0, -11.918, 0.835, 0.4186, 114, 2, -112)
+transform = Transform3D(0.6246, -0.0438, 7.989, 0.6272, 3.9781, 0, -11.918, 0.835, 0.4186, 152, 2, -149.33334)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock34" type="MeshInstance3D" parent="BorderRocks" unique_id=1370005723]
-transform = Transform3D(1.727, -0.2178, 7.8784, 0.5226, 5.9671, 0, -9.7942, 1.2352, 1.3892, 112, 3, -92)
+transform = Transform3D(1.727, -0.2178, 7.8784, 0.5226, 5.9671, 0, -9.7942, 1.2352, 1.3892, 149.33334, 3, -122.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock35" type="MeshInstance3D" parent="BorderRocks" unique_id=1724681438]
-transform = Transform3D(8.9388, -0.9394, 3.507, 0.5226, 4.9726, 0, -4.3596, 0.4582, 7.1904, 110, 2.5, -72)
+transform = Transform3D(8.9388, -0.9394, 3.507, 0.5226, 4.9726, 0, -4.3596, 0.4582, 7.1904, 146.66667, 2.5, -96)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock36" type="MeshInstance3D" parent="BorderRocks" unique_id=304108441]
-transform = Transform3D(2.9836, -0.4182, 6.9282, 0.3136, 3.9781, 0, -5.1676, 0.7242, 4, 114, 2, -52)
+transform = Transform3D(2.9836, -0.4182, 6.9282, 0.3136, 3.9781, 0, -5.1676, 0.7242, 4, 152, 2, -69.333336)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock37" type="MeshInstance3D" parent="BorderRocks" unique_id=701957843]
-transform = Transform3D(7.8788, -1.2422, 1.1134, 0.4181, 5.9671, 0, -1.1072, 0.1746, 7.9222, 116, 3, -32)
+transform = Transform3D(7.8788, -1.2422, 1.1134, 0.4181, 5.9671, 0, -1.1072, 0.1746, 7.9222, 154.66667, 3, -42.666668)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock38" type="MeshInstance3D" parent="BorderRocks" unique_id=33646511]
-transform = Transform3D(4.203, -0.3534, 7.2504, 0.5226, 3.9781, 0, -9.0134, 0.7578, 3.381, 110, 2, -12)
+transform = Transform3D(4.203, -0.3534, 7.2504, 0.5226, 3.9781, 0, -9.0134, 0.7578, 3.381, 146.66667, 2, -16)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock39" type="MeshInstance3D" parent="BorderRocks" unique_id=485006826]
-transform = Transform3D(0.8304, -0.0582, 7.9222, 0.3136, 1.989, 0, -5.909, 0.414, 1.1134, 110, 1, 8)
+transform = Transform3D(0.8304, -0.0582, 7.9222, 0.3136, 1.989, 0, -5.909, 0.414, 1.1134, 146.66667, 1, 10.666667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock40" type="MeshInstance3D" parent="BorderRocks" unique_id=1319548855]
-transform = Transform3D(6.8902, -0.7242, 4, 0.4181, 3.9781, 0, -3.978, 0.4182, 6.9282, 116, 2, 28)
+transform = Transform3D(6.8902, -0.7242, 4, 0.4181, 3.9781, 0, -3.978, 0.4182, 6.9282, 154.66667, 2, 37.333336)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock41" type="MeshInstance3D" parent="BorderRocks" unique_id=204304536]
-transform = Transform3D(6.3926, -0.8062, 6.1284, 0.5226, 5.9671, 0, -7.6184, 0.9608, 5.1424, 114, 3, 48)
+transform = Transform3D(6.3926, -0.8062, 6.1284, 0.5226, 5.9671, 0, -7.6184, 0.9608, 5.1424, 152, 3, 64)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock42" type="MeshInstance3D" parent="BorderRocks" unique_id=1824318762]
-transform = Transform3D(3.5074, -0.4916, 6.4722, 0.3136, 3.9781, 0, -4.8276, 0.6766, 4.7022, 114, 2, 68)
+transform = Transform3D(3.5074, -0.4916, 6.4722, 0.3136, 3.9781, 0, -4.8276, 0.6766, 4.7022, 152, 2, 90.66667)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="Rock43" type="MeshInstance3D" parent="BorderRocks" unique_id=617411500]
-transform = Transform3D(4.9896, -0.1498, 7.4686, 0.7317, 1.989, 0, -12.9986, 0.3904, 2.867, 114, 1, 88)
+transform = Transform3D(4.9896, -0.1498, 7.4686, 0.7317, 1.989, 0, -12.9986, 0.3904, 2.867, 152, 1, 117.333336)
 material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
 
 [node name="RoadMarkings" type="Node3D" parent="." unique_id=1507112732]
 
 [node name="Mark0" type="MeshInstance3D" parent="RoadMarkings" unique_id=339240758]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -136, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark1" type="MeshInstance3D" parent="RoadMarkings" unique_id=1640920956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -120, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark2" type="MeshInstance3D" parent="RoadMarkings" unique_id=303890165]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -104, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark3" type="MeshInstance3D" parent="RoadMarkings" unique_id=104890867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -88, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark4" type="MeshInstance3D" parent="RoadMarkings" unique_id=988713059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -72, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark5" type="MeshInstance3D" parent="RoadMarkings" unique_id=954597942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -56, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark6" type="MeshInstance3D" parent="RoadMarkings" unique_id=1077967950]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -40, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark7" type="MeshInstance3D" parent="RoadMarkings" unique_id=367146553]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -24, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark8" type="MeshInstance3D" parent="RoadMarkings" unique_id=212738297]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, -8, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark9" type="MeshInstance3D" parent="RoadMarkings" unique_id=705802815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 8, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark10" type="MeshInstance3D" parent="RoadMarkings" unique_id=1731195712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 24, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark11" type="MeshInstance3D" parent="RoadMarkings" unique_id=1715735132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 40, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark12" type="MeshInstance3D" parent="RoadMarkings" unique_id=2016494773]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 56, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark13" type="MeshInstance3D" parent="RoadMarkings" unique_id=442910533]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 72, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark14" type="MeshInstance3D" parent="RoadMarkings" unique_id=1811571740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 88, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark15" type="MeshInstance3D" parent="RoadMarkings" unique_id=1482674519]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 104, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark16" type="MeshInstance3D" parent="RoadMarkings" unique_id=1778601965]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 120, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
 [node name="Mark17" type="MeshInstance3D" parent="RoadMarkings" unique_id=705033529]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 0.01, 0)
+transform = Transform3D(1.3333334, 0, 0, 0, 1, 0, 0, 0, 1.3333334, 136, 0.01, 0)
 material_override = SubResource("stripe")
 mesh = SubResource("mark")
 
-[node name="ScatteredRocks" type="Node3D" parent="."]
-[node name="Rock0" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-36.6, 0.53, -72.6)
-rotation_degrees = Vector3(7, 151, -6)
-scale = Vector3(3.5, 1.3, 2.3)
-mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
+[node name="ScatteredRocks" type="Node3D" parent="." unique_id=1059310718]
 
-[node name="Rock0x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-39.865, 0.53, -76.5179)
-rotation_degrees = Vector3(7, 140, -6)
-scale = Vector3(3.5, 1.3, 2.3)
-mesh = SubResource("rockmesh")
+[node name="Rock0x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=560145025]
+transform = Transform3D(2.1078768, 0.20782115, 1.798915, -0.36312264, 1.2832415, -0.28029948, -2.7703784, -0.010075393, 1.4054666, -48.562134, 0.53, -89.39294)
 material_override = SubResource("rock")
-
-[node name="Rock0x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-36.4216, 0.53, -67.0447)
-rotation_degrees = Vector3(7, 52, -6)
-scale = Vector3(3.5, 1.3, 2.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(31.4, 0.7, -89)
-rotation_degrees = Vector3(-4, 13, 3)
-scale = Vector3(1.5, 1.6, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2043175827]
+transform = Transform3D(1.4583201, -0.1066638, 0.291724, 0.07831271, 1.5939151, 0.09068341, -0.34229994, -0.0897639, 1.2635955, 41.86667, 0.7, -118.66667)
 material_override = SubResource("rock")
-
-[node name="Rock1x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(27.5916, 0.7, -96.6759)
-rotation_degrees = Vector3(-4, 44, 3)
-scale = Vector3(1.5, 1.6, 1.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock1x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(27.0795, 0.7, -91.7606)
-rotation_degrees = Vector3(-4, 47, 3)
-scale = Vector3(1.5, 1.6, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock1x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1111772773]
+transform = Transform3D(1.0737268, -0.13766055, 0.90085614, 0.07831271, 1.5939151, 0.09068341, -1.0444988, -0.022006756, 0.9328638, 36.788803, 0.7, -128.90121)
 material_override = SubResource("rock")
-
-[node name="Rock2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-89.4, 1.11, -85.2)
-rotation_degrees = Vector3(3, 119, -6)
-scale = Vector3(3.1, 2.4, 1.5)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock2x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-88.0253, 1.11, -78.3145)
-rotation_degrees = Vector3(3, 13, -6)
-scale = Vector3(3.1, 2.4, 1.5)
-mesh = SubResource("rockmesh")
+[node name="Rock1x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=322390477]
+transform = Transform3D(1.0175905, -0.13862364, 0.9484438, 0.07831271, 1.5939151, 0.09068341, -1.0992618, -0.014772004, 0.88443816, 36.106003, 0.7, -122.347466)
 material_override = SubResource("rock")
-
-[node name="Rock2x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-96.689, 1.11, -88.1521)
-rotation_degrees = Vector3(3, 359, -6)
-scale = Vector3(3.1, 2.4, 1.5)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock3" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-78.2, 1.17, -57.6)
-rotation_degrees = Vector3(7, 72, -0)
-scale = Vector3(3.3, 2.5, 1.6)
-mesh = SubResource("rockmesh")
+[node name="Rock2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1424997672]
+transform = Transform3D(-1.5095091, -0.012367416, 1.3101315, -0.32359415, 2.3835816, -0.07850394, -2.6882465, -0.27997592, -0.7262177, -119.200005, 1.11, -113.6)
 material_override = SubResource("rock")
-
-[node name="Rock3x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-83.8488, 1.17, -59.2389)
-rotation_degrees = Vector3(7, 301, -0)
-scale = Vector3(3.3, 2.5, 1.6)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock3x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-79.6937, 1.17, -49.2554)
-rotation_degrees = Vector3(7, 81, -0)
-scale = Vector3(3.3, 2.5, 1.6)
-mesh = SubResource("rockmesh")
+[node name="Rock2x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=838315640]
+transform = Transform3D(3.0001855, 0.27253908, 0.33696413, -0.32359415, 2.3835816, -0.07850394, -0.7100523, 0.065283485, 1.459552, -117.367065, 1.11, -104.419334)
 material_override = SubResource("rock")
-
-[node name="Rock4" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(26.6, 1.05, 93.2)
-rotation_degrees = Vector3(-1, 93, -3)
-scale = Vector3(3.6, 2.3, 1.5)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock4x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(24.5638, 1.05, 87.1737)
-rotation_degrees = Vector3(-1, 79, -3)
-scale = Vector3(3.6, 2.3, 1.5)
-mesh = SubResource("rockmesh")
+[node name="Rock2x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2058360119]
+transform = Transform3D(3.0828443, 0.24864995, -0.026143037, -0.32359415, 2.3835816, -0.07850394, 0.036850434, 0.12927751, 1.4977162, -128.91867, 1.11, -117.53613)
 material_override = SubResource("rock")
-
-[node name="Rock4x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(28.3414, 1.05, 101.0635)
-rotation_degrees = Vector3(-1, 52, -3)
-scale = Vector3(3.6, 2.3, 1.5)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock5" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(99, 0.59, -94.4)
-rotation_degrees = Vector3(-8, 100, -1)
-scale = Vector3(1.7, 1.4, 2.6)
-mesh = SubResource("rockmesh")
+[node name="Rock3x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1317473033]
+transform = Transform3D(0.5162338, 0.30092233, 1.5685221, 0, 2.4813654, -0.19499096, -3.2593715, 0.047661424, 0.24842952, -106.25827, 1.17, -65.673874)
 material_override = SubResource("rock")
-
-[node name="Rock5x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(103.4978, 0.59, -91.4355)
-rotation_degrees = Vector3(-8, 176, -1)
-scale = Vector3(1.7, 1.4, 2.6)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock5x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(92.458, 0.59, -99.3911)
-rotation_degrees = Vector3(-8, 235, -1)
-scale = Vector3(1.7, 1.4, 2.6)
-mesh = SubResource("rockmesh")
+[node name="Rock4" type="MeshInstance3D" parent="ScatteredRocks" unique_id=881152154]
+transform = Transform3D(-0.18486747, -0.046330404, 1.4977162, -0.18838076, 2.296498, 0.02617861, -3.5903113, -0.118109815, -0.078491956, 35.466667, 1.05, 124.26666)
 material_override = SubResource("rock")
-
-[node name="Rock6" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-74, 0.6, -79.4)
-rotation_degrees = Vector3(0, 12, 8)
-scale = Vector3(1.2, 1.4, 2.4)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock6x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-82.6631, 0.6, -81.4067)
-rotation_degrees = Vector3(0, 193, 8)
-scale = Vector3(1.2, 1.4, 2.4)
-mesh = SubResource("rockmesh")
+[node name="Rock4x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=669896219]
+transform = Transform3D(0.689199, -0.016380833, 1.4722165, -0.18838076, 2.296498, 0.02617861, -3.528387, -0.1258098, 0.28617, 32.751736, 1.05, 116.2316)
 material_override = SubResource("rock")
-
-[node name="Rock6x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-68.5685, 0.6, -76.4671)
-rotation_degrees = Vector3(0, 321, 8)
-scale = Vector3(1.2, 1.4, 2.4)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock7" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-39.8, 1.17, 65.8)
-rotation_degrees = Vector3(-4, 7, 4)
-scale = Vector3(3.1, 2.5, 1.4)
-mesh = SubResource("rockmesh")
+[node name="Rock4x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1121537000]
+transform = Transform3D(2.215935, 0.042521022, 1.1818361, -0.18838076, 2.296498, 0.02617861, -2.8309262, -0.11953409, 0.92335165, 37.788536, 1.05, 134.75134)
 material_override = SubResource("rock")
-
-[node name="Rock7x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-46.011, 1.17, 60.0753)
-rotation_degrees = Vector3(-4, 295, 4)
-scale = Vector3(3.1, 2.5, 1.4)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock7x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-37.9277, 1.17, 70.735)
-rotation_degrees = Vector3(-4, 338, 4)
-scale = Vector3(3.1, 2.5, 1.4)
-mesh = SubResource("rockmesh")
+[node name="Rock5" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1960438339]
+transform = Transform3D(-0.29109055, -0.19609584, 2.5355814, -0.029380353, 1.3861642, 0.36185005, -1.6746353, 0.009766699, -0.44709143, 132, 0.59, -125.86667)
 material_override = SubResource("rock")
-
-[node name="Rock8" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(28.8, 0.42, -26.6)
-rotation_degrees = Vector3(7, 147, -4)
-scale = Vector3(1.8, 1.0, 2.0)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock8x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(29.6523, 0.42, -20.5017)
-rotation_degrees = Vector3(7, 40, -4)
-scale = Vector3(1.8, 1.0, 2.0)
-mesh = SubResource("rockmesh")
+[node name="Rock5x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2015115381]
+transform = Transform3D(-1.6953126, -0.037963293, 0.17960176, -0.029380353, 1.3861642, 0.36185005, -0.12268702, 0.19263372, -2.5684252, 137.99707, 0.59, -121.914)
 material_override = SubResource("rock")
-
-[node name="Rock8x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(34.0022, 0.42, -33.279)
-rotation_degrees = Vector3(7, 194, -4)
-scale = Vector3(1.8, 1.0, 2.0)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock9" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-91.6, 1.13, -61.2)
-rotation_degrees = Vector3(3, 16, -7)
-scale = Vector3(1.6, 2.5, 2.3)
-mesh = SubResource("rockmesh")
+[node name="Rock5x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1930457601]
+transform = Transform3D(-0.97831374, 0.1455668, -2.1090684, -0.029380353, 1.3861642, 0.36185005, 1.3899782, 0.13175458, -1.4767851, 123.277336, 0.59, -132.52147)
 material_override = SubResource("rock")
-
-[node name="Rock9x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-92.9189, 1.13, -53.7735)
-rotation_degrees = Vector3(3, 186, -7)
-scale = Vector3(1.6, 2.5, 2.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock9x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-88.2503, 1.13, -55.7219)
-rotation_degrees = Vector3(3, 343, -7)
-scale = Vector3(1.6, 2.5, 2.3)
-mesh = SubResource("rockmesh")
+[node name="Rock6" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1260244066]
+transform = Transform3D(1.1623541, -0.19058457, 0.4989881, 0.16700773, 1.3863753, 0, -0.24706599, 0.040510003, 2.3475544, -98.66667, 0.6, -105.86667)
 material_override = SubResource("rock")
-
-[node name="Rock10" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(61.2, 0.68, 41.4)
-rotation_degrees = Vector3(7, 114, 5)
-scale = Vector3(2.9, 1.6, 1.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock10x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(60.2687, 0.68, 50.0969)
-rotation_degrees = Vector3(7, 331, 5)
-scale = Vector3(2.9, 1.6, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock6x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=694273826]
+transform = Transform3D(-1.1578652, 0.18984856, -0.53988254, 0.16700773, 1.3863753, 0, 0.2673142, -0.04382999, -2.3384883, -110.21747, 0.6, -108.54227)
 material_override = SubResource("rock")
-
-[node name="Rock10x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(67.9938, 0.68, 44.6703)
-rotation_degrees = Vector3(7, 273, 5)
-scale = Vector3(2.9, 1.6, 1.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock11" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(99.8, 1.07, -79.4)
-rotation_degrees = Vector3(6, 82, -3)
-scale = Vector3(1.4, 2.3, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock6x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=865930756]
+transform = Transform3D(0.9234993, -0.1514209, -1.5103695, 0.16700773, 1.3863753, 0, 0.7478354, -0.1226183, 1.86515, -91.42467, 0.6, -101.95614)
 material_override = SubResource("rock")
-
-[node name="Rock11x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(99.0607, 1.07, -85.0051)
-rotation_degrees = Vector3(6, 194, -3)
-scale = Vector3(1.4, 2.3, 1.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock11x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(98.7122, 1.07, -70.7667)
-rotation_degrees = Vector3(6, 352, -3)
-scale = Vector3(1.4, 2.3, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock7" type="MeshInstance3D" parent="ScatteredRocks" unique_id=949061062]
+transform = Transform3D(3.0675597, -0.19429246, 0.17020148, 0.21571831, 2.4878354, 0.09765906, -0.39184675, -0.15141672, 1.3861797, -53.066666, 1.17, 87.73334)
 material_override = SubResource("rock")
-
-[node name="Rock12" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-17, 1.13, 53.4)
-rotation_degrees = Vector3(-6, 95, -4)
-scale = Vector3(2.5, 2.5, 1.7)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock12x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-24.2483, 1.13, 50.6897)
-rotation_degrees = Vector3(-6, 28, -4)
-scale = Vector3(2.5, 2.5, 1.7)
-mesh = SubResource("rockmesh")
+[node name="Rock7x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1348941106]
+transform = Transform3D(1.3205962, 0.083966196, -1.2657402, 0.21571831, 2.4878354, 0.09765906, 2.7963355, -0.23157343, 0.5902242, -61.348003, 1.17, 80.1004)
 material_override = SubResource("rock")
-
-[node name="Rock12x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-16.3268, 1.13, 58.484)
-rotation_degrees = Vector3(-6, 161, -4)
-scale = Vector3(2.5, 2.5, 1.7)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock13" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(40.6, 0.45, 19.6)
-rotation_degrees = Vector3(-5, 56, -3)
-scale = Vector3(1.5, 1.1, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock7x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=691231847]
+transform = Transform3D(2.872919, -0.096523724, -0.5231718, 0.21571831, 2.4878354, 0.09765906, 1.1444656, -0.2266269, 1.2948954, -50.570267, 1.17, 94.31334)
 material_override = SubResource("rock")
-
-[node name="Rock13x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(36.3182, 0.45, 22.6633)
-rotation_degrees = Vector3(-5, 290, -3)
-scale = Vector3(1.5, 1.1, 1.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock13x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(45.0634, 0.45, 15.2126)
-rotation_degrees = Vector3(-5, 335, -3)
-scale = Vector3(1.5, 1.1, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock8" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2091547638]
+transform = Transform3D(-1.5142637, 0.007710427, 1.0811588, -0.12462573, 0.9901284, -0.2437387, -0.96512884, -0.13995136, -1.6648384, 38.4, 0.42, -35.466667)
 material_override = SubResource("rock")
-
-[node name="Rock14" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(70.8, 0.56, 92.4)
-rotation_degrees = Vector3(-5, 62, -8)
-scale = Vector3(3.0, 1.3, 2.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock14x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(62.2614, 0.56, 92.4412)
-rotation_degrees = Vector3(-5, 329, -8)
-scale = Vector3(3.0, 1.3, 2.2)
-mesh = SubResource("rockmesh")
+[node name="Rock8x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1615893631]
+transform = Transform3D(1.3656851, 0.13158184, 1.2759926, -0.12462573, 0.9901284, -0.2437387, -1.1659213, 0.048291333, 1.5206689, 39.5364, 0.42, -27.3356)
 material_override = SubResource("rock")
-
-[node name="Rock14x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(64.9419, 0.56, 93.9492)
-rotation_degrees = Vector3(-5, 126, -8)
-scale = Vector3(3.0, 1.3, 2.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock15" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(30.6, 0.31, 102.6)
-rotation_degrees = Vector3(1, 34, -0)
-scale = Vector3(1.8, 0.8, 2.7)
-mesh = SubResource("rockmesh")
+[node name="Rock8x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1750828390]
+transform = Transform3D(-1.7385759, -0.09709544, -0.4802371, -0.12462573, 0.9901284, -0.2437387, 0.44924608, -0.10108565, -1.9261266, 45.33627, 0.42, -44.372)
 material_override = SubResource("rock")
-
-[node name="Rock15x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(30.3747, 0.31, 95.4476)
-rotation_degrees = Vector3(1, 299, -0)
-scale = Vector3(1.8, 0.8, 2.7)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock15x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(23.9949, 0.31, 105.7879)
-rotation_degrees = Vector3(1, 185, -0)
-scale = Vector3(1.8, 0.8, 2.7)
-mesh = SubResource("rockmesh")
+[node name="Rock9" type="MeshInstance3D" parent="ScatteredRocks" unique_id=635010175]
+transform = Transform3D(1.5237416, 0.3286664, 0.6330971, -0.19472373, 2.4779646, -0.120372705, -0.4475422, 0.040854543, 2.207872, -122.13333, 1.13, -81.600006)
 material_override = SubResource("rock")
-
-[node name="Rock16" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-23.8, 0.4, 35)
-rotation_degrees = Vector3(-1, 89, 5)
-scale = Vector3(3.4, 1.0, 2.8)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock16x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-22.0777, 0.4, 43.8236)
-rotation_degrees = Vector3(-1, 260, 5)
-scale = Vector3(3.4, 1.0, 2.8)
-mesh = SubResource("rockmesh")
+[node name="Rock10" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2079610517]
+transform = Transform3D(-1.1469079, 0.23417436, 1.1787568, 0.25086766, 1.5820308, -0.15843014, -2.6517293, 0.048385013, -0.5248163, 81.600006, 0.68, 55.200005)
 material_override = SubResource("rock")
-
-[node name="Rock16x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-31.8165, 0.4, 35.3268)
-rotation_degrees = Vector3(-1, 56, 5)
-scale = Vector3(3.4, 1.0, 2.8)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock17" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-22.6, 0.76, 77.2)
-rotation_degrees = Vector3(8, 62, 5)
-scale = Vector3(2.1, 1.7, 2.6)
-mesh = SubResource("rockmesh")
+[node name="Rock10x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=533617898]
+transform = Transform3D(2.5118122, -0.21613875, -0.62555444, 0.25086766, 1.5820308, -0.15843014, 1.427538, 0.1022877, 1.1285306, 80.35827, 0.68, 66.79587)
 material_override = SubResource("rock")
-
-[node name="Rock17x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-19.3669, 0.76, 81.8212)
-rotation_degrees = Vector3(8, 348, 5)
-scale = Vector3(2.1, 1.7, 2.6)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock17x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-27.2381, 0.76, 79.6685)
-rotation_degrees = Vector3(8, 195, 5)
-scale = Vector3(2.1, 1.7, 2.6)
-mesh = SubResource("rockmesh")
+[node name="Rock10x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1348054201]
+transform = Transform3D(0.120436825, -0.20128098, -1.2885416, 0.25086766, 1.5820308, -0.15843014, 2.8866174, -0.12909183, 0.06752986, 90.6584, 0.68, 59.560402)
 material_override = SubResource("rock")
-
-[node name="Rock18" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(66.4, 0.87, 75.8)
-rotation_degrees = Vector3(-2, 10, -6)
-scale = Vector3(2.9, 1.9, 2.0)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock18x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(60.7378, 0.87, 71.9056)
-rotation_degrees = Vector3(-2, 128, -6)
-scale = Vector3(2.9, 1.9, 2.0)
-mesh = SubResource("rockmesh")
+[node name="Rock11" type="MeshInstance3D" parent="ScatteredRocks" unique_id=941620772]
+transform = Transform3D(0.186991, 0.25450212, 1.2802962, -0.07286896, 2.2842655, -0.135887, -1.3855412, -0.08578773, 0.1799339, 133.06668, 1.07, -105.86667)
 material_override = SubResource("rock")
-
-[node name="Rock18x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(74.7041, 0.87, 74.2741)
-rotation_degrees = Vector3(-2, 5, -6)
-scale = Vector3(2.9, 1.9, 2.0)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock19" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-67.4, 0.97, -55.8)
-rotation_degrees = Vector3(-5, 15, 5)
-scale = Vector3(1.4, 2.1, 1.7)
-mesh = SubResource("rockmesh")
+[node name="Rock11x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=992955281]
+transform = Transform3D(-1.3546995, -0.17487915, -0.3127755, -0.07286896, 2.2842655, -0.135887, 0.34565768, -0.20383362, -1.2544744, 132.08093, 1.07, -113.34013)
 material_override = SubResource("rock")
-
-[node name="Rock19x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-69.7152, 0.97, -60.7429)
-rotation_degrees = Vector3(-5, 274, 5)
-scale = Vector3(1.4, 2.1, 1.7)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock19x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-67.3555, 0.97, -63.8743)
-rotation_degrees = Vector3(-5, 174, 5)
-scale = Vector3(1.4, 2.1, 1.7)
-mesh = SubResource("rockmesh")
+[node name="Rock11x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=232102137]
+transform = Transform3D(1.3855412, 0.08578774, -0.17993389, -0.07286896, 2.2842655, -0.135887, 0.18699099, 0.25450212, 1.2802962, 131.61627, 1.07, -94.355606)
 material_override = SubResource("rock")
-
-[node name="Rock20" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(18.6, 0.9, -49.4)
-rotation_degrees = Vector3(-4, 53, -1)
-scale = Vector3(3.3, 2.0, 1.8)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock20x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(23.7504, 0.9, -45.0539)
-rotation_degrees = Vector3(-4, 232, -1)
-scale = Vector3(3.3, 2.0, 1.8)
-mesh = SubResource("rockmesh")
+[node name="Rock12" type="MeshInstance3D" parent="ScatteredRocks" unique_id=934553750]
+transform = Transform3D(-0.19919917, -0.27489182, 1.6842538, -0.17343584, 2.4802485, 0.17769839, -2.4860091, -0.1510074, -0.14735314, -22.666668, 1.13, 71.200005)
 material_override = SubResource("rock")
-
-[node name="Rock20x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(26.4867, 0.9, -49.2392)
-rotation_degrees = Vector3(-4, 134, -1)
-scale = Vector3(3.3, 2.0, 1.8)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock21" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(94.2, 0.7, 39.6)
-rotation_degrees = Vector3(7, 175, 1)
-scale = Vector3(1.6, 1.6, 1.7)
-mesh = SubResource("rockmesh")
+[node name="Rock12x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1963022696]
+transform = Transform3D(2.2105498, 0.031594254, 0.79372966, -0.17343584, 2.4802485, 0.17769839, -1.1547248, -0.31204253, 1.4927882, -32.33107, 1.13, 67.58627)
 material_override = SubResource("rock")
-
-[node name="Rock21x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(102.1226, 0.7, 38.1859)
-rotation_degrees = Vector3(7, 259, 1)
-scale = Vector3(1.6, 1.6, 1.7)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock21x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(101.4357, 0.7, 35.1739)
-rotation_degrees = Vector3(7, 152, 1)
-scale = Vector3(1.6, 1.6, 1.7)
-mesh = SubResource("rockmesh")
+[node name="Rock12x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1780365089]
+transform = Transform3D(-2.352104, -0.24976069, 0.5504339, -0.17343584, 2.4802485, 0.17769839, -0.8291733, 0.18970594, -1.5985763, -21.769066, 1.13, 77.97867)
 material_override = SubResource("rock")
-
-[node name="Rock22" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(83.2, 1.17, 58.2)
-rotation_degrees = Vector3(-2, 0, -2)
-scale = Vector3(1.8, 2.5, 1.8)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock22x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(87.0293, 1.17, 52.3037)
-rotation_degrees = Vector3(-2, 101, -2)
-scale = Vector3(1.8, 2.5, 1.8)
-mesh = SubResource("rockmesh")
+[node name="Rock13" type="MeshInstance3D" parent="ScatteredRocks" unique_id=256732884]
+transform = Transform3D(0.8433121, -0.047179505, 1.0736476, -0.078205206, 1.0943124, 0.113302454, -1.238026, -0.10126441, 0.7241845, 54.13333, 0.45, 26.133335)
 material_override = SubResource("rock")
-
-[node name="Rock22x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(87.8148, 1.17, 64.796)
-rotation_degrees = Vector3(-2, 276, -2)
-scale = Vector3(1.8, 2.5, 1.8)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock23" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-22.4, 0.75, -21)
-rotation_degrees = Vector3(0, 1, -4)
-scale = Vector3(2.3, 1.7, 1.6)
-mesh = SubResource("rockmesh")
+[node name="Rock13x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1687088794]
+transform = Transform3D(0.50589764, 0.10965604, -1.2169518, -0.078205206, 1.0943124, 0.113302454, 1.4099474, 0.02135271, 0.4429342, 48.424267, 0.45, 30.217733)
 material_override = SubResource("rock")
-
-[node name="Rock23x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-14.0785, 0.75, -23.5029)
-rotation_degrees = Vector3(0, 0, -4)
-scale = Vector3(2.3, 1.7, 1.6)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock23x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-28.0532, 0.75, -25.0503)
-rotation_degrees = Vector3(0, 57, -4)
-scale = Vector3(2.3, 1.7, 1.6)
-mesh = SubResource("rockmesh")
+[node name="Rock13x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=646620563]
+transform = Transform3D(1.3547068, 0.09263719, -0.54731333, -0.078205206, 1.0943124, 0.113302454, 0.6392599, -0.062439866, 1.1737167, 60.084534, 0.45, 20.283466)
 material_override = SubResource("rock")
-
-[node name="Rock24" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-60.6, 0.66, -70.2)
-rotation_degrees = Vector3(-8, 55, -4)
-scale = Vector3(1.4, 1.5, 1.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock24x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-52.9162, 0.66, -73.869)
-rotation_degrees = Vector3(-8, 157, -4)
-scale = Vector3(1.4, 1.5, 1.3)
-mesh = SubResource("rockmesh")
+[node name="Rock14" type="MeshInstance3D" parent="ScatteredRocks" unique_id=60157138]
+transform = Transform3D(1.4268379, -0.01412738, 1.935093, -0.41593057, 1.2824497, 0.19174263, -2.6059806, -0.21242192, 1.0289073, 94.40001, 0.56, 123.200005)
 material_override = SubResource("rock")
-
-[node name="Rock24x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-60.2051, 0.66, -64.2496)
-rotation_degrees = Vector3(-8, 290, -4)
-scale = Vector3(1.4, 1.5, 1.3)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock25" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-33.2, 0.78, -93)
-rotation_degrees = Vector3(3, 129, 6)
-scale = Vector3(2.6, 1.8, 2.7)
-mesh = SubResource("rockmesh")
+[node name="Rock14x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=497979227]
+transform = Transform3D(2.5277343, 0.21287018, -1.1287723, -0.41593057, 1.2824497, 0.19174263, 1.561269, -0.0029907092, 1.8785921, 83.0152, 0.56, 123.25494)
 material_override = SubResource("rock")
-
-[node name="Rock25x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-28.1514, 0.78, -94.748)
-rotation_degrees = Vector3(3, 248, 6)
-scale = Vector3(2.6, 1.8, 2.7)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock25x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-29.6081, 0.78, -101.156)
-rotation_degrees = Vector3(3, 272, 6)
-scale = Vector3(2.6, 1.8, 2.7)
-mesh = SubResource("rockmesh")
+[node name="Rock14x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=333218228]
+transform = Transform3D(-1.716755, -0.19711658, 1.7730647, -0.41593057, 1.2824497, 0.19174263, -2.4248202, -0.08042204, -1.2882068, 86.5892, 0.56, 125.26561)
 material_override = SubResource("rock")
-
-[node name="Rock26" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-104, 0.59, -72.6)
-rotation_degrees = Vector3(-6, 130, 2)
-scale = Vector3(2.1, 1.4, 3.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock26x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-103.4524, 0.59, -78.0863)
-rotation_degrees = Vector3(-6, 243, 2)
-scale = Vector3(2.1, 1.4, 3.2)
-mesh = SubResource("rockmesh")
+[node name="Rock15" type="MeshInstance3D" parent="ScatteredRocks" unique_id=716615972]
+transform = Transform3D(1.4922676, 0.007807409, 1.5095909, 0, 0.7998782, -0.047121495, -1.0065472, 0.01157496, 2.2380607, 40.800003, 0.31, 136.8)
 material_override = SubResource("rock")
-
-[node name="Rock26x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-98.6522, 0.59, -74.4554)
-rotation_degrees = Vector3(-6, 270, 2)
-scale = Vector3(2.1, 1.4, 3.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock27" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-82.8, 1.05, -28.4)
-rotation_degrees = Vector3(2, 132, 5)
-scale = Vector3(1.3, 2.3, 3.0)
-mesh = SubResource("rockmesh")
+[node name="Rock15x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2049491934]
+transform = Transform3D(0.8726573, -0.012211375, -2.3611135, 0, 0.7998782, -0.047121495, 1.5743154, 0.0067688758, 1.3087867, 40.499603, 0.31, 127.26347)
 material_override = SubResource("rock")
-
-[node name="Rock27x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-78.1446, 1.05, -33.2081)
-rotation_degrees = Vector3(2, 108, 5)
-scale = Vector3(1.3, 2.3, 3.0)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock27x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-75.5658, 1.05, -31.8647)
-rotation_degrees = Vector3(2, 353, 5)
-scale = Vector3(1.3, 2.3, 3.0)
-mesh = SubResource("rockmesh")
+[node name="Rock15x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1589396276]
+transform = Transform3D(-1.7931504, -0.0012168629, -0.23528486, 0, 0.7998782, -0.047121495, 0.15688045, -0.013908796, -2.6893163, 31.9932, 0.31, 141.05054)
 material_override = SubResource("rock")
-
-[node name="Rock28" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-98.6, 0.77, 77.8)
-rotation_degrees = Vector3(5, 145, 5)
-scale = Vector3(1.5, 1.7, 2.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock28x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-96.7126, 0.77, 83.7549)
-rotation_degrees = Vector3(5, 343, 5)
-scale = Vector3(1.5, 1.7, 2.2)
-mesh = SubResource("rockmesh")
+[node name="Rock16" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2139453885]
+transform = Transform3D(0.053941432, -0.018904421, 2.7991471, 0.2962844, 0.996043, 0.048866734, -3.3866365, 0.08683904, 0.04885923, -31.733334, 0.4, 46.666668)
 material_override = SubResource("rock")
-
-[node name="Rock28x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-102.5731, 0.77, 72.3402)
-rotation_degrees = Vector3(5, 264, 5)
-scale = Vector3(1.5, 1.7, 2.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock29" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(23.8, 1.1, -73.2)
-rotation_degrees = Vector3(3, 41, -8)
-scale = Vector3(2.6, 2.4, 2.6)
-mesh = SubResource("rockmesh")
+[node name="Rock16x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1387176174]
+transform = Transform3D(-0.58306396, 0.032256294, -2.757042, 0.2962844, 0.996043, 0.048866734, 3.3365033, -0.08281261, -0.4861407, -29.436934, 0.4, 58.43147)
 material_override = SubResource("rock")
-
-[node name="Rock29x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(18.0846, 1.1, -71.4018)
-rotation_degrees = Vector3(3, 32, -8)
-scale = Vector3(2.6, 2.4, 2.6)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock29x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(19.9349, 1.1, -66.9445)
-rotation_degrees = Vector3(3, 117, -8)
-scale = Vector3(2.6, 2.4, 2.6)
-mesh = SubResource("rockmesh")
+[node name="Rock16x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=821189027]
+transform = Transform3D(1.8897336, -0.06315051, 2.3209517, 0.2962844, 0.996043, 0.048866734, -2.8108938, 0.06253326, 1.5655016, -42.422, 0.4, 47.1024)
 material_override = SubResource("rock")
-
-[node name="Rock30" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-51.6, 0.62, -31.8)
-rotation_degrees = Vector3(5, 101, 2)
-scale = Vector3(1.5, 1.4, 1.4)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock30x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-55.8721, 0.62, -34.4528)
-rotation_degrees = Vector3(5, 323, 2)
-scale = Vector3(1.5, 1.4, 1.4)
-mesh = SubResource("rockmesh")
+[node name="Rock17" type="MeshInstance3D" parent="ScatteredRocks" unique_id=954028415]
+transform = Transform3D(1.0046295, 0.13854627, 2.2733223, 0.18124583, 1.6770496, -0.36185005, -1.8351755, 0.24147335, 1.208747, -30.133335, 0.76, 102.933334)
 material_override = SubResource("rock")
-
-[node name="Rock30x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-46.6868, 0.62, -29.8948)
-rotation_degrees = Vector3(5, 16, 2)
-scale = Vector3(1.5, 1.4, 1.4)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock31" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-28.2, 0.91, -78.4)
-rotation_degrees = Vector3(-8, 144, 4)
-scale = Vector3(2.7, 2.0, 2.2)
-mesh = SubResource("rockmesh")
+[node name="Rock17x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=164516973]
+transform = Transform3D(2.0409973, -0.19393055, -0.53530973, 0.18124583, 1.6770496, -0.36185005, 0.45986906, 0.1997383, 2.5184336, -25.822533, 0.76, 109.09493)
 material_override = SubResource("rock")
-
-[node name="Rock31x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-24.8416, 0.91, -82.4787)
-rotation_degrees = Vector3(-8, 121, 4)
-scale = Vector3(2.7, 2.0, 2.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock31x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-29.4354, 0.91, -71.5692)
-rotation_degrees = Vector3(-8, 276, 4)
-scale = Vector3(2.7, 2.0, 2.2)
-mesh = SubResource("rockmesh")
+[node name="Rock17x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=325665501]
+transform = Transform3D(-2.027318, 0.082114056, -0.6663807, 0.18124583, 1.6770496, -0.36185005, 0.5168473, -0.2660108, -2.4869661, -36.317467, 0.76, 106.22467)
 material_override = SubResource("rock")
-
-[node name="Rock32" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(72.6, 0.78, 102.6)
-rotation_degrees = Vector3(-7, 133, -4)
-scale = Vector3(2.4, 1.8, 2.5)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock32x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(78.4912, 0.78, 109.0589)
-rotation_degrees = Vector3(-7, 292, -4)
-scale = Vector3(2.4, 1.8, 2.5)
-mesh = SubResource("rockmesh")
+[node name="Rock18" type="MeshInstance3D" parent="ScatteredRocks" unique_id=649823499]
+transform = Transform3D(2.8421345, 0.18413547, 0.3470848, -0.3029479, 1.8884406, 0.06979899, -0.49040264, -0.099431165, 1.9684156, 88.53334, 0.87, 101.06667)
 material_override = SubResource("rock")
-
-[node name="Rock32x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(67.2997, 0.78, 99.8483)
-rotation_degrees = Vector3(-7, 242, -4)
-scale = Vector3(2.4, 1.8, 2.5)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock33" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-32.8, 0.54, -49)
-rotation_degrees = Vector3(-5, 133, 8)
-scale = Vector3(1.4, 1.3, 2.7)
-mesh = SubResource("rockmesh")
+[node name="Rock18x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1629790332]
+transform = Transform3D(-1.767301, -0.17423886, 1.5750616, -0.3029479, 1.8884406, 0.06979899, -2.2792256, -0.11590187, -1.2305728, 80.983734, 0.87, 95.87414)
 material_override = SubResource("rock")
-
-[node name="Rock33x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-30.7635, 0.54, -54.3897)
-rotation_degrees = Vector3(-5, 49, 8)
-scale = Vector3(1.4, 1.3, 2.7)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock33x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-36.2731, 0.54, -54.3961)
-rotation_degrees = Vector3(-5, 210, 8)
-scale = Vector3(1.4, 1.3, 2.7)
-mesh = SubResource("rockmesh")
+[node name="Rock18x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2021628153]
+transform = Transform3D(2.8740609, 0.1921008, 0.17420529, -0.3029479, 1.8884406, 0.06979899, -0.24082813, -0.08300434, 1.9911758, 99.60547, 0.87, 99.032135)
 material_override = SubResource("rock")
-
-[node name="Rock34" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(68.4, 0.64, -70.4)
-rotation_degrees = Vector3(3, 138, 2)
-scale = Vector3(2.4, 1.5, 2.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock34x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(60.653, 0.64, -68.7715)
-rotation_degrees = Vector3(3, 344, 2)
-scale = Vector3(2.4, 1.5, 2.2)
-mesh = SubResource("rockmesh")
+[node name="Rock19x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1829789911]
+transform = Transform3D(0.107896246, 0.16911907, -1.6894057, 0.12155371, 2.084048, 0.14816476, 1.3905334, -0.19529994, 0.118134916, -92.953606, 0.97, -80.99054)
 material_override = SubResource("rock")
-
-[node name="Rock34x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(64.0761, 0.64, -76.6315)
-rotation_degrees = Vector3(3, 31, 2)
-scale = Vector3(2.4, 1.5, 2.2)
 mesh = SubResource("rockmesh")
-material_override = SubResource("rock")
 
-[node name="Rock35" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-99.2, 0.37, 93.8)
-rotation_degrees = Vector3(-4, 134, -3)
-scale = Vector3(2.7, 0.9, 1.5)
-mesh = SubResource("rockmesh")
+[node name="Rock19x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1096087008]
+transform = Transform3D(-1.388144, 0.16296566, 0.17702226, 0.12155371, 2.084048, 0.14816476, -0.13520671, 0.20046328, -1.6842538, -89.807335, 0.97, -85.16573)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock35x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-104.4039, 0.37, 97.4515)
-rotation_degrees = Vector3(-4, 55, -3)
-scale = Vector3(2.7, 0.9, 1.5)
+[node name="Rock20" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2062112970]
+transform = Transform3D(1.9888957, -0.090396784, 1.4340421, -0.057452645, 1.9948243, 0.12556164, -2.632678, -0.11182442, 1.0806283, 24.800001, 0.9, -65.86667)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock20x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=84025238]
+transform = Transform3D(-2.0345392, 0.0884314, -1.4149641, -0.057452645, 1.9948243, 0.12556164, 2.597566, 0.11338503, -1.1054912, 31.667202, 0.9, -60.07187)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock35x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-99.1514, 0.37, 99.5606)
-rotation_degrees = Vector3(-4, 229, -3)
-scale = Vector3(2.7, 0.9, 1.5)
+[node name="Rock20x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1149977274]
+transform = Transform3D(-2.2891333, -0.12458886, 1.2916577, -0.057452645, 1.9948243, 0.12556164, -2.3762507, 0.071790636, -1.247339, 35.3156, 0.9, -65.65227)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock21" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1921916138]
+transform = Transform3D(-1.5933722, 0.04480961, 0.1470606, 0.02771571, 1.587832, -0.20717789, -0.14281829, -0.19178563, -1.6809076, 125.6, 0.7, 52.8)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock36" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(75.6, 0.31, 40.8)
-rotation_degrees = Vector3(-4, 121, 3)
-scale = Vector3(2.6, 0.8, 1.3)
+[node name="Rock21x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1540324180]
+transform = Transform3D(-0.3085882, -0.18605117, -1.6563276, 0.02771571, 1.587832, -0.20717789, 1.569715, -0.06461115, -0.3219572, 136.16347, 0.7, 50.914536)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock21x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1317628855]
+transform = Transform3D(-1.4109033, 0.11618407, 0.79215276, 0.02771571, 1.587832, -0.20717789, -0.7540449, -0.15903112, -1.4898226, 135.2476, 0.7, 46.898537)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock36x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(79.2499, 0.31, 45.2223)
-rotation_degrees = Vector3(-4, 236, 3)
-scale = Vector3(2.6, 0.8, 1.3)
+[node name="Rock22" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1554190539]
+transform = Transform3D(1.7989035, 0.08724874, 0, -0.06278082, 2.4969552, 0.06281909, 0.0021923545, -0.08719559, 1.7989035, 110.933334, 1.17, 77.600006)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock22x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=478415813]
+transform = Transform3D(-0.34109494, -0.102241404, 1.7658526, -0.06278082, 2.4969552, 0.06281909, -1.7662709, -0.06900802, -0.34324703, 116.03906, 1.17, 69.738266)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock36x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(75.6106, 0.31, 49.4931)
-rotation_degrees = Vector3(-4, 226, 3)
-scale = Vector3(2.6, 0.8, 1.3)
+[node name="Rock22x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1201085471]
+transform = Transform3D(0.18585609, 0.09583789, -1.7890489, -0.06278082, 2.4969552, 0.06281909, 1.7892781, 0.07765637, 0.18803643, 117.086395, 1.17, 86.39467)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock23" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1841054905]
+transform = Transform3D(2.2940478, 0.11856794, 0.02792385, -0.16043988, 1.695859, 0, -0.040042754, -0.002069611, 1.5997564, -29.866667, 0.75, -28)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock37" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(73.4, 0.56, 63.6)
-rotation_degrees = Vector3(-1, 84, -6)
-scale = Vector3(2.8, 1.3, 2.2)
+[node name="Rock23x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=596931573]
+transform = Transform3D(2.2943974, 0.118586004, 0, -0.16043988, 1.695859, 0, 0, 0, 1.6, -18.771334, 0.75, -31.3372)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock23x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1570600215]
+transform = Transform3D(1.2496184, 0.064586565, 1.3418729, -0.16043988, 1.695859, 0, -1.9242435, -0.09945459, 0.87142247, -37.404266, 0.75, -33.400402)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock37x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(76.4035, 0.56, 55.7298)
-rotation_degrees = Vector3(-1, 50, -6)
-scale = Vector3(2.8, 1.3, 2.2)
+[node name="Rock24" type="MeshInstance3D" parent="ScatteredRocks" unique_id=310479735]
+transform = Transform3D(0.81218445, -0.11057334, 1.0545341, -0.09670864, 1.4817837, 0.18092503, -1.1362236, -0.20515966, 0.7383927, -80.8, 0.66, -93.6)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock24x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1801463868]
+transform = Transform3D(-1.280257, -0.17768696, 0.5030072, -0.09670864, 1.4817837, 0.18092503, -0.55820215, 0.15081215, -1.1850106, -70.55493, 0.66, -98.492004)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock37x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(81.9464, 0.56, 66.4119)
-rotation_degrees = Vector3(-1, 7, -6)
-scale = Vector3(2.8, 1.3, 2.2)
+[node name="Rock24x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=816352984]
+transform = Transform3D(0.46488988, 0.23147923, -1.2097118, -0.09670864, 1.4817837, 0.18092503, 1.3170136, 0.027098391, 0.440299, -80.27347, 0.66, -85.66614)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock25" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1355085347]
+transform = Transform3D(-1.6162155, 0.19121715, 2.0954187, 0.27140155, 1.787686, -0.14130709, -2.018462, 0.087260805, -1.6968362, -44.26667, 0.78, -124)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock38" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-98.2, 0.48, -45.8)
-rotation_degrees = Vector3(7, 3, -1)
-scale = Vector3(3.3, 1.2, 3.2)
+[node name="Rock25x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2084653278]
+transform = Transform3D(-0.9818299, -0.016383877, -2.4999654, 0.27140155, 1.787686, -0.14130709, 2.3921437, -0.20954719, -1.0100522, -37.535202, 0.78, -126.33067)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock25x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=762176989]
+transform = Transform3D(0.07602624, -0.10019794, -2.6946573, 0.27140155, 1.787686, -0.14130709, 2.5846782, -0.18476695, 0.094099, -39.47747, 0.78, -134.87466)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock38x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-89.6592, 0.48, -47.4851)
-rotation_degrees = Vector3(7, 121, -1)
-scale = Vector3(3.3, 1.2, 3.2)
+[node name="Rock26" type="MeshInstance3D" parent="ScatteredRocks" unique_id=412617695]
+transform = Transform3D(-1.3549002, -0.08062838, 2.4379137, 0.07288746, 1.3914825, 0.3344911, -1.602789, 0.13143654, -2.0456524, -138.66667, 0.59, -96.8)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock26x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=502432409]
+transform = Transform3D(-0.94597375, 0.15249199, -2.8356016, 0.07288746, 1.3914825, 0.3344911, 1.8734517, 0.022862505, -1.4448117, -137.93654, 0.59, -104.115074)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock38x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-94.7153, 0.48, -39.7953)
-rotation_degrees = Vector3(7, 109, -1)
-scale = Vector3(3.3, 1.2, 3.2)
+[node name="Rock26x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=335689150]
+transform = Transform3D(0.0076608052, 0.14625071, -3.18247, 0.07288746, 1.3914825, 0.3344911, 2.0987208, -0.048859295, 3.7950578e-08, -131.53627, 0.59, -99.273865)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock27" type="MeshInstance3D" parent="ScatteredRocks" unique_id=153550950]
+transform = Transform3D(-0.8636212, 0.1935571, 2.2280765, 0.11323343, 2.2898521, -0.10469849, -0.9650578, 0.09546351, -2.006169, -110.40001, 1.05, -37.86667)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock39" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(91, 1.17, 101.6)
-rotation_degrees = Vector3(-4, 38, 7)
-scale = Vector3(3.2, 2.5, 2.1)
+[node name="Rock27x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2023211697]
+transform = Transform3D(-0.39643267, 0.13799469, 2.8514316, 0.11323343, 2.2898521, -0.10469849, -1.2328906, 0.16593702, -0.92648613, -104.1928, 1.05, -44.277466)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock27x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1902210806]
+transform = Transform3D(1.2849181, -0.20870909, -0.3653856, 0.11323343, 2.2898521, -0.10469849, 0.1617521, 0.05493763, 2.9758246, -100.75441, 1.05, -42.486267)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock39x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(96.6795, 1.17, 95.1292)
-rotation_degrees = Vector3(-4, 84, 7)
-scale = Vector3(3.2, 2.5, 2.1)
+[node name="Rock28" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1905272282]
+transform = Transform3D(-1.217517, 0.20602989, 1.2570665, 0.13023612, 1.6870867, -0.19174263, -0.8664243, -0.035923813, -1.795277, -131.46667, 0.77, 103.73334)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock28x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=492975557]
+transform = Transform3D(1.4256673, -0.184845, -0.64077026, 0.13023612, 1.6870867, -0.19174263, 0.44778508, 0.097832285, 2.0958648, -128.95013, 0.77, 111.6732)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock39x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(84.5217, 1.17, 107.7626)
-rotation_degrees = Vector3(-4, 135, 7)
-scale = Vector3(3.2, 2.5, 2.1)
+[node name="Rock28x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2096922535]
+transform = Transform3D(-0.16752763, -0.13130496, -2.1796227, 0.13023612, 1.6870867, -0.19174263, 1.4849153, -0.16278157, -0.22908728, -136.76413, 0.77, 96.453606)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock29" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2088819542]
+transform = Transform3D(1.9307241, 0.33368784, 1.7034156, -0.36135414, 2.3733864, -0.13607349, -1.7034456, -0.12526013, 1.9595556, 31.733334, 1.1, -97.6)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock40" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(31.8, 0.82, 62.4)
-rotation_degrees = Vector3(0, 171, -6)
-scale = Vector3(1.7, 1.8, 1.5)
+[node name="Rock29x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1604897015]
+transform = Transform3D(2.1734312, 0.34917462, 1.3759018, -0.36135414, 2.3733864, -0.13607349, -1.3804414, -0.07151769, 2.201903, 24.1128, 1.1, -95.20241)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock29x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=863114160]
+transform = Transform3D(-1.1857613, -0.04081294, 2.3134422, -0.36135414, 2.3733864, -0.13607349, -2.2854743, -0.35407907, -1.1787573, 26.579868, 1.1, -89.25934)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock40x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(39.0882, 0.82, 58.7736)
-rotation_degrees = Vector3(0, 146, -6)
-scale = Vector3(1.7, 1.8, 1.5)
+[node name="Rock30" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1298521461]
+transform = Transform3D(-0.28156048, 0.12902604, 1.3690485, 0.05215004, 1.393823, -0.12201803, -1.4724144, 0.024693647, -0.2661161, -68.8, 0.62, -42.4)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock30x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=210595025]
+transform = Transform3D(1.1944778, -0.11240832, -0.83933485, 0.05215004, 1.393823, -0.12201803, 0.9058163, 0.06798432, 1.1138351, -74.49614, 0.62, -45.93707)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock40x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(23.9839, 0.82, 66.5066)
-rotation_degrees = Vector3(0, 284, -6)
-scale = Vector3(1.7, 1.8, 1.5)
+[node name="Rock30x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2096501005]
+transform = Transform3D(1.4422718, -0.013354327, 0.38442388, 0.05215004, 1.393823, -0.12201803, -0.40881836, 0.13068725, 1.3406453, -62.249065, 0.62, -39.859734)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock31" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1225070815]
+transform = Transform3D(-2.1944325, -0.0503409, 1.2805427, 0.18650953, 1.9757117, 0.30618083, -1.5619481, 0.30664194, -1.7625164, -37.600002, 0.91, -104.53334)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock41" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-20.6, 0.76, 93)
-rotation_degrees = Vector3(3, 42, 6)
-scale = Vector3(3.2, 1.7, 3.0)
+[node name="Rock31x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=704561090]
+transform = Transform3D(0.3076077, 0.26156405, -2.1666553, 0.18650953, 1.9757117, 0.30618083, 2.6759284, -0.16777287, 0.22772442, -39.2472, 0.91, -95.4256)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock32" type="MeshInstance3D" parent="ScatteredRocks" unique_id=772135396]
+transform = Transform3D(-1.6178873, -0.2456753, 1.8147558, -0.16616765, 1.7822311, 0.30467337, -1.764888, 0.05741204, -1.692287, 96.8, 0.78, 136.8)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock41x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-24.253, 0.76, 87.0914)
-rotation_degrees = Vector3(3, 97, 6)
-scale = Vector3(3.2, 1.7, 3.0)
+[node name="Rock32x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=310275400]
+transform = Transform3D(0.8779481, 0.24993227, -2.300682, -0.16616765, 1.7822311, 0.30467337, 2.2274642, 0.03444346, 0.92953527, 104.65494, 0.78, 145.41187)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock32x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=680934664]
+transform = Transform3D(-1.142002, 0.1342682, -2.1909156, -0.16616765, 1.7822311, 0.30467337, 2.1043339, 0.21359904, -1.1649306, 89.73293, 0.78, 133.13107)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock41x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-23.1673, 0.76, 101.4954)
-rotation_degrees = Vector3(3, 296, 6)
-scale = Vector3(3.2, 1.7, 3.0)
+[node name="Rock33" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1392295725]
+transform = Transform3D(-0.9579252, 0.041332822, 1.9671409, 0.19410092, 1.2824497, 0.2353205, -1.0023491, 0.20884027, -1.8343885, -43.733334, 0.54, -65.333336)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock33x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=38943008]
+transform = Transform3D(0.8967278, -0.20337576, 2.0299618, 0.19410092, 1.2824497, 0.2353205, -1.0574516, 0.06293615, 1.7646189, -41.018, 0.54, -72.51961)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock42" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(46.8, 0.32, -68.6)
-rotation_degrees = Vector3(-0, 81, -3)
-scale = Vector3(2.4, 0.8, 1.2)
+[node name="Rock33x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1284290439]
+transform = Transform3D(-1.1921453, 0.21278556, -1.3448628, 0.19410092, 1.2824497, 0.2353205, 0.7078941, 0.0067053703, -2.3293707, -48.364136, 0.54, -72.52814)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock34" type="MeshInstance3D" parent="ScatteredRocks" unique_id=254223979]
+transform = Transform3D(-1.7795279, 0.09140046, 1.47007, 0.083644, 1.4970318, -0.11513911, -1.6081929, -0.023275774, -1.632678, 91.200005, 0.64, -93.86667)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock42x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(46.3307, 0.32, -73.8228)
-rotation_degrees = Vector3(-0, 160, -3)
-scale = Vector3(2.4, 0.8, 1.2)
+[node name="Rock34x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2060390606]
+transform = Transform3D(2.3044143, -0.07194677, -0.6055715, 0.083644, 1.4970318, -0.11513911, 0.66534084, 0.060987443, 2.1118774, 80.87067, 0.64, -91.695335)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock34x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1815719572]
+transform = Transform3D(2.0582063, -0.004464171, 1.131531, 0.083644, 1.4970318, -0.11513911, -1.2315809, 0.09421186, 1.8831837, 85.43481, 0.64, -102.17534)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock42x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(53.6685, 0.32, -66.0211)
-rotation_degrees = Vector3(-0, 257, -3)
-scale = Vector3(2.4, 0.8, 1.2)
+[node name="Rock35" type="MeshInstance3D" parent="ScatteredRocks" unique_id=461386712]
+transform = Transform3D(-1.8659165, -0.0778189, 1.0763814, -0.14096288, 0.89657724, 0.1046347, -1.9464033, 0.00966884, -1.0394492, -132.26666, 0.37, 125.06667)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock35x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=436232126]
+transform = Transform3D(1.5546086, -0.02433975, 1.225735, -0.14096288, 0.89657724, 0.1046347, -2.2030258, -0.07454424, 0.85826886, -139.2052, 0.37, 129.93533)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock43" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-73.6, 0.61, 68)
-rotation_degrees = Vector3(5, 0, 4)
-scale = Vector3(1.5, 1.4, 1.8)
+[node name="Rock35x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1711902386]
+transform = Transform3D(-1.776371, 0.01641442, -1.1293068, -0.14096288, 0.89657724, 0.1046347, 2.0284564, 0.07668008, -0.98169136, -132.20187, 0.37, 132.74747)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock36" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1536263198]
+transform = Transform3D(-1.3453997, -0.02620481, 1.111603, 0.13574202, 0.79695755, 0.09068341, -2.220692, 0.06459093, -0.6679184, 100.8, 0.31, 54.4)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock43x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-67.37, 0.61, 64.5437)
-rotation_degrees = Vector3(5, 29, 4)
-scale = Vector3(1.5, 1.4, 1.8)
+[node name="Rock36x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1213481921]
+transform = Transform3D(-1.4440397, 0.069613904, -1.0751235, 0.13574202, 0.79695755, 0.09068341, 2.1578515, -0.0035476924, -0.72518, 105.666534, 0.31, 60.296402)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock36x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=260183930]
+transform = Transform3D(-1.7968085, 0.06917236, -0.93286383, 0.13574202, 0.79695755, 0.09068341, 1.8743141, 0.008594531, -0.9008561, 100.81414, 0.31, 65.9908)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock43x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-68.4403, 0.61, 66.7021)
-rotation_degrees = Vector3(5, 95, 4)
-scale = Vector3(1.5, 1.4, 1.8)
+[node name="Rock37" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1453035808]
+transform = Transform3D(0.29615623, -0.008236178, 2.1876152, -0.2926351, 1.2926816, 0.038395293, -2.7688727, -0.13750117, 0.2299275, 97.86667, 0.56, 84.8)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock37x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2135704819]
+transform = Transform3D(1.7938588, 0.07006158, 1.6850412, -0.2926351, 1.2926816, 0.038395293, -2.129891, -0.118599236, 1.4139175, 101.87134, 0.56, 74.306404)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock44" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-76.8, 0.41, -101)
-rotation_degrees = Vector3(3, 162, -3)
-scale = Vector3(3.2, 1.0, 3.1)
+[node name="Rock37x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=128596647]
+transform = Transform3D(2.7645273, 0.13212427, 0.26807174, -0.2926351, 1.2926816, 0.038395293, -0.33429497, -0.038956113, 2.183269, 109.26187, 0.56, 88.54921)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock38" type="MeshInstance3D" parent="ScatteredRocks" unique_id=560971340]
+transform = Transform3D(3.294608, 0.028566798, 0.16622673, -0.057163652, 1.190874, -0.38998193, -0.17969155, 0.14492449, 3.1717947, -130.93333, 0.48, -61.066666)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock44x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-72.0092, 0.41, -98.7998)
-rotation_degrees = Vector3(3, 120, -3)
-scale = Vector3(3.2, 1.0, 3.1)
+[node name="Rock38x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1993368790]
+transform = Transform3D(-1.705383, 0.11454944, 2.72249, -0.057163652, 1.190874, -0.38998193, -2.8246064, -0.093260914, -1.6358368, -119.54561, 0.48, -63.31347)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock38x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1786047905]
+transform = Transform3D(-1.0808475, 0.13143629, 3.0031068, -0.057163652, 1.190874, -0.38998193, -3.1174512, -0.067406766, -1.0340524, -126.28707, 0.48, -53.060402)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock44x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-84.0124, 0.41, -96.0169)
-rotation_degrees = Vector3(3, 291, -3)
-scale = Vector3(3.2, 1.0, 3.1)
+[node name="Rock39" type="MeshInstance3D" parent="ScatteredRocks" unique_id=454395157]
+transform = Transform3D(2.4860904, -0.34665152, 1.2897397, 0.38903198, 2.475321, 0.14648858, -1.9768686, 0.05117787, 1.6507916, 121.333336, 1.17, 135.46667)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock39x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=489321437]
+transform = Transform3D(0.30494297, -0.2039901, 2.0834086, 0.38903198, 2.475321, 0.14648858, -3.161592, 0.2849114, 0.21897496, 128.906, 1.17, 126.83894)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock45" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-51.6, 0.65, -43)
-rotation_degrees = Vector3(1, 65, -1)
-scale = Vector3(2.1, 1.5, 3.2)
+[node name="Rock39x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=805649320]
+transform = Transform3D(-2.2651117, 0.09304259, 1.481307, 0.38903198, 2.475321, 0.14648858, -2.2266395, 0.33783063, -1.481307, 112.6956, 1.17, 143.68347)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock40" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1502250544]
+transform = Transform3D(-1.6698722, -0.18583478, 0.23465167, -0.17769839, 1.7901394, 0, -0.26448172, -0.029433334, -1.4815326, 42.4, 0.82, 83.200005)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock45x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-51.4246, 0.65, -35.624)
-rotation_degrees = Vector3(1, 317, -1)
-scale = Vector3(2.1, 1.5, 3.2)
+[node name="Rock40x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=2144511077]
+transform = Transform3D(-1.4016432, -0.15598443, 0.8387895, -0.17769839, 1.7901394, 0, -0.9454205, -0.10521285, -1.2435563, 52.1176, 0.82, 78.36481)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock40x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1524800915]
+transform = Transform3D(0.40901437, 0.04551791, -1.4554436, -0.17769839, 1.7901394, 0, 1.6404667, 0.18256234, 0.3628829, 31.978535, 0.82, 88.67547)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock45x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-44.9605, 0.65, -39.2414)
-rotation_degrees = Vector3(1, 289, -1)
-scale = Vector3(2.1, 1.5, 3.2)
+[node name="Rock41" type="MeshInstance3D" parent="ScatteredRocks" unique_id=406424018]
+transform = Transform3D(2.37675, -0.07284846, 2.0046408, 0.33403268, 1.6883702, -0.15700787, -2.1164787, 0.18465967, 2.226379, -27.466667, 0.76, 124)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock41x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1554810364]
+transform = Transform3D(-0.37046996, 0.10948017, 2.9735575, 0.33403268, 1.6883702, -0.15700787, -3.1608818, 0.1655904, -0.36510682, -32.337334, 0.76, 116.12187)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock46" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-76.8, 0.34, 85.2)
-rotation_degrees = Vector3(5, 51, 7)
-scale = Vector3(1.9, 0.9, 1.4)
+[node name="Rock41x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=34888492]
+transform = Transform3D(1.3793684, -0.15742649, -2.692687, 0.33403268, 1.6883702, -0.15700787, 2.8680596, -0.120925575, 1.3133106, -30.889732, 0.76, 135.32721)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock42" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1070775523]
+transform = Transform3D(0.37492824, 0.0065497193, 1.1852261, -0.12560631, 0.79890364, 0, -2.3672035, -0.041353296, 0.1877214, 62.4, 0.32, -91.46667)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock46x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-85.4494, 0.34, 83.9533)
-rotation_degrees = Vector3(5, 104, 7)
-scale = Vector3(1.9, 0.9, 1.4)
+[node name="Rock42x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1472691034]
+transform = Transform3D(-2.2521715, -0.03934377, 0.41042426, -0.12560631, 0.79890364, 0, -0.8197236, -0.014319966, -1.1276312, 61.77427, 0.32, -98.430405)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock42x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1238657784]
+transform = Transform3D(-0.53914297, -0.009418429, -1.1692442, -0.12560631, 0.79890364, 0, 2.3352833, 0.040795673, -0.26994142, 71.558, 0.32, -88.02814)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock46x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-79.8236, 0.34, 79.7224)
-rotation_degrees = Vector3(5, 135, 7)
-scale = Vector3(1.9, 0.9, 1.4)
+[node name="Rock43" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1331349118]
+transform = Transform3D(1.4963461, -0.09765906, 0, 0.10423654, 1.3912753, -0.15688032, 0.009119514, 0.121720806, 1.7931504, -98.13333, 0.61, 90.66667)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock43x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=568588600]
+transform = Transform3D(1.313155, -0.026403125, 0.8693366, 0.10423654, 1.3912753, -0.15688032, -0.71746683, 0.15380546, 1.5683248, -89.826675, 0.61, 86.05827)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock47" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(17.4, 0.54, 84)
-rotation_degrees = Vector3(-5, 67, 7)
-scale = Vector3(1.8, 1.3, 2.2)
+[node name="Rock43x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1764779833]
+transform = Transform3D(-0.12133038, 0.12976916, 1.786327, 0.10423654, 1.3912753, -0.15688032, -1.491447, 0.08667877, -0.1562834, -91.25374, 0.61, 88.93614)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock44" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1123148416]
+transform = Transform3D(-3.0419183, -0.03362391, 0.95663995, -0.16724555, 0.9972609, -0.16224147, -0.97916335, -0.06587894, -2.9442344, -102.40001, 0.41, -134.66667)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock47x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(11.3031, 0.54, 88.6812)
-rotation_degrees = Vector3(-5, 153, 7)
-scale = Vector3(1.8, 1.3, 2.2)
+[node name="Rock44x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=185618682]
+transform = Transform3D(-1.6053982, 0.019094171, 2.6809993, -0.16724555, 0.9972609, -0.16224147, -2.7631006, -0.07145639, -1.5478759, -96.01227, 0.41, -131.73306)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock45" type="MeshInstance3D" parent="ScatteredRocks" unique_id=527917868]
+transform = Transform3D(0.88678336, 0.034785822, 2.8997433, -0.03664447, 1.4995432, -0.0558477, -1.9032269, -0.012664003, 1.3521724, -68.8, 0.65, -57.333336)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock47x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(8.9968, 0.54, 86.3145)
-rotation_degrees = Vector3(-5, 37, 7)
-scale = Vector3(1.8, 1.3, 2.2)
+[node name="Rock45x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1684646446]
+transform = Transform3D(1.5360452, 0.0012947791, -2.182062, -0.03664447, 1.4995432, -0.0558477, 1.4315103, 0.036996678, 2.3399758, -68.56613, 0.65, -47.49867)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock45x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=421125890]
+transform = Transform3D(0.6841938, -0.01622567, -3.0251987, -0.03664447, 1.4995432, -0.0558477, 1.9850782, 0.033273984, 1.0416596, -59.947334, 0.65, -52.32187)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock48" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-103.2, 1.03, 62.2)
-rotation_degrees = Vector3(7, 169, 1)
-scale = Vector3(3.3, 2.3, 2.5)
+[node name="Rock46" type="MeshInstance3D" parent="ScatteredRocks" unique_id=756245228]
+transform = Transform3D(1.2024797, -0.008520312, 1.0838641, 0.23067065, 0.8898923, -0.12201803, -1.4528706, 0.13423528, 0.877696, -102.40001, 0.34, 113.6)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock46x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=534287877]
+transform = Transform3D(-0.43664378, 0.10207742, 1.3532448, 0.23067065, 0.8898923, -0.12201803, -1.8347025, 0.08758943, -0.3374018, -113.93254, 0.34, 111.93774)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock48x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-95.7282, 1.03, 62.6378)
-rotation_degrees = Vector3(7, 288, 1)
-scale = Vector3(3.3, 2.3, 2.5)
+[node name="Rock46x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=473197579]
+transform = Transform3D(-1.3192184, 0.13260932, 0.98618245, 0.23067065, 0.8898923, -0.12201803, -1.3477588, 0.022505041, -0.98618245, -106.43147, 0.34, 106.29653)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock47" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1095851830]
+transform = Transform3D(0.68047464, -0.16542165, 2.0174046, 0.21853007, 1.2853999, 0.19174263, -1.6520286, 0.10189489, 0.8563376, 23.2, 0.54, 112)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock48x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(-97.9085, 1.03, 62.0702)
-rotation_degrees = Vector3(7, 109, 1)
-scale = Vector3(3.3, 2.3, 2.5)
+[node name="Rock47x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1735730677]
+transform = Transform3D(-1.6005368, 0.090107456, 0.99497867, 0.21853007, 1.2853999, 0.19174263, -0.7940568, 0.17212653, -1.9527551, 15.0708, 0.54, 118.2416)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock47x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=963866927]
+transform = Transform3D(1.4153227, -0.19420682, 1.3189548, 0.21853007, 1.2853999, 0.19174263, -1.0904615, 0.0055327453, 1.7503124, 11.995734, 0.54, 115.086)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock49" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(41.4, 0.34, 78.4)
-rotation_degrees = Vector3(-1, 135, 2)
-scale = Vector3(2.9, 0.9, 2.7)
+[node name="Rock48" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1829529161]
+transform = Transform3D(-3.237537, 0.09287856, 0.47346687, 0.057163652, 2.2825084, -0.30467337, -0.6364637, -0.2674485, -2.4357758, -137.6, 1.03, 82.933334)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock48x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=7896587]
+transform = Transform3D(1.012926, -0.2789442, -2.3599186, 0.057163652, 2.2825084, -0.30467337, 3.1401772, 0.048428237, 0.7667844, -127.6376, 1.03, 83.51707)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock49x1" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(35.874, 0.34, 78.1956)
-rotation_degrees = Vector3(-1, 178, 2)
-scale = Vector3(2.9, 0.9, 2.7)
+[node name="Rock48x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1494920887]
+transform = Transform3D(-1.0675747, 0.2780565, 2.346177, 0.057163652, 2.2825084, -0.30467337, -3.1220212, -0.053289063, -0.8078534, -130.54468, 1.03, 82.76027)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock49" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1314560282]
+transform = Transform3D(-2.0506096, 0.011110025, 1.9088975, 0.10119312, 0.89931476, 0.047121495, -2.0481114, 0.03330978, -1.9088975, 55.200005, 0.34, 104.53334)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
-[node name="Rock49x2" type="MeshInstance3D" parent="ScatteredRocks"]
-position = Vector3(47.6403, 0.34, 72.6035)
-rotation_degrees = Vector3(-1, 189, 2)
-scale = Vector3(2.9, 0.9, 2.7)
+[node name="Rock49x1" type="MeshInstance3D" parent="ScatteredRocks" unique_id=438880358]
+transform = Transform3D(-2.8965297, 0.030842572, 0.09421416, 0.10119312, 0.89931476, 0.047121495, -0.0993815, 0.01678421, -2.6979444, 47.832, 0.34, 104.2608)
+material_override = SubResource("rock")
 mesh = SubResource("rockmesh")
+
+[node name="Rock49x2" type="MeshInstance3D" parent="ScatteredRocks" unique_id=1326265519]
+transform = Transform3D(-2.8622751, 0.033478484, -0.42230847, 0.10119312, 0.89931476, 0.047121495, 0.45512792, 0.010590803, -2.6663525, 63.5204, 0.34, 96.80467)
 material_override = SubResource("rock")
+mesh = SubResource("rockmesh")
 
 [node name="Deposits" type="Node3D" parent="." unique_id=925222491]
 
 [node name="Deposit0" parent="Deposits" unique_id=2076692962 instance=ExtResource("deposit")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 0, 16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.66667, 0, 21.333334)
 
 [node name="Deposit1" parent="Deposits" unique_id=1553375576 instance=ExtResource("deposit")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.666668, 0, 13.333334)
 
 [node name="Deposit2" parent="Deposits" unique_id=953069638 instance=ExtResource("deposit")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -56)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -74.66667)
 
 [node name="Deposit3" parent="Deposits" unique_id=1130664559 instance=ExtResource("deposit")]
 
 [node name="Deposit4" parent="Deposits" unique_id=177630102 instance=ExtResource("deposit")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 56)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.333334, 0, 74.66667)
 
 [node name="Deposit5" parent="Deposits" unique_id=1873071464 instance=ExtResource("deposit")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.666668, 0, -13.333334)
 
 [node name="Deposit6" parent="Deposits" unique_id=1872082726 instance=ExtResource("deposit")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, -21.333334)
+
+[node name="RandomRoads" type="Node3D" parent="." unique_id=1849385573]
+
+[node name="Road0_0" type="MeshInstance3D" parent="RandomRoads" unique_id=76251170]
+transform = Transform3D(-0.21181193, 0, -161.04459, 0, 0.03, 0, 6.9967947, 0, -4.875256, 79.47771, -0.07, 39.96479)
+material_override = SubResource("road")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark5" type="MeshInstance3D" parent="RandomRoads" unique_id=1260380806]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 155.00229, -0.052, 42.251125)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark12" type="MeshInstance3D" parent="RandomRoads" unique_id=1141907316]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 148.0055, -0.052, 42.039314)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark19" type="MeshInstance3D" parent="RandomRoads" unique_id=786329129]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 141.0087, -0.052, 41.827503)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark26" type="MeshInstance3D" parent="RandomRoads" unique_id=1372948489]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 134.0119, -0.052, 41.61569)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark33" type="MeshInstance3D" parent="RandomRoads" unique_id=980565803]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 127.01511, -0.052, 41.403877)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark40" type="MeshInstance3D" parent="RandomRoads" unique_id=376824739]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 120.01831, -0.052, 41.192066)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark47" type="MeshInstance3D" parent="RandomRoads" unique_id=812002230]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 113.021515, -0.052, 40.980255)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark54" type="MeshInstance3D" parent="RandomRoads" unique_id=492906445]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 106.02473, -0.052, 40.76844)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark61" type="MeshInstance3D" parent="RandomRoads" unique_id=1739224491]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 99.02793, -0.052, 40.55663)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark68" type="MeshInstance3D" parent="RandomRoads" unique_id=50937400]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 92.031136, -0.052, 40.34482)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark75" type="MeshInstance3D" parent="RandomRoads" unique_id=1073305136]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 85.03434, -0.052, 40.133003)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark82" type="MeshInstance3D" parent="RandomRoads" unique_id=32741749]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 78.037544, -0.052, 39.921192)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark89" type="MeshInstance3D" parent="RandomRoads" unique_id=1541904416]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 71.04075, -0.052, 39.70938)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark96" type="MeshInstance3D" parent="RandomRoads" unique_id=1865715094]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 64.04396, -0.052, 39.49757)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark103" type="MeshInstance3D" parent="RandomRoads" unique_id=1990544791]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 57.047165, -0.052, 39.285755)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark110" type="MeshInstance3D" parent="RandomRoads" unique_id=1471105227]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 50.05037, -0.052, 39.073944)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark117" type="MeshInstance3D" parent="RandomRoads" unique_id=1910568064]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 43.053574, -0.052, 38.862133)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark124" type="MeshInstance3D" parent="RandomRoads" unique_id=140210645]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 36.056778, -0.052, 38.650322)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark131" type="MeshInstance3D" parent="RandomRoads" unique_id=45552595]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 29.059982, -0.052, 38.438507)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark138" type="MeshInstance3D" parent="RandomRoads" unique_id=1605199696]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 22.063187, -0.052, 38.226696)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark145" type="MeshInstance3D" parent="RandomRoads" unique_id=682040341]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 15.066391, -0.052, 38.014885)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_0Mark152" type="MeshInstance3D" parent="RandomRoads" unique_id=913758031]
+transform = Transform3D(-0.007564712, 0, -2.3989012, 0, 0.01, 0, 0.24988553, 0, -0.072621234, 8.069595, -0.052, 37.80307)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1" type="MeshInstance3D" parent="RandomRoads" unique_id=888595914]
+transform = Transform3D(0.652474, 0, -158.95541, 0, 0.03, 0, 6.969525, 0, 14.881111, -80.52229, -0.07, 44.96772)
+material_override = SubResource("road")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark5" type="MeshInstance3D" parent="RandomRoads" unique_id=90747580]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -6.0228257, -0.052, 37.993214)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark12" type="MeshInstance3D" parent="RandomRoads" unique_id=801725389]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -12.992351, -0.052, 38.645687)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark19" type="MeshInstance3D" parent="RandomRoads" unique_id=1086618330]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -19.961876, -0.052, 39.29816)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark26" type="MeshInstance3D" parent="RandomRoads" unique_id=1393613076]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -26.9314, -0.052, 39.950638)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark33" type="MeshInstance3D" parent="RandomRoads" unique_id=646816939]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -33.900925, -0.052, 40.60311)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark40" type="MeshInstance3D" parent="RandomRoads" unique_id=1676817077]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -40.87045, -0.052, 41.255585)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark47" type="MeshInstance3D" parent="RandomRoads" unique_id=1547249894]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -47.839977, -0.052, 41.90806)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark54" type="MeshInstance3D" parent="RandomRoads" unique_id=895908086]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -54.8095, -0.052, 42.560535)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark61" type="MeshInstance3D" parent="RandomRoads" unique_id=1618796027]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -61.779026, -0.052, 43.21301)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark68" type="MeshInstance3D" parent="RandomRoads" unique_id=2055522926]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -68.74855, -0.052, 43.865482)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark75" type="MeshInstance3D" parent="RandomRoads" unique_id=1391134373]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -75.71808, -0.052, 44.517956)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark82" type="MeshInstance3D" parent="RandomRoads" unique_id=192765216]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -82.6876, -0.052, 45.170433)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark89" type="MeshInstance3D" parent="RandomRoads" unique_id=1478269580]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -89.65713, -0.052, 45.822906)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark96" type="MeshInstance3D" parent="RandomRoads" unique_id=943324205]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -96.62665, -0.052, 46.47538)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark103" type="MeshInstance3D" parent="RandomRoads" unique_id=403907166]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -103.596176, -0.052, 47.127853)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark110" type="MeshInstance3D" parent="RandomRoads" unique_id=1838687225]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -110.5657, -0.052, 47.780327)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark117" type="MeshInstance3D" parent="RandomRoads" unique_id=276610534]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -117.535225, -0.052, 48.4328)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark124" type="MeshInstance3D" parent="RandomRoads" unique_id=2138466330]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -124.50475, -0.052, 49.085278)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark131" type="MeshInstance3D" parent="RandomRoads" unique_id=569857248]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -131.47427, -0.052, 49.73775)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark138" type="MeshInstance3D" parent="RandomRoads" unique_id=112626699]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -138.44379, -0.052, 50.390224)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark145" type="MeshInstance3D" parent="RandomRoads" unique_id=1633766724]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -145.41333, -0.052, 51.0427)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0_1Mark152" type="MeshInstance3D" parent="RandomRoads" unique_id=1052670978]
+transform = Transform3D(0.023302643, 0, -2.3895514, 0, 0.01, 0, 0.2489116, 0, 0.22370538, -152.38284, -0.052, 51.695175)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road0Bend1" type="MeshInstance3D" parent="RandomRoads" unique_id=1653489427]
+transform = Transform3D(7, 0, 0, 0, 0.03, 0, 0, 0, 7, -1.0445938, -0.07, 37.52716)
+material_override = SubResource("road")
+mesh = SubResource("CylinderMesh_h01n4")
+
+[node name="Road1_0" type="MeshInstance3D" parent="RandomRoads" unique_id=1274028810]
+transform = Transform3D(-6.3651466, 0, -63.24263, 0, 0.03, 0, 2.9128866, 0, -138.19577, -62.626778, -0.07, 90.902115)
+material_override = SubResource("road")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark5" type="MeshInstance3D" parent="RandomRoads" unique_id=1935573034]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -33.0861, -0.052, 155.45346)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark12" type="MeshInstance3D" parent="RandomRoads" unique_id=2029794520]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -35.99899, -0.052, 149.08832)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark19" type="MeshInstance3D" parent="RandomRoads" unique_id=11376856]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -38.911873, -0.052, 142.72318)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark26" type="MeshInstance3D" parent="RandomRoads" unique_id=629442310]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -41.82476, -0.052, 136.35803)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark33" type="MeshInstance3D" parent="RandomRoads" unique_id=126072962]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -44.737648, -0.052, 129.99287)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark40" type="MeshInstance3D" parent="RandomRoads" unique_id=193553136]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -47.65053, -0.052, 123.62773)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark47" type="MeshInstance3D" parent="RandomRoads" unique_id=351871663]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -50.563416, -0.052, 117.26259)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark54" type="MeshInstance3D" parent="RandomRoads" unique_id=1002999305]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -53.476303, -0.052, 110.897446)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark61" type="MeshInstance3D" parent="RandomRoads" unique_id=1241472981]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -56.38919, -0.052, 104.532295)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark68" type="MeshInstance3D" parent="RandomRoads" unique_id=1088963687]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -59.30208, -0.052, 98.167145)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark75" type="MeshInstance3D" parent="RandomRoads" unique_id=1227350163]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -62.214962, -0.052, 91.802)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark82" type="MeshInstance3D" parent="RandomRoads" unique_id=1199026522]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -65.127846, -0.052, 85.43685)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark89" type="MeshInstance3D" parent="RandomRoads" unique_id=765020423]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -68.04073, -0.052, 79.07171)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark96" type="MeshInstance3D" parent="RandomRoads" unique_id=1139491066]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -70.95362, -0.052, 72.70656)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark103" type="MeshInstance3D" parent="RandomRoads" unique_id=1514290899]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -73.8665, -0.052, 66.341415)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark110" type="MeshInstance3D" parent="RandomRoads" unique_id=1914085262]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -76.77939, -0.052, 59.976273)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark117" type="MeshInstance3D" parent="RandomRoads" unique_id=643244895]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -79.692276, -0.052, 53.611122)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark124" type="MeshInstance3D" parent="RandomRoads" unique_id=1617756149]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -82.60516, -0.052, 47.24598)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark131" type="MeshInstance3D" parent="RandomRoads" unique_id=278136612]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -85.51805, -0.052, 40.88083)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark138" type="MeshInstance3D" parent="RandomRoads" unique_id=1149105067]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -88.43094, -0.052, 34.515686)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_0Mark145" type="MeshInstance3D" parent="RandomRoads" unique_id=609579831]
+transform = Transform3D(-0.22732666, 0, -0.998704, 0, 0.01, 0, 0.10403167, 0, -2.182336, -91.34382, -0.052, 28.150543)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1" type="MeshInstance3D" parent="RandomRoads" unique_id=1908421475]
+transform = Transform3D(-6.9725432, 0, 5.1846724, 0, 0.03, 0, -0.6193861, 0, -58.364815, -91.65575, -0.07, -7.3781776)
+material_override = SubResource("road")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1Mark5" type="MeshInstance3D" parent="RandomRoads" unique_id=530355534]
+transform = Transform3D(-0.2490194, 0, 0.21236093, 0, 0.01, 0, -0.02212093, 0, -2.3905864, -93.805664, -0.052, 16.823841)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1Mark12" type="MeshInstance3D" parent="RandomRoads" unique_id=801185489]
+transform = Transform3D(-0.2490194, 0, 0.21236093, 0, 0.01, 0, -0.02212093, 0, -2.3905864, -93.18628, -0.052, 9.851298)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1Mark19" type="MeshInstance3D" parent="RandomRoads" unique_id=893002911]
+transform = Transform3D(-0.2490194, 0, 0.21236093, 0, 0.01, 0, -0.02212093, 0, -2.3905864, -92.566895, -0.052, 2.8787556)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1Mark26" type="MeshInstance3D" parent="RandomRoads" unique_id=1018524406]
+transform = Transform3D(-0.2490194, 0, 0.21236093, 0, 0.01, 0, -0.02212093, 0, -2.3905864, -91.94751, -0.052, -4.093788)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1Mark33" type="MeshInstance3D" parent="RandomRoads" unique_id=984560166]
+transform = Transform3D(-0.2490194, 0, 0.21236093, 0, 0.01, 0, -0.02212093, 0, -2.3905864, -91.32812, -0.052, -11.06633)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1Mark40" type="MeshInstance3D" parent="RandomRoads" unique_id=1995603663]
+transform = Transform3D(-0.2490194, 0, 0.21236093, 0, 0.01, 0, -0.02212093, 0, -2.3905864, -90.70873, -0.052, -18.038876)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_1Mark47" type="MeshInstance3D" parent="RandomRoads" unique_id=397096088]
+transform = Transform3D(-0.2490194, 0, 0.21236093, 0, 0.01, 0, -0.02212093, 0, -2.3905864, -90.08935, -0.052, -25.011417)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1Bend1" type="MeshInstance3D" parent="RandomRoads" unique_id=545581482]
+transform = Transform3D(7, 0, 0, 0, 0.03, 0, 0, 0, 7, -94.248085, -0.07, 21.80423)
+material_override = SubResource("road")
+mesh = SubResource("CylinderMesh_h01n4")
+
+[node name="Road1_2" type="MeshInstance3D" parent="RandomRoads" unique_id=5527793]
+transform = Transform3D(-6.8499937, 0, -25.974257, 0, 0.03, 0, 1.4413831, 0, -123.439415, -102.05054, -0.07, -98.28029)
+material_override = SubResource("road")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark5" type="MeshInstance3D" parent="RandomRoads" unique_id=63040732]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -90.092964, -0.052, -41.453438)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark12" type="MeshInstance3D" parent="RandomRoads" unique_id=1914201]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -91.53435, -0.052, -48.303432)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark19" type="MeshInstance3D" parent="RandomRoads" unique_id=284579938]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -92.97573, -0.052, -55.153427)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark26" type="MeshInstance3D" parent="RandomRoads" unique_id=2064308925]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -94.417114, -0.052, -62.003418)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark33" type="MeshInstance3D" parent="RandomRoads" unique_id=940112841]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -95.8585, -0.052, -68.85341)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark40" type="MeshInstance3D" parent="RandomRoads" unique_id=1518816185]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -97.29988, -0.052, -75.70341)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark47" type="MeshInstance3D" parent="RandomRoads" unique_id=753685940]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -98.741264, -0.052, -82.5534)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark54" type="MeshInstance3D" parent="RandomRoads" unique_id=71113486]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -100.18265, -0.052, -89.4034)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark61" type="MeshInstance3D" parent="RandomRoads" unique_id=1923780447]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -101.62403, -0.052, -96.25339)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark68" type="MeshInstance3D" parent="RandomRoads" unique_id=1758973497]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -103.065414, -0.052, -103.10338)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark75" type="MeshInstance3D" parent="RandomRoads" unique_id=1364407968]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -104.5068, -0.052, -109.95338)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark82" type="MeshInstance3D" parent="RandomRoads" unique_id=1889410033]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -105.94818, -0.052, -116.80337)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark89" type="MeshInstance3D" parent="RandomRoads" unique_id=1292693611]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -107.38956, -0.052, -123.65336)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark96" type="MeshInstance3D" parent="RandomRoads" unique_id=820746156]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -108.83095, -0.052, -130.50336)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark103" type="MeshInstance3D" parent="RandomRoads" unique_id=618673889]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -110.27232, -0.052, -137.35335)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark110" type="MeshInstance3D" parent="RandomRoads" unique_id=254956486]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -111.71371, -0.052, -144.20334)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1_2Mark117" type="MeshInstance3D" parent="RandomRoads" unique_id=1486199655]
+transform = Transform3D(-0.24464263, 0, -0.49418852, 0, 0.01, 0, 0.05147797, 0, -2.3485694, -113.15509, -0.052, -151.05334)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road1Bend2" type="MeshInstance3D" parent="RandomRoads" unique_id=1020719451]
+transform = Transform3D(7, 0, 0, 0, 0.03, 0, 0, 0, 7, -89.06341, -0.07, -36.560585)
+material_override = SubResource("road")
+mesh = SubResource("CylinderMesh_h01n4")
+
+[node name="Road2_0" type="MeshInstance3D" parent="RandomRoads" unique_id=1649088458]
+transform = Transform3D(0.04801694, 0, 85.24628, 0, 0.03, 0, -6.999835, 0, 0.584766, -117.37686, -0.07, -76.03669)
+material_override = SubResource("road")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark5" type="MeshInstance3D" parent="RandomRoads" unique_id=933544225]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -155.00012, -0.052, -76.29478)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark12" type="MeshInstance3D" parent="RandomRoads" unique_id=1824667503]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -148.00027, -0.052, -76.24676)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark19" type="MeshInstance3D" parent="RandomRoads" unique_id=1343233351]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -141.00044, -0.052, -76.19874)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark26" type="MeshInstance3D" parent="RandomRoads" unique_id=1908190661]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -134.00061, -0.052, -76.15073)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark33" type="MeshInstance3D" parent="RandomRoads" unique_id=1637492749]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -127.00078, -0.052, -76.10271)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark40" type="MeshInstance3D" parent="RandomRoads" unique_id=1226546568]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -120.000946, -0.052, -76.05469)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark47" type="MeshInstance3D" parent="RandomRoads" unique_id=51723955]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -113.00111, -0.052, -76.006676)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark54" type="MeshInstance3D" parent="RandomRoads" unique_id=1473210238]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -106.00127, -0.052, -75.95866)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark61" type="MeshInstance3D" parent="RandomRoads" unique_id=1601941952]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -99.001434, -0.052, -75.91064)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark68" type="MeshInstance3D" parent="RandomRoads" unique_id=495152192]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -92.0016, -0.052, -75.862625)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_0Mark75" type="MeshInstance3D" parent="RandomRoads" unique_id=207941755]
+transform = Transform3D(0.0017148907, 0, 2.3999436, 0, 0.01, 0, -0.24999411, 0, 0.016462952, -85.00176, -0.052, -75.814606)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1" type="MeshInstance3D" parent="RandomRoads" unique_id=1726774142]
+transform = Transform3D(-4.8401446, 0, 88.030205, 0, 0.03, 0, -5.0569754, 0, -84.255684, -30.738625, -0.07, -117.872154)
+material_override = SubResource("road")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark5" type="MeshInstance3D" parent="RandomRoads" unique_id=2006199427]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -71.1416, -0.052, -79.20155)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark12" type="MeshInstance3D" parent="RandomRoads" unique_id=1842235059]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -66.084625, -0.052, -84.0417)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark19" type="MeshInstance3D" parent="RandomRoads" unique_id=352996363]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -61.02765, -0.052, -88.88184)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark26" type="MeshInstance3D" parent="RandomRoads" unique_id=89319224]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -55.970673, -0.052, -93.72199)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark33" type="MeshInstance3D" parent="RandomRoads" unique_id=446463267]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -50.913696, -0.052, -98.56213)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark40" type="MeshInstance3D" parent="RandomRoads" unique_id=1528808771]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -45.856724, -0.052, -103.40228)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark47" type="MeshInstance3D" parent="RandomRoads" unique_id=1950577432]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -40.799747, -0.052, -108.242424)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark54" type="MeshInstance3D" parent="RandomRoads" unique_id=1960238228]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -35.742775, -0.052, -113.082565)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark61" type="MeshInstance3D" parent="RandomRoads" unique_id=1751458894]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -30.685799, -0.052, -117.922714)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark68" type="MeshInstance3D" parent="RandomRoads" unique_id=449335467]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -25.628822, -0.052, -122.76286)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark75" type="MeshInstance3D" parent="RandomRoads" unique_id=492475041]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -20.57185, -0.052, -127.603004)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark82" type="MeshInstance3D" parent="RandomRoads" unique_id=1914303136]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -15.5148735, -0.052, -132.44315)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark89" type="MeshInstance3D" parent="RandomRoads" unique_id=1422761662]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -10.457901, -0.052, -137.2833)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark96" type="MeshInstance3D" parent="RandomRoads" unique_id=2090832353]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -5.4009247, -0.052, -142.12344)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark103" type="MeshInstance3D" parent="RandomRoads" unique_id=1725455095]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, -0.34394836, -0.052, -146.9636)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2_1Mark110" type="MeshInstance3D" parent="RandomRoads" unique_id=675025657]
+transform = Transform3D(-0.1728623, 0, 1.7338202, 0, 0.01, 0, -0.18060626, 0, -1.6594782, 4.713028, -0.052, -151.80373)
+material_override = SubResource("stripe")
+mesh = SubResource("BoxMesh_vtftl")
+
+[node name="Road2Bend1" type="MeshInstance3D" parent="RandomRoads" unique_id=297600308]
+transform = Transform3D(7, 0, 0, 0, 0.03, 0, 0, 0, 7, -74.75372, -0.07, -75.74431)
+material_override = SubResource("road")
+mesh = SubResource("CylinderMesh_h01n4")
+
+[node name="Cacti" type="Node3D" parent="." unique_id=1783003965]
+
+[node name="Cactus0" parent="Cacti" unique_id=396112828 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.6009688, 0, -1.4287869, 0, 1.4137927, 0, 1.4287869, 0, -0.6009688, 58.535873, 0, 62.261047)
+
+[node name="Cactus1" parent="Cacti" unique_id=2099294564 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.10013711, 0, 1.4021282, 0, 1.2210723, 0, -1.4021282, 0, 0.10013711, 61.930992, 0, 60.224968)
+
+[node name="Cactus2" parent="Cacti" unique_id=153228418 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.47257, 0, 1.0408218, 0, 1.0424684, 0, -1.0408218, 0, 0.47257, 84.90448, 0, 66.97365)
+
+[node name="Cactus3" parent="Cacti" unique_id=114794988 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.050105, 0, -1.0853175, 0, 1.3168677, 0, 1.0853175, 0, 1.050105, 83.67599, 0, 71.11547)
+
+[node name="Cactus4" parent="Cacti" unique_id=1883416447 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.5599229, 0, 0.16232297, 0, 1.4581603, 0, -0.16232297, 0, 1.5599229, 50.215454, 0, -118.6331)
+
+[node name="Cactus5" parent="Cacti" unique_id=294173997 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.90661615, 0, 1.2785128, 0, 1.5014135, 0, -1.2785128, 0, 0.90661615, -104.903755, 0, 36.460693)
+
+[node name="Cactus6" parent="Cacti" unique_id=72580367 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.2237122, 0, 0.54807514, 0, 1.3881682, 0, -0.54807514, 0, 1.2237122, -107.97964, 0, 32.06725)
+
+[node name="Cactus7" parent="Cacti" unique_id=1711235384 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.8895994, 0, 1.1120234, 0, 1.3374413, 0, -1.1120234, 0, 0.8895994, -100.831726, 0, 39.619648)
+
+[node name="Cactus8" parent="Cacti" unique_id=353731149 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.3347265, 0, 0.4034891, 0, 1.2353778, 0, -0.4034891, 0, 1.3347265, -108.47438, 0, 138.09119)
+
+[node name="Cactus9" parent="Cacti" unique_id=929154370 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.0835716, 0, -0.7152839, 0, 1.3052472, 0, 0.7152839, 0, 1.0835716, -111.822495, 0, 142.46979)
+
+[node name="Cactus10" parent="Cacti" unique_id=1583796375 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0966237, 0, -0.74920744, 0, 1.3005936, 0, 0.74920744, 0, -1.0966237, -104.168594, 0, 138.09627)
+
+[node name="Cactus11" parent="Cacti" unique_id=1765611984 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.05918371, 0, -1.162494, 0, 1.1583358, 0, 1.162494, 0, -0.05918371, 132.51001, 0, -148.82907)
+
+[node name="Cactus12" parent="Cacti" unique_id=627001699 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.67674583, 0, -1.2900975, 0, 1.5056771, 0, 1.2900975, 0, 0.67674583, 135.32869, 0, -153.03764)
+
+[node name="Cactus13" parent="Cacti" unique_id=2126205349 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.1545684, 0, -1.3132802, 0, 1.1548955, 0, 1.3132802, 0, -0.1545684, 113.85251, 0, 99.424255)
+
+[node name="Cactus14" parent="Cacti" unique_id=1434492634 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.5492155, 0, -1.240678, 0, 1.273884, 0, 1.240678, 0, 0.5492155, 109.98608, 0, 100.07919)
+
+[node name="Cactus15" parent="Cacti" unique_id=1404567459 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.3434047, 0, -0.36374414, 0, 1.4346215, 0, 0.36374414, 0, -1.3434047, 111.97293, 0, 96.43153)
+
+[node name="Cactus16" parent="Cacti" unique_id=1598958569 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.2705222, 0, 0.8633099, 0, 1.4331361, 0, -0.8633099, 0, -1.2705222, -51.553917, 0, 128.67853)
+
+[node name="Cactus17" parent="Cacti" unique_id=1950081832 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0154508, 0, 1.132079, 0, 1.426196, 0, -1.132079, 0, -1.0154508, -52.997734, 0, 132.09676)
+
+[node name="Cactus18" parent="Cacti" unique_id=276026740 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.2814244, 0, 0.033440493, 0, 1.3958386, 0, -0.033440493, 0, 1.2814244, -10.928925, 0, -29.571007)
+
+[node name="Cactus19" parent="Cacti" unique_id=462761556 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.56050414, 0, 1.1997623, 0, 1.3228848, 0, -1.1997623, 0, 0.56050414, -33.141266, 0, 31.420685)
+
+[node name="Cactus20" parent="Cacti" unique_id=640142598 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.163597, 0, 0.07009742, 0, 1.324707, 0, -0.07009742, 0, 1.163597, -36.874363, 0, 35.38269)
+
+[node name="Cactus21" parent="Cacti" unique_id=61619778 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.14933485, 0, 1.3001001, 0, 1.4037107, 0, -1.3001001, 0, 0.14933485, -37.60185, 0, 26.925356)
+
+[node name="Cactus22" parent="Cacti" unique_id=1747877204 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.5685451, 0, -0.07169782, 0, 1.5476233, 0, 0.07169782, 0, 1.5685451, -79.90027, 0, 145.31253)
+
+[node name="Cactus23" parent="Cacti" unique_id=1133374434 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.9627982, 0, 0.6434994, 0, 1.0115268, 0, -0.6434994, 0, -0.9627982, -82.621895, 0, 149.18578)
+
+[node name="Cactus24" parent="Cacti" unique_id=1814301576 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.0993462, 0, 0.051880755, 0, 1.0538111, 0, -0.051880755, 0, 1.0993462, -107.78969, 0, 150.62115)
+
+[node name="Cactus25" parent="Cacti" unique_id=960353594 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.7657606, 0, 1.0415596, 0, 1.4588856, 0, -1.0415596, 0, -0.7657606, -110.58798, 0, 153.22487)
+
+[node name="Cactus26" parent="Cacti" unique_id=27293949 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.1467226, 0, -0.7993082, 0, 1.2336824, 0, 0.7993082, 0, -1.1467226, -104.31377, 0, 147.75232)
+
+[node name="Cactus27" parent="Cacti" unique_id=1466762318 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.2629354, 0, -1.2461491, 0, 1.3903186, 0, 1.2461491, 0, -0.2629354, -132.44539, 0, -12.95018)
+
+[node name="Cactus28" parent="Cacti" unique_id=176783432 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.52918416, 0, -1.050726, 0, 1.0778469, 0, 1.050726, 0, -0.52918416, 133.6604, 0, -56.43042)
+
+[node name="Cactus29" parent="Cacti" unique_id=581341508 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.88141847, 0, -0.92343146, 0, 1.2751824, 0, 0.92343146, 0, -0.88141847, 130.87733, 0, -56.75156)
+
+[node name="Cactus30" parent="Cacti" unique_id=1271116947 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.4244561, 0, -0.7222825, 0, 1.6457644, 0, 0.7222825, 0, -1.4244561, 129.75188, 0, -60.55956)
+
+[node name="Cactus31" parent="Cacti" unique_id=1287238806 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.2594724, 0, -0.23551193, 0, 1.2287393, 0, 0.23551193, 0, 1.2594724, -73.20516, 0, -138.82866)
+
+[node name="Cactus32" parent="Cacti" unique_id=1664354469 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.42833212, 0, -1.0192317, 0, 1.0982147, 0, 1.0192317, 0, -0.42833212, -45.133842, 0, -86.72615)
+
+[node name="Cactus33" parent="Cacti" unique_id=1838908981 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.2459126, 0, -0.5757731, 0, 1.2187707, 0, 0.5757731, 0, -1.2459126, -41.96476, 0, -82.975914)
+
+[node name="Cactus34" parent="Cacti" unique_id=1087187512 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.4411892, 0, -0.4754279, 0, 1.3199358, 0, 0.4754279, 0, -1.4411892, 29.988556, 0, -34.533867)
+
+[node name="Cactus35" parent="Cacti" unique_id=1161758720 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.5050169, 0, -0.21802728, 0, 1.3998457, 0, 0.21802728, 0, -1.5050169, 26.2775, 0, -31.393208)
+
+[node name="Cactus36" parent="Cacti" unique_id=1612374410 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.2330663, 0, -0.79628843, 0, 1.2662035, 0, 0.79628843, 0, 1.2330663, -144.56068, 0, 76.40819)
+
+[node name="Cactus37" parent="Cacti" unique_id=1110078293 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.9685673, 0, 0.87286663, 0, 1.1266236, 0, -0.87286663, 0, -0.9685673, -146.02594, 0, 80.78505)
+
+[node name="Cactus38" parent="Cacti" unique_id=1747201578 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.54797626, 0, -1.1550957, 0, 1.2097119, 0, 1.1550957, 0, 0.54797626, -142.45985, 0, 79.76308)
+
+[node name="Cactus39" parent="Cacti" unique_id=508166186 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.44532004, 0, -1.3943025, 0, 1.3900751, 0, 1.3943025, 0, 0.44532004, -46.24553, 0, -113.449356)
+
+[node name="Cactus40" parent="Cacti" unique_id=700994741 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.68287665, 0, 0.89531183, 0, 1.0400605, 0, -0.89531183, 0, 0.68287665, -44.776558, 0, -116.786354)
+
+[node name="Cactus41" parent="Cacti" unique_id=931663503 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.4379508, 0, -0.3429639, 0, 1.6797508, 0, 0.3429639, 0, 1.4379508, 61.7881, 0, -34.325363)
+
+[node name="Cactus42" parent="Cacti" unique_id=1199828681 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.70283884, 0, 1.2357599, 0, 1.6005529, 0, -1.2357599, 0, -0.70283884, 57.68835, 0, -35.845943)
+
+[node name="Cactus43" parent="Cacti" unique_id=635491630 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.4755521, 0, -0.048614137, 0, 1.6113605, 0, 0.048614137, 0, 1.4755521, 61.639584, 0, -30.15606)
+
+[node name="Cactus44" parent="Cacti" unique_id=746622159 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.66991484, 0, -1.1094844, 0, 1.2313548, 0, 1.1094844, 0, -0.66991484, -130.7359, 0, -108.541)
+
+[node name="Cactus45" parent="Cacti" unique_id=2145170240 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.6462469, 0, -1.1887904, 0, 1.476266, 0, 1.1887904, 0, 0.6462469, 22.32222, 0, -30.526138)
+
+[node name="Cactus46" parent="Cacti" unique_id=540252216 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.45259607, 0, -1.1824684, 0, 1.333169, 0, 1.1824684, 0, 0.45259607, -125.86878, 0, -62.93551)
+
+[node name="Cactus47" parent="Cacti" unique_id=1288502886 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.1731815, 0, -0.84853643, 0, 1.6152599, 0, 0.84853643, 0, 1.1731815, -51.616455, 0, 26.765442)
+
+[node name="Cactus48" parent="Cacti" unique_id=1075675799 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.0433438, 0, 0.46946144, 0, 1.0694909, 0, -0.46946144, 0, 1.0433438, 138.232, 0, -56.398438)
+
+[node name="Cactus49" parent="Cacti" unique_id=365843739 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.3663781, 0, 0.45335227, 0, 1.4638833, 0, -0.45335227, 0, -1.3663781, 141.94716, 0, -51.978165)
+
+[node name="Cactus50" parent="Cacti" unique_id=954568022 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.1921937, 0, -0.030624412, 0, 1.3050731, 0, 0.030624412, 0, 1.1921937, 124.16745, 0, -86.58898)
+
+[node name="Cactus51" parent="Cacti" unique_id=741694177 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.81091744, 0, 0.7751396, 0, 1.2648634, 0, -0.7751396, 0, -0.81091744, 120.30495, 0, -89.51521)
+
+[node name="Cactus52" parent="Cacti" unique_id=450403000 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.9358983, 0, -1.073431, 0, 1.2283412, 0, 1.073431, 0, -0.9358983, 32.659958, 0, -111.95398)
+
+[node name="Cactus53" parent="Cacti" unique_id=1976263028 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.9653434, 0, 0.55045855, 0, 0.9481322, 0, -0.55045855, 0, 0.9653434, 17.334457, 0, -29.254684)
+
+[node name="Cactus54" parent="Cacti" unique_id=1923413531 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.46428916, 0, -1.1132457, 0, 1.2522357, 0, 1.1132457, 0, -0.46428916, 16.207602, 0, -24.806028)
+
+[node name="Cactus55" parent="Cacti" unique_id=1843553436 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.324236, 0, -0.45447186, 0, 1.5277368, 0, 0.45447186, 0, 1.324236, -41.47734, 0, 23.132507)
+
+[node name="Cactus56" parent="Cacti" unique_id=369116629 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.4664429, 0, 1.1302965, 0, 1.394175, 0, -1.1302965, 0, 0.4664429, -45.58795, 0, 25.788536)
+
+[node name="Cactus57" parent="Cacti" unique_id=1343480510 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0280125, 0, -0.5936769, 0, 1.3596728, 0, 0.5936769, 0, -1.0280125, -71.31217, 0, -128.47096)
+
+[node name="Cactus58" parent="Cacti" unique_id=922501491 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.13273546, 0, -1.3959099, 0, 1.2068137, 0, 1.3959099, 0, -0.13273546, -67.28232, 0, -126.137436)
+
+[node name="Cactus59" parent="Cacti" unique_id=1859537792 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.5411511, 0, -1.4495934, 0, 1.4314935, 0, 1.4495934, 0, -0.5411511, -15.570129, 0, -26.743858)
+
+[node name="Cactus60" parent="Cacti" unique_id=1337535177 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0182401, 0, 0.6512494, 0, 1.278387, 0, -0.6512494, 0, -1.0182401, -13.758618, 0, -22.338154)
+
+[node name="Cactus61" parent="Cacti" unique_id=423934134 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.4690856, 0, -0.59912777, 0, 1.7271739, 0, 0.59912777, 0, 1.4690856, -19.896997, 0, -23.460707)
+
+[node name="Cactus62" parent="Cacti" unique_id=386306985 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.3720615, 0, -0.44559923, 0, 1.5160627, 0, 0.44559923, 0, 1.3720615, -139.17812, 0, 149.94403)
+
+[node name="Cactus63" parent="Cacti" unique_id=212846481 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.4233066, 0, -0.15356931, 0, 1.2761611, 0, 0.15356931, 0, -1.4233066, -130.58649, 0, -92.38512)
+
+[node name="Cactus64" parent="Cacti" unique_id=1220782822 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.3018526, 0, -1.1173518, 0, 1.2087431, 0, 1.1173518, 0, 0.3018526, -104.36041, 0, 23.759201)
+
+[node name="Cactus65" parent="Cacti" unique_id=2087842708 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.5035253, 0, 0.14550653, 0, 1.6624912, 0, -0.14550653, 0, -1.5035253, -67.81866, 0, 64.22511)
+
+[node name="Cactus66" parent="Cacti" unique_id=398980682 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.6492652, 0, 0.92711973, 0, 1.1225051, 0, -0.92711973, 0, -0.6492652, -64.43669, 0, 60.548847)
+
+[node name="Cactus67" parent="Cacti" unique_id=967042333 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.438138, 0, -1.037804, 0, 1.2130587, 0, 1.037804, 0, 0.438138, -66.79989, 0, 67.780235)
+
+[node name="Cactus68" parent="Cacti" unique_id=1747933454 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.39569733, 0, 1.0352511, 0, 1.1493704, 0, -1.0352511, 0, -0.39569733, -147.64342, 0, 23.244095)
+
+[node name="Cactus69" parent="Cacti" unique_id=977244314 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.1837028, 0, 0.991435, 0, 1.7584355, 0, -0.991435, 0, 1.1837028, -151.28098, 0, 24.355167)
+
+[node name="Cactus70" parent="Cacti" unique_id=385019389 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.229292, 0, -0.5650555, 0, 1.3837911, 0, 0.5650555, 0, 1.229292, 55.288986, 0, -107.23625)
+
+[node name="Cactus71" parent="Cacti" unique_id=1922811171 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.14639853, 0, -1.3750945, 0, 1.2834752, 0, 1.3750945, 0, 0.14639853, 53.753937, 0, -103.88579)
+
+[node name="Cactus72" parent="Cacti" unique_id=616719080 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.63318115, 0, -1.2856871, 0, 1.2955098, 0, 1.2856871, 0, -0.63318115, -48.673347, 0, 137.80347)
+
+[node name="Cactus73" parent="Cacti" unique_id=920495157 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.2672831, 0, -0.10284574, 0, 1.4484276, 0, 0.10284574, 0, -1.2672831, -47.493866, 0, 140.66562)
+
+[node name="Cactus74" parent="Cacti" unique_id=330591431 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.0034280692, 0, -1.2405751, 0, 1.3119192, 0, 1.2405751, 0, 0.0034280692, -52.860645, 0, 141.78114)
+
+[node name="Cactus75" parent="Cacti" unique_id=1893778881 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.77959305, 0, 1.0285382, 0, 1.1925405, 0, -1.0285382, 0, 0.77959305, -45.93489, 0, 34.10846)
+
+[node name="Cactus76" parent="Cacti" unique_id=257401833 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.05904858, 0, 1.2176542, 0, 1.3991761, 0, -1.2176542, 0, -0.05904858, -32.950798, 0, 18.041824)
+
+[node name="Cactus77" parent="Cacti" unique_id=1930518402 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.3912659, 0, 0.3023762, 0, 1.229377, 0, -0.3023762, 0, -1.3912659, 41.038254, 0, 121.38214)
+
+[node name="Cactus78" parent="Cacti" unique_id=1345355055 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.4436534, 0, 1.1658518, 0, 1.4148568, 0, -1.1658518, 0, -0.4436534, 38.573467, 0, 117.61064)
+
+[node name="Cactus79" parent="Cacti" unique_id=246561182 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.8636379, 0, 0.92968315, 0, 1.3306435, 0, -0.92968315, 0, -0.8636379, -60.42906, 0, 151.42963)
+
+[node name="Cactus80" parent="Cacti" unique_id=45888834 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.7596348, 0, 0.8071404, 0, 0.9529513, 0, -0.8071404, 0, -0.7596348, -45.0791, 0, 99.76718)
+
+[node name="Cactus81" parent="Cacti" unique_id=71240933 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.2510028, 0, -0.762447, 0, 1.3802342, 0, 0.762447, 0, -1.2510028, -40.88498, 0, 99.68943)
+
+[node name="Cactus82" parent="Cacti" unique_id=1515806405 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.11695808, 0, 1.5873156, 0, 1.778788, 0, -1.5873156, 0, -0.11695808, 80.797226, 0, 102.86812)
+
+[node name="Cactus83" parent="Cacti" unique_id=1248770020 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.3836395, 0, 1.5196733, 0, 1.6538606, 0, -1.5196733, 0, 0.3836395, 78.8069, 0, 106.0585)
+
+[node name="Cactus84" parent="Cacti" unique_id=1819750530 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.2106625, 0, 0.93769133, 0, 1.526041, 0, -0.93769133, 0, 1.2106625, 82.57822, 0, 106.498886)
+
+[node name="Cactus85" parent="Cacti" unique_id=1450691933 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.1736846, 0, 1.0231853, 0, 1.4189513, 0, -1.0231853, 0, -1.1736846, -87.70722, 0, 136.39407)
+
+[node name="Cactus86" parent="Cacti" unique_id=1184129251 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0617281, 0, -0.33309227, 0, 1.2164072, 0, 0.33309227, 0, -1.0617281, -84.166145, 0, 135.77759)
+
+[node name="Cactus87" parent="Cacti" unique_id=1585371030 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.3240968, 0, -0.0019772793, 0, 1.3980436, 0, 0.0019772793, 0, -1.3240968, -88.79271, 0, 133.08699)
+
+[node name="Cactus88" parent="Cacti" unique_id=18825135 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.2267884, 0, -0.08453125, 0, 1.304655, 0, 0.08453125, 0, -1.2267884, -16.98236, 0, 93.035645)
+
+[node name="Cactus89" parent="Cacti" unique_id=910841712 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.0602207, 0, 0.95184535, 0, 1.5928595, 0, -0.95184535, 0, 1.0602207, -119.40407, 0, -56.95276)
+
+[node name="Cactus90" parent="Cacti" unique_id=212342421 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0729405, 0, 0.66643906, 0, 1.2479714, 0, -0.66643906, 0, -1.0729405, -9.763458, 0, -59.507896)
+
+[node name="Cactus91" parent="Cacti" unique_id=1091758000 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.6748536, 0, -1.0504357, 0, 1.3273432, 0, 1.0504357, 0, -0.6748536, -14.243822, 0, -57.292072)
+
+[node name="Cactus92" parent="Cacti" unique_id=20076447 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0191394, 0, 1.0512794, 0, 1.4061949, 0, -1.0512794, 0, -1.0191394, 53.75595, 0, 121.61713)
+
+[node name="Cactus93" parent="Cacti" unique_id=1905221207 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.2520897, 0, 0.04721428, 0, 1.1002681, 0, -0.04721428, 0, 1.2520897, 134.10193, 0, -138.11858)
+
+[node name="Cactus94" parent="Cacti" unique_id=1006209807 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.3542982, 0, -0.41863853, 0, 1.5086697, 0, 0.41863853, 0, 1.3542982, 132.75119, 0, -141.94731)
+
+[node name="Cactus95" parent="Cacti" unique_id=196528280 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.37442967, 0, 1.2242692, 0, 1.4621549, 0, -1.2242692, 0, 0.37442967, 116.092285, 0, 105.04773)
+
+[node name="Cactus96" parent="Cacti" unique_id=1193511418 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.6641582, 0, -1.3712248, 0, 1.587262, 0, 1.3712248, 0, -0.6641582, 110.897125, 0, 138.4191)
+
+[node name="Cactus97" parent="Cacti" unique_id=1869554925 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.9265957, 0, -0.67091006, 0, 1.0534202, 0, 0.67091006, 0, 0.9265957, 108.173416, 0, 134.97653)
+
+[node name="Cactus98" parent="Cacti" unique_id=1355306820 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.6636188, 0, 0.95993125, 0, 1.0683298, 0, -0.95993125, 0, 0.6636188, 108.028786, 0, 140.81877)
+
+[node name="Cactus99" parent="Cacti" unique_id=1280992692 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.1206126, 0, -0.035554536, 0, 1.0275418, 0, 0.035554536, 0, 1.1206126, -55.3953, 0, -103.454285)
+
+[node name="Cactus100" parent="Cacti" unique_id=765636150 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.8896516, 0, -0.7888725, 0, 1.2740085, 0, 0.7888725, 0, 0.8896516, -59.45163, 0, -106.73589)
+
+[node name="Cactus101" parent="Cacti" unique_id=1802259883 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.8559152, 0, -0.7582013, 0, 1.1387712, 0, 0.7582013, 0, 0.8559152, 79.23872, 0, -149.77742)
+
+[node name="Cactus102" parent="Cacti" unique_id=1362180074 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.061188724, 0, -1.1974009, 0, 1.2133325, 0, 1.1974009, 0, 0.061188724, 78.88525, 0, -146.75726)
+
+[node name="Cactus103" parent="Cacti" unique_id=1209693539 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.98745954, 0, -0.9201536, 0, 1.4780657, 0, 0.9201536, 0, 0.98745954, -138.9974, 0, 66.94705)
+
+[node name="Cactus104" parent="Cacti" unique_id=974661411 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.0651591, 0, -0.3861359, 0, 1.0620097, 0, 0.3861359, 0, 1.0651591, -135.94139, 0, 66.58102)
+
+[node name="Cactus105" parent="Cacti" unique_id=524126181 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.1086015, 0, 0.69217867, 0, 1.2796059, 0, -0.69217867, 0, -1.1086015, -139.5972, 0, -143.90332)
+
+[node name="Cactus106" parent="Cacti" unique_id=1109831874 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.4716399, 0, -0.16519737, 0, 1.4213734, 0, 0.16519737, 0, -1.4716399, -58.590096, 0, 118.438354)
+
+[node name="Cactus107" parent="Cacti" unique_id=1588186331 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.1499616, 0, 0.1933397, 0, 1.0961088, 0, -0.1933397, 0, 1.1499616, -39.685295, 0, 104.76163)
+
+[node name="Cactus108" parent="Cacti" unique_id=1764376451 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.8669316, 0, -0.89236015, 0, 1.1735584, 0, 0.89236015, 0, -0.8669316, -41.5597, 0, 106.888504)
+
+[node name="Cactus109" parent="Cacti" unique_id=465830489 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.19289312, 0, -1.3806816, 0, 1.4396582, 0, 1.3806816, 0, -0.19289312, -35.199047, 0, 100.3316)
+
+[node name="Cactus110" parent="Cacti" unique_id=308378742 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.6842272, 0, 1.0831776, 0, 1.2707943, 0, -1.0831776, 0, 0.6842272, -63.59285, 0, -146.35513)
+
+[node name="Cactus111" parent="Cacti" unique_id=1961228999 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.2466596, 0, -0.08409569, 0, 1.1004198, 0, 0.08409569, 0, -1.2466596, -60.36248, 0, -142.21288)
+
+[node name="Cactus112" parent="Cacti" unique_id=1053579830 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.4983639, 0, 0.30468407, 0, 1.4324414, 0, -0.30468407, 0, -1.4983639, -61.54852, 0, -148.85367)
+
+[node name="Cactus113" parent="Cacti" unique_id=1008824287 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.4706398, 0, 1.4779099, 0, 1.494516, 0, -1.4779099, 0, -0.4706398, -26.235832, 0, 62.822205)
+
+[node name="Cactus114" parent="Cacti" unique_id=776796623 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.05386981, 0, 1.2794684, 0, 1.4506162, 0, -1.2794684, 0, -0.05386981, -29.654907, 0, 62.80913)
+
+[node name="Cactus115" parent="Cacti" unique_id=898206824 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.1104538, 0, 0.8659568, 0, 1.5184613, 0, -0.8659568, 0, 1.1104538, -25.83445, 0, -23.916534)
+
+[node name="Cactus116" parent="Cacti" unique_id=1436029830 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.63434446, 0, -1.3924505, 0, 1.3938948, 0, 1.3924505, 0, 0.63434446, -28.020145, 0, -21.447605)
+
+[node name="Cactus117" parent="Cacti" unique_id=865893868 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.0458068, 0, -1.1142389, 0, 1.4504133, 0, 1.1142389, 0, -1.0458068, -22.509758, 0, -27.770935)
+
+[node name="Cactus118" parent="Cacti" unique_id=1512791531 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.54204065, 0, -1.4417071, 0, 1.4282844, 0, 1.4417071, 0, 0.54204065, 56.929367, 0, 18.944061)
+
+[node name="Cactus119" parent="Cacti" unique_id=2089440446 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.49815062, 0, -1.4560473, 0, 1.7106514, 0, 1.4560473, 0, 0.49815062, 52.863365, 0, 20.824818)
+
+[node name="Cactus120" parent="Cacti" unique_id=489466731 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.99959594, 0, 0.49520794, 0, 1.207271, 0, -0.49520794, 0, 0.99959594, 52.72047, 0, 15.937225)
+
+[node name="Cactus121" parent="Cacti" unique_id=1489773369 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.7011108, 0, -0.9317725, 0, 1.2212902, 0, 0.9317725, 0, 0.7011108, -130.93224, 0, -46.168167)
+
+[node name="Cactus122" parent="Cacti" unique_id=1147720739 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.4307684, 0, 0.03287767, 0, 1.4204075, 0, -0.03287767, 0, 1.4307684, -133.31558, 0, -47.94387)
+
+[node name="Cactus123" parent="Cacti" unique_id=2000062871 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(1.2270125, 0, -0.73455644, 0, 1.4579525, 0, 0.73455644, 0, 1.2270125, -126.55803, 0, -42.08315)
+
+[node name="Cactus124" parent="Cacti" unique_id=912072109 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.56824434, 0, -1.0958445, 0, 1.375359, 0, 1.0958445, 0, -0.56824434, -76.05845, 0, -63.937843)
+
+[node name="Cactus125" parent="Cacti" unique_id=387079726 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.40162343, 0, 1.3107219, 0, 1.4632083, 0, -1.3107219, 0, -0.40162343, -78.38873, 0, -67.98909)
+
+[node name="Cactus126" parent="Cacti" unique_id=409257485 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.8448232, 0, 0.7146802, 0, 1.167366, 0, -0.7146802, 0, 0.8448232, -90.47829, 0, 52.827423)
+
+[node name="Cactus127" parent="Cacti" unique_id=341802727 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.74994296, 0, 1.0804127, 0, 1.2279141, 0, -1.0804127, 0, -0.74994296, -94.70824, 0, 55.98004)
+
+[node name="Cactus128" parent="Cacti" unique_id=1432955891 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.9562851, 0, 0.8199097, 0, 1.4183596, 0, -0.8199097, 0, -0.9562851, -87.00064, 0, 52.215733)
+
+[node name="Cactus129" parent="Cacti" unique_id=752674774 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.2521737, 0, 0.37685424, 0, 1.3424672, 0, -0.37685424, 0, -1.2521737, 129.01312, 0, -130.08861)
+
+[node name="Cactus130" parent="Cacti" unique_id=316265892 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(0.5406077, 0, -1.4841713, 0, 1.5038568, 0, 1.4841713, 0, 0.5406077, 126.59216, 0, -126.14551)
+
+[node name="Cactus131" parent="Cacti" unique_id=1466953061 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-0.5718676, 0, 1.180824, 0, 1.43973, 0, -1.180824, 0, -0.5718676, -82.82207, 0, 115.12317)
+
+[node name="Cactus132" parent="Cacti" unique_id=454082640 instance=ExtResource("2_o1bwt")]
+transform = Transform3D(-1.1921517, 0, 0.7104646, 0, 1.5753086, 0, -0.7104646, 0, -1.1921517, -84.73599, 0, 111.307556)

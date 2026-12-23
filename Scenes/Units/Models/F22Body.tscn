@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://dcgwi6nfm0bdd"]
+
+[sub_resource type="StandardMaterial3D" id="m_skin"]
+albedo_color = Color(0.49, 0.53, 0.55, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="fuselage"]
+size = Vector3(0.55, 0.32, 3.4)
+
+[sub_resource type="CylinderMesh" id="nose"]
+top_radius = 0.0
+bottom_radius = 0.28
+height = 0.9
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="m_dark"]
+albedo_color = Color(0.25, 0.28, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="intake"]
+size = Vector3(0.3, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="wing"]
+size = Vector3(1.6, 0.06, 1.3)
+
+[sub_resource type="BoxMesh" id="stabilizer"]
+size = Vector3(0.8, 0.05, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="m_trim"]
+albedo_color = Color(0.2824, 0.8941, 0.8353, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="tail"]
+size = Vector3(0.05, 0.6, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="m_glass"]
+albedo_color = Color(0.42, 0.36, 0.16, 1)
+metallic = 0.6
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="canopy"]
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="nozzle"]
+size = Vector3(0.22, 0.2, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="m_glow"]
+albedo_color = Color(0.2824, 0.8941, 0.8353, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.2824, 0.8941, 0.8353, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="glow"]
+size = Vector3(0.16, 0.12, 0.04)
+
+[node name="Body" type="Node3D" unique_id=1421461048]
+
+[node name="Fuselage" type="MeshInstance3D" parent="." unique_id=1157969195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("m_skin")
+mesh = SubResource("fuselage")
+
+[node name="Nose" type="MeshInstance3D" parent="." unique_id=382659108]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5, -2.15)
+material_override = SubResource("m_skin")
+mesh = SubResource("nose")
+
+[node name="LeftIntake" type="MeshInstance3D" parent="." unique_id=75099073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.45, -0.6)
+material_override = SubResource("m_dark")
+mesh = SubResource("intake")
+
+[node name="RightIntake" type="MeshInstance3D" parent="." unique_id=316885525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.45, -0.6)
+material_override = SubResource("m_dark")
+mesh = SubResource("intake")
+
+[node name="LeftWing" type="MeshInstance3D" parent="." unique_id=1272875809]
+transform = Transform3D(0.92718387, 0, 0.37460658, 0, 1, 0, -0.37460658, 0, 0.92718387, -0.95, 0.48, 0.35)
+material_override = SubResource("m_skin")
+mesh = SubResource("wing")
+
+[node name="RightWing" type="MeshInstance3D" parent="." unique_id=1435490434]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, 0.95, 0.48, 0.35)
+material_override = SubResource("m_skin")
+mesh = SubResource("wing")
+
+[node name="LeftStabilizer" type="MeshInstance3D" parent="." unique_id=552627852]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -0.6, 0.48, 1.55)
+material_override = SubResource("m_skin")
+mesh = SubResource("stabilizer")
+
+[node name="RightStabilizer" type="MeshInstance3D" parent="." unique_id=2084923489]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 0.6, 0.48, 1.55)
+material_override = SubResource("m_skin")
+mesh = SubResource("stabilizer")
+
+[node name="LeftTail" type="MeshInstance3D" parent="." unique_id=1259622323]
+transform = Transform3D(0.90630776, -0.42261827, 0, 0.42261827, 0.90630776, 0, 0, 0, 1, -0.32, 0.85, 1.25)
+material_override = SubResource("m_trim")
+mesh = SubResource("tail")
+metadata/team_role = "accent"
+
+[node name="RightTail" type="MeshInstance3D" parent="." unique_id=421448517]
+transform = Transform3D(0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0, 0, 1, 0.32, 0.85, 1.25)
+material_override = SubResource("m_trim")
+mesh = SubResource("tail")
+metadata/team_role = "accent"
+
+[node name="Canopy" type="MeshInstance3D" parent="." unique_id=1706683262]
+transform = Transform3D(0.9, 0, 0, 0, 0.7, 0, 0, 0, 2, 0, 0.7, -1.2)
+material_override = SubResource("m_glass")
+mesh = SubResource("canopy")
+
+[node name="LeftNozzle" type="MeshInstance3D" parent="." unique_id=1546274668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.48, 1.85)
+material_override = SubResource("m_dark")
+mesh = SubResource("nozzle")
+
+[node name="RightNozzle" type="MeshInstance3D" parent="." unique_id=817244295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.48, 1.85)
+material_override = SubResource("m_dark")
+mesh = SubResource("nozzle")
+
+[node name="LeftGlow" type="MeshInstance3D" parent="." unique_id=1166854061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.48, 2.01)
+material_override = SubResource("m_glow")
+mesh = SubResource("glow")
+metadata/team_role = "accent"
+
+[node name="RightGlow" type="MeshInstance3D" parent="." unique_id=2023635080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.48, 2.01)
+material_override = SubResource("m_glow")
+mesh = SubResource("glow")
+metadata/team_role = "accent"

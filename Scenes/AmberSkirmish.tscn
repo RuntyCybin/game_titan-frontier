@@ -7,20 +7,20 @@
 [ext_resource type="PackedScene" path="res://Scenes/Units/Artillery.tscn" id="5_artillery"]
 [ext_resource type="PackedScene" path="res://Scenes/Buildings/Headquarters.tscn" id="6_hq"]
 [ext_resource type="PackedScene" path="res://Scenes/Buildings/Extractor.tscn" id="7_extractor"]
-[ext_resource type="PackedScene" path="res://Scenes/Units/Leopard.tscn" id="9_leopard"]
-[ext_resource type="PackedScene" path="res://Scenes/Units/Truck.tscn" id="10_truck"]
 [ext_resource type="PackedScene" uid="uid://bxngbxqc4thd8" path="res://Scenes/Units/Puma.tscn" id="8_puma"]
+[ext_resource type="PackedScene" uid="uid://d4ahpq6a6jmll" path="res://Scenes/Units/Leopard.tscn" id="9_leopard"]
+[ext_resource type="PackedScene" path="res://Scenes/Units/Truck.tscn" id="10_truck"]
 
 [node name="Battlefield" type="Node3D" unique_id=1985345937]
 script = ExtResource("1")
-MapSize = 240.0
 MapTitle = "CUENCA DE ÁMBAR"
 ObjectiveText = "Destruye el mando enemigo al este."
+MapSize = 320.0
 HumveeScene = ExtResource("3_humvee")
 AbramsScene = ExtResource("4_abrams")
 PumaScene = ExtResource("8_puma")
-LeopardScene = ExtResource("9_leopard")
 TruckScene = ExtResource("10_truck")
+LeopardScene = ExtResource("9_leopard")
 ArtilleryScene = ExtResource("5_artillery")
 HeadquartersScene = ExtResource("6_hq")
 ExtractorScene = ExtResource("7_extractor")
@@ -28,7 +28,7 @@ ExtractorScene = ExtResource("7_extractor")
 [node name="Map" parent="." unique_id=1858020026 instance=ExtResource("2_map")]
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=1464947164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.9243, 0, 52.8664)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.23241, 0, 70.48854)
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=606123877]
 transform = Transform3D(1, 0, 0, 0, 0.60691357, 0.79476786, 0, -0.79476786, 0.60691357, 4.800392, 9.868095, 22.363869)
@@ -38,22 +38,22 @@ size = 50.0
 far = 350.0
 
 [node name="PlayerHeadquarters" parent="." unique_id=912602805 instance=ExtResource("6_hq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.8485, 0, 77.7327)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.798004, 0, 103.6436)
 MaxHealth = 1800.0
 Speed = 0.0
 Range = 18.0
 Damage = 22.0
 
 [node name="EnemyHeadquarters" parent="." unique_id=210510243 instance=ExtResource("6_hq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -36)
-Team = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, -48)
 MaxHealth = 1800.0
 Speed = 0.0
 Range = 18.0
 Damage = 22.0
+Team = 1
 
 [node name="PlayerExtractor" parent="." unique_id=1043452545 instance=ExtResource("7_extractor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 0, 16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.66667, 0, 21.333334)
 MaxHealth = 350.0
 Speed = 0.0
 Damage = 0.0
@@ -61,37 +61,37 @@ FireInterval = 1.0
 Radius = 2.0
 
 [node name="EnemyExtractor" parent="." unique_id=666926471 instance=ExtResource("7_extractor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0, -16)
-Team = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, -21.333334)
 MaxHealth = 350.0
 Speed = 0.0
 Damage = 0.0
 FireInterval = 1.0
 Radius = 2.0
+Team = 1
 
 [node name="PlayerAbrams1" parent="." unique_id=1418166638 instance=ExtResource("4_abrams")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.9243, 0, 59.7801)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.23241, 0, 79.7068)
 
 [node name="PlayerAbrams2" parent="." unique_id=1966460678 instance=ExtResource("4_abrams")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.9243, 0, 67.8706)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.565735, 0, 90.49413)
 
 [node name="PlayerHumvee" parent="." unique_id=557518588 instance=ExtResource("3_humvee")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.9243, 0, 61.9125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.89907, 0, 82.55)
 MaxHealth = 80.0
 Speed = 10.0
 Range = 10.0
 Damage = 9.0
 
 [node name="PlayerArtillery" parent="." unique_id=910439238 instance=ExtResource("5_artillery")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.9243, 0, 71.0818)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.89907, 0, 94.77574)
 MaxHealth = 110.0
 Range = 23.0
 Damage = 48.0
 
 [node name="EnemyAbrams1" parent="." unique_id=1248432738 instance=ExtResource("4_abrams")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0, -31)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.66667, 0, -41.333336)
 Team = 1
 
 [node name="EnemyAbrams2" parent="." unique_id=788309170 instance=ExtResource("4_abrams")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 0, -27)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.66667, 0, -36)
 Team = 1
