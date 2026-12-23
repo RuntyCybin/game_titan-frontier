@@ -35,7 +35,7 @@ MaxHealth = 80
 Speed = 10
 Range = 10
 Damage = 9
-FireInterval = 0.55
+FireInterval = 0.275
 Radius = 1.2
 
 [node name="Body" parent="." unique_id=151522615 instance=ExtResource("2_body")]

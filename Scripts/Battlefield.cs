@@ -17,7 +17,7 @@ public partial class Battlefield : Node3D
 	public CombatEntity PlayerBase = null!, EnemyBase = null!;
 	public BattleHud Hud = null!;
 	public const int DepositTotal = 100000, BaseIncome = 20, ExtractorRate = 60, ExtractorCost = 1000, HeadquartersCost = 5000, PowerPlantCost = 800, AirportCost = 3000, AirportCapacity = 5, DefenseTowerCost = 1200, MissileTowerCost = 2000, WorkshopCost = 1500, MachineGunCost = 600, MissileLauncherCost = 1200;
-	// Same reach as the Abrams (Range in DefenseTower.tscn); used to draw the range while placing a tower.
+	// Range in DefenseTower.tscn; used to draw the range while placing a tower.
 	public const float DefenseTowerRange = 13;
 	// Missile tower reach (Range in MissileTower.tscn): longer than the gun tower, which it backs up.
 	public const float MissileTowerRange = 18;
@@ -362,24 +362,40 @@ public partial class Battlefield : Node3D
 		if (source.Kind == UnitKind.MissileTower || source.IsAircraft) { LaunchMissile(source, target, source.Damage); return; }
 		Vector3 start = source.VisualCenter + new Vector3(0, source.IsBuilding ? 3 : source.IsAircraft ? .5f : 1.5f, 0);
 		bool artillery = source.Kind == UnitKind.Artillery;
-		Tracer(source, start, target, artillery ? .16f : .07f, artillery ? 2 : 1);
+		bool tank = source.Kind == UnitKind.Abrams || source.Kind == UnitKind.Leopard || source.Kind == UnitKind.Puma;
 		if (artillery)
 		{
-			foreach (var victim in Entities.ToArray())
-				if (victim.Alive && victim.Team != source.Team && victim.Position.DistanceTo(target.Position) <= 3.5f) victim.TakeDamage(source.Damage);
+			// A lobbed shell: the splash lands where the target stood when it was fired, once the shell arrives.
+			Vector3 aim = target.Position; float damage = source.Damage; int team = source.Team;
+			Tracer(source, start, target, .192f, 2, () =>
+			{
+				foreach (var victim in Entities.ToArray())
+					if (victim.Alive && victim.Team != team && victim.Position.DistanceTo(aim) <= 3.5f) victim.TakeDamage(damage);
+			});
+			return;
 		}
-		else target.TakeDamage(source.Damage);
+		Tracer(source, start, target, tank ? .11f : .07f, 1);
+		target.TakeDamage(source.Damage);
 	}
 
 	// A shot's tracer from the muzzle to the target's hull and the burst where it hits; weight scales the
 	// burst (2 for artillery, below 1 for a machine-gun round).
-	private void Tracer(CombatEntity source, Vector3 start, CombatEntity target, float width, float weight)
+	private void Tracer(CombatEntity source, Vector3 start, CombatEntity target, float width, float weight, System.Action? onLand = null)
 	{
 		Vector3 impactSide = (source.Position - target.Position).Normalized();
 		Vector3 end = target.VisualCenter + new Vector3(0, target.IsBuilding ? 1.8f : target.IsAircraft ? .5f : 1.1f, 0) + impactSide * target.Radius;
-		var trace = Visuals.Box(this, new(width, width, start.DistanceTo(end)), (start + end) / 2, source.Team == 0 ? Visuals.Cyan : Visuals.Red, true);
-		if (start.DistanceTo(end) > .01f) trace.LookAt(end);
-		var tween = CreateTween(); tween.TweenInterval(weight < 1 ? .05 : .09); tween.TweenCallback(Callable.From(trace.QueueFree));
+		// A visible round flies to the hull; the burst plays when it arrives. Artillery shells are bigger and slower.
+		var bullet = new Bullet
+		{
+			Position = start, End = end, Tint = source.Team == 0 ? Visuals.Cyan : Visuals.Red,
+			Speed = weight > 1 ? 40 : 75, ArcHeight = weight > 1 ? Mathf.Clamp(start.DistanceTo(end) * .4f, 3, 18) : 0, Width = Mathf.Max(width * 1.4f, .08f), Length = weight > 1 ? 1.32f : weight < 1 ? .4f : width > .1f ? .95f : .6f
+		};
+		bullet.OnHit = () => { SpawnImpact(end, weight); onLand?.Invoke(); };
+		AddChild(bullet);
+	}
+
+	private void SpawnImpact(Vector3 end, float weight)
+	{
 		_pixelImpactScene ??= GD.Load<PackedScene>("res://Scenes/Effects/PixelImpact.tscn");
 		var impact = _pixelImpactScene.Instantiate<PixelImpact>();
 		impact.Position = end;
@@ -932,14 +948,14 @@ public partial class Battlefield : Node3D
 			truck.BuildRemaining = 0; truck.BuildReady = true;
 			var towerSpot = truck.Position + new Vector3(0, 0, 10);
 			var abramsReach = AbramsScene.Instantiate<CombatEntity>();
-			bool sameReach = truck.BuildRange == abramsReach.Range;
+			bool sameReach = truck.BuildRange == DefenseTowerRange;
 			abramsReach.Free();
 			if (!sameReach) throw new Exception("Truck build range");
 			if (!BeginPlacement(truck) || PlaceBuilding(truck.Position + new Vector3(0, 0, truck.BuildRange + 2)) || !Status.StartsWith("Acerca el Truck")) throw new Exception("Build beyond truck range");
 			if (!PlaceBuilding(towerSpot)) throw new Exception($"Tower placement: {Status}");
 			var tower = Entities.Last(e => e.Kind == UnitKind.DefenseTower);
 			var abramsTemplate = AbramsScene.Instantiate<CombatEntity>();
-			bool towerStats = tower.IsBuilding && tower.Range == abramsTemplate.Range && tower.Range == DefenseTowerRange && tower.Damage > 0;
+			bool towerStats = tower.IsBuilding && tower.Range == DefenseTowerRange && tower.Damage > 0;
 			float abramsShot = abramsTemplate.Damage;
 			abramsTemplate.Free();
 			if (!towerStats) throw new Exception("Tower stats");

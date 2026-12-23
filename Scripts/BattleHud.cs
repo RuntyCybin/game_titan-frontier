@@ -7,7 +7,7 @@ public partial class BattleHud : Control
 {
     public Battlefield Battle = null!;
     private Label _resources = null!, _wave = null!, _selection = null!, _status = null!, _queue = null!;
-    private PanelContainer _modal = null!;
+    private PanelContainer _modal = null!, _controls = null!;
     private Label _modalTitle = null!;
     private Button _resume = null!;
     private Control _map = null!, _power = null!;
@@ -37,28 +37,39 @@ public partial class BattleHud : Control
         var spacer = new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill }; row.AddChild(spacer);
         _resources = Text(row, "", 20, Visuals.Cyan);
         _wave = Text(row, "", 16, new("ffcc83"));
+        var help = Button(row, "?  CONTROLES", "Mostrar u ocultar la descripción de los controles", () => _controls.Visible = !_controls.Visible); help.CustomMinimumSize = new(130, 36);
         var pause = Button(row, "II  PAUSA", "Esc", TogglePause); pause.CustomMinimumSize = new(110, 36);
+
+        // Semi-transparent controls cheat sheet, toggled by the button in the top bar; never blocks clicks.
+        _controls = Panel(new(1, 0), new(1, 0), new(-480, 101, -118, 300));
+        _controls.GrowHorizontal = GrowDirection.Begin;
+        _controls.AddThemeStyleboxOverride("panel", Style(new(0.063f, 0.114f, 0.161f, 0.62f), new(0.204f, 0.286f, 0.322f, 0.8f), 14));
+        _controls.MouseFilter = MouseFilterEnum.Ignore;
+        var controlsColumn = new VBoxContainer(); _controls.AddChild(controlsColumn);
+        Text(controlsColumn, "CONTROLES", 12, Visuals.Cyan);
+        Text(controlsColumn, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nCentro de mando + clic derecho: punto de reunión\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom · Botón central: girar / inclinar\nTab: ejército · Espacio: base · RePág / AvPág: inclinar\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 13, Colors.White);
+        _controls.Visible = false;
 
         var objective = Panel(new(0, 0), new(0, 0), new(18, 101, 368, 170));
         var objectives = new VBoxContainer(); objective.AddChild(objectives);
         Text(objectives, "01  /  ROMPER EL FRENTE", 15, Colors.White);
         Text(objectives, Battle.ObjectiveText, 13, _muted);
 
-        var bottom = Panel(new(0, 1), new(1, 1), new(18, -224, -18, -18));
+        var bottom = Panel(new(0, 1), new(1, 1), new(18, -164, -18, -18), 8);
+        bottom.GrowVertical = GrowDirection.Begin;
         var columns = new HBoxContainer(); columns.AddThemeConstantOverride("separation", 22); bottom.AddChild(columns);
-        _map = new Control { CustomMinimumSize = new(148, 148), MouseFilter = MouseFilterEnum.Stop };
+        _map = new Control { CustomMinimumSize = new(104, 104), MouseFilter = MouseFilterEnum.Stop };
         columns.AddChild(_map);
         _map.GuiInput += MapInput;
         _map.Draw += DrawMap;
-        var info = new VBoxContainer { CustomMinimumSize = new(230, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill }; columns.AddChild(info);
+        var info = new VBoxContainer { CustomMinimumSize = new(200, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill }; columns.AddChild(info);
         Text(info, "CONTROL TÁCTICO", 12, Visuals.Cyan);
         _selection = Text(info, "", 17, Colors.White);
-        Text(info, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nCentro de mando + clic derecho: punto de reunión\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom · Botón central: girar / inclinar\nTab: ejército · Espacio: base · RePág / AvPág: inclinar\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 12, _muted);
-        var production = new VBoxContainer { CustomMinimumSize = new(510, 0) }; columns.AddChild(production);
+        var production = new VBoxContainer { CustomMinimumSize = new(510, 0) }; production.AddThemeConstantOverride("separation", 0); columns.AddChild(production);
         Text(production, "FABRICACIÓN / DESPLIEGUE", 12, Visuals.Cyan);
         var buttons = _trainButtons = new HBoxContainer(); production.AddChild(buttons);
         _trainHint = Text(production, "Selecciona un centro de mando para fabricar vehículos, o un aeropuerto para fabricar cazas.", 13, _muted);
-        _trainHint.CustomMinimumSize = new(0, 98);
+        _trainHint.CustomMinimumSize = new(0, 70);
         TrainButton(buttons, UnitKind.Humvee, "[Q] HUMVEE\n300 · 4 s", "Vehículo ligero con ametralladora; rápido y barato.");
         TrainButton(buttons, UnitKind.Abrams, "[E] ABRAMS\n1000 · 7 s", "Blindado de primera línea.");
         TrainButton(buttons, UnitKind.Puma, "[T] PUMA\n600 · 5 s", "Vehículo de combate de infantería: ágil y económico.");
@@ -70,12 +81,12 @@ public partial class BattleHud : Control
         TrainButton(_airButtons, UnitKind.F22, "F-22\n3500 · 15 s", "Caza de superioridad, el más rápido: 4 misiles de 100 de daño, alcance 8 m. Vuelve al aeropuerto a recargar.", () => TrainAircraft(UnitKind.F22));
         // Keep the column as wide as the buttons, so hiding them does not shift the panel.
         production.CustomMinimumSize = new(Mathf.Max(510, buttons.GetCombinedMinimumSize().X), 0);
-        _queue = Text(production, "", 13, _muted);
+        _queue = Text(production, "", 11, _muted);
         _status = Text(production, "", 12, new("ffcc83"));
         _status.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _status.CustomMinimumSize = new(490, 36);
+        _status.CustomMinimumSize = new(490, 16);
 
-        _build = Panel(new(1, 1), new(1, 1), new(-1168, -378, -18, -234));
+        _build = Panel(new(1, 1), new(1, 1), new(-1168, -324, -18, -180));
         // Anchored to the right edge: if the buttons need more room, the panel grows to the left.
         _build.GrowHorizontal = GrowDirection.Begin;
         var buildColumn = new VBoxContainer(); _build.AddChild(buildColumn);
@@ -92,7 +103,7 @@ public partial class BattleHud : Control
         _build.Visible = false;
 
         // Above the truck panel when both are open (a truck on the platform), in its place otherwise.
-        _workshop = Panel(new(1, 1), new(1, 1), new(-548, -352, -18, -234));
+        _workshop = Panel(new(1, 1), new(1, 1), new(-548, -298, -18, -180));
         _workshop.GrowHorizontal = GrowDirection.Begin;
         var workshopColumn = new VBoxContainer(); _workshop.AddChild(workshopColumn);
         var workshopHeader = new HBoxContainer(); workshopHeader.AddThemeConstantOverride("separation", 18); workshopColumn.AddChild(workshopHeader);
@@ -110,7 +121,7 @@ public partial class BattleHud : Control
         }
         _workshop.Visible = false;
 
-        var power = Panel(new(1, 0), new(1, 1), new(-102, 101, -18, -394));
+        var power = Panel(new(1, 0), new(1, 1), new(-102, 101, -18, -340));
         var powerColumn = new VBoxContainer(); powerColumn.AddThemeConstantOverride("separation", 8); power.AddChild(powerColumn);
         Text(powerColumn, "ENERGÍA", 11, Visuals.Cyan).HorizontalAlignment = HorizontalAlignment.Center;
         _power = new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Pass };
@@ -151,7 +162,7 @@ public partial class BattleHud : Control
         var vehicle = Battle.Ended ? null : Battle.SelectedWorkshopVehicle;
         _workshop.Visible = vehicle != null;
         if (vehicle == null) return;
-        float bottom = _build.Visible ? -388 : -234;
+        float bottom = _build.Visible ? -334 : -180;
         _workshop.OffsetBottom = bottom; _workshop.OffsetTop = bottom - 118;
         _workshopTitle.Text = $"TALLER  /  {vehicle.DisplayName}";
         float health = vehicle.Health / vehicle.MaxHealth * 100;
@@ -185,10 +196,10 @@ public partial class BattleHud : Control
         GetTree().ChangeSceneToFile("res://Scenes/UI/MainMenu.tscn");
     }
 
-    private PanelContainer Panel(Vector2 anchorStart, Vector2 anchorEnd, Vector4 offsets)
+    private PanelContainer Panel(Vector2 anchorStart, Vector2 anchorEnd, Vector4 offsets, int padding = 14)
     {
         var panel = new PanelContainer { AnchorLeft = anchorStart.X, AnchorTop = anchorStart.Y, AnchorRight = anchorEnd.X, AnchorBottom = anchorEnd.Y, OffsetLeft = offsets.X, OffsetTop = offsets.Y, OffsetRight = offsets.Z, OffsetBottom = offsets.W };
-        panel.AddThemeStyleboxOverride("panel", Style(new("101d29"), new("344952"), 14)); AddChild(panel); return panel;
+        panel.AddThemeStyleboxOverride("panel", Style(new("101d29"), new("344952"), padding)); AddChild(panel); return panel;
     }
 
     private static StyleBoxFlat Style(Color background, Color border, int padding) => new()
@@ -206,17 +217,17 @@ public partial class BattleHud : Control
 
     private void TrainButton(Node parent, UnitKind kind, string caption, string tooltip, System.Action? pressed = null)
     {
-        var button = Button(parent, caption, tooltip, pressed ?? (() => Battle.Train(kind)));
+        var button = Button(parent, caption, tooltip, pressed ?? (() => Battle.Train(kind)), 4);
         button.Icon = Thumbnail(kind);
         button.IconAlignment = HorizontalAlignment.Center;
         button.VerticalIconAlignment = VerticalAlignment.Top;
-        button.CustomMinimumSize = new(120, 98);
+        button.CustomMinimumSize = new(104, 70);
     }
 
     // Renders the unit once, in its own small 3D world, so each production button shows what it builds.
     private Texture2D Thumbnail(UnitKind kind)
     {
-        var viewport = new SubViewport { Size = new(96, 48), OwnWorld3D = true, TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa4X, RenderTargetUpdateMode = SubViewport.UpdateMode.Once };
+        var viewport = new SubViewport { Size = new(60, 30), OwnWorld3D = true, TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa4X, RenderTargetUpdateMode = SubViewport.UpdateMode.Once };
         AddChild(viewport);
         var environment = new Godot.Environment { AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = new("8fa4ad"), AmbientLightEnergy = .6f };
         viewport.AddChild(new WorldEnvironment { Environment = environment });
@@ -239,15 +250,15 @@ public partial class BattleHud : Control
         return viewport.GetTexture();
     }
 
-    private static Button Button(Node parent, string caption, string tooltip, System.Action pressed)
+    private static Button Button(Node parent, string caption, string tooltip, System.Action pressed, int padding = 10)
     {
         var button = new Button { Text = caption, TooltipText = tooltip, FocusMode = FocusModeEnum.None, CustomMinimumSize = new(120, 58), MouseDefaultCursorShape = CursorShape.PointingHand };
         button.AddThemeFontSizeOverride("font_size", 12);
         button.AddThemeColorOverride("font_color", new Color("dcf4f2"));
-        button.AddThemeStyleboxOverride("normal", Style(new("20333e"), new("395964"), 10));
-        button.AddThemeStyleboxOverride("hover", Style(new("2b5059"), Visuals.Cyan, 10));
-        button.AddThemeStyleboxOverride("pressed", Style(new("33666a"), Visuals.Cyan, 10));
-        button.AddThemeStyleboxOverride("disabled", Style(new("182229"), new("2a3a42"), 10));
+        button.AddThemeStyleboxOverride("normal", Style(new("20333e"), new("395964"), padding));
+        button.AddThemeStyleboxOverride("hover", Style(new("2b5059"), Visuals.Cyan, padding));
+        button.AddThemeStyleboxOverride("pressed", Style(new("33666a"), Visuals.Cyan, padding));
+        button.AddThemeStyleboxOverride("disabled", Style(new("182229"), new("2a3a42"), padding));
         button.AddThemeColorOverride("font_disabled_color", new Color("5f737c"));
         button.Pressed += pressed; parent.AddChild(button); return button;
     }
