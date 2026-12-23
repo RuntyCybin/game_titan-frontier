@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ciwe7t6ylc6hv"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Effects/PixelImpact.tscn" id="impact"]
 
-[node name="PixelDestruction" instance=ExtResource("impact")]
+[node name="PixelDestruction" unique_id=1517526893 instance=ExtResource("impact")]
 amount = 48
 lifetime = 0.85
 spread = 110.0

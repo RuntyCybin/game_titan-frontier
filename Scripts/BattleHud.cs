@@ -14,10 +14,15 @@ public partial class BattleHud : Control
     private Label _powerText = null!;
     private PanelContainer _build = null!;
     private Label _buildHint = null!, _trainHint = null!;
-    private HBoxContainer _trainButtons = null!;
-    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters, UnitKind.PowerPlant };
-    private readonly Label[] _ready = new Label[3];
-    private readonly Button[] _buildButtons = new Button[3];
+    private HBoxContainer _trainButtons = null!, _airButtons = null!;
+    // Workshop menu: repair state of the vehicle on the platform and its upgrade buttons.
+    private PanelContainer _workshop = null!;
+    private Label _workshopTitle = null!, _workshopState = null!;
+    private readonly VehicleUpgrade[] _upgrades = { VehicleUpgrade.MachineGun, VehicleUpgrade.MissileLauncher };
+    private readonly Button[] _upgradeButtons = new Button[2];
+    private readonly UnitKind[] _buildKinds = { UnitKind.Extractor, UnitKind.Headquarters, UnitKind.PowerPlant, UnitKind.Airport, UnitKind.DefenseTower, UnitKind.MissileTower, UnitKind.Workshop };
+    private readonly Label[] _ready = new Label[7];
+    private readonly Button[] _buildButtons = new Button[7];
     private readonly Color _muted = new("93a7b3");
 
     public override void _Ready()
@@ -48,11 +53,11 @@ public partial class BattleHud : Control
         var info = new VBoxContainer { CustomMinimumSize = new(230, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill }; columns.AddChild(info);
         Text(info, "CONTROL TÁCTICO", 12, Visuals.Cyan);
         _selection = Text(info, "", 17, Colors.White);
-        Text(info, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nCentro de mando + clic derecho: punto de reunión\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom\nTab: ejército · Espacio: base\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 12, _muted);
+        Text(info, "Arrastrar: seleccionar · Mayús: añadir\nClic derecho: mover / atacar\nCentro de mando + clic derecho: punto de reunión\nF: avanzar atacando · X: detener\nWASD: cámara · Rueda: zoom · Botón central: girar / inclinar\nTab: ejército · Espacio: base · RePág / AvPág: inclinar\nCtrl + 1–5: guardar grupo · 1–5: recuperar", 12, _muted);
         var production = new VBoxContainer { CustomMinimumSize = new(510, 0) }; columns.AddChild(production);
         Text(production, "FABRICACIÓN / DESPLIEGUE", 12, Visuals.Cyan);
         var buttons = _trainButtons = new HBoxContainer(); production.AddChild(buttons);
-        _trainHint = Text(production, "Selecciona un centro de mando para fabricar vehículos.", 13, _muted);
+        _trainHint = Text(production, "Selecciona un centro de mando para fabricar vehículos, o un aeropuerto para fabricar cazas.", 13, _muted);
         _trainHint.CustomMinimumSize = new(0, 98);
         TrainButton(buttons, UnitKind.Humvee, "[Q] HUMVEE\n300 · 4 s", "Vehículo ligero con ametralladora; rápido y barato.");
         TrainButton(buttons, UnitKind.Abrams, "[E] ABRAMS\n1000 · 7 s", "Blindado de primera línea.");
@@ -60,6 +65,9 @@ public partial class BattleHud : Control
         TrainButton(buttons, UnitKind.Leopard, "[L] LEOPARD\n1500 · 8 s", "Carro de combate pesado con cañón de gran calibre.");
         TrainButton(buttons, UnitKind.Artillery, "[R] ARTILLERÍA\n2000 · 10 s", "Gran alcance y daño de área; frágil.");
         TrainButton(buttons, UnitKind.Truck, "[V] TRUCK\n800 · 6 s", "Constructor: selecciónalo para construir Extractores y Centros de mando.");
+        _airButtons = new HBoxContainer(); production.AddChild(_airButtons); production.MoveChild(_airButtons, buttons.GetIndex() + 1);
+        TrainButton(_airButtons, UnitKind.F35, "F-35\n2500 · 12 s", "Caza polivalente: 6 misiles de 50 de daño, alcance 10 m. Vuelve al aeropuerto a recargar.", () => TrainAircraft(UnitKind.F35));
+        TrainButton(_airButtons, UnitKind.F22, "F-22\n3500 · 15 s", "Caza de superioridad, el más rápido: 4 misiles de 100 de daño, alcance 8 m. Vuelve al aeropuerto a recargar.", () => TrainAircraft(UnitKind.F22));
         // Keep the column as wide as the buttons, so hiding them does not shift the panel.
         production.CustomMinimumSize = new(Mathf.Max(510, buttons.GetCombinedMinimumSize().X), 0);
         _queue = Text(production, "", 13, _muted);
@@ -67,7 +75,9 @@ public partial class BattleHud : Control
         _status.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _status.CustomMinimumSize = new(490, 36);
 
-        _build = Panel(new(1, 1), new(1, 1), new(-582, -378, -18, -234));
+        _build = Panel(new(1, 1), new(1, 1), new(-1168, -378, -18, -234));
+        // Anchored to the right edge: if the buttons need more room, the panel grows to the left.
+        _build.GrowHorizontal = GrowDirection.Begin;
         var buildColumn = new VBoxContainer(); _build.AddChild(buildColumn);
         _buildHint = Text(buildColumn, "CONSTRUCCIÓN / TRUCK", 12, Visuals.Cyan);
         var slots = new HBoxContainer(); slots.AddThemeConstantOverride("separation", 12); buildColumn.AddChild(slots);
@@ -77,9 +87,28 @@ public partial class BattleHud : Control
             var column = new VBoxContainer(); slots.AddChild(column);
             _ready[i] = Text(column, "READY", 15, new("7dff9a")); _ready[i].HorizontalAlignment = HorizontalAlignment.Center;
             _buildButtons[i] = Button(column, "", "Pulsa para construir; cuando termine, pulsa READY y colócalo en el mapa.", () => BuildSlot(slot));
-            _buildButtons[i].CustomMinimumSize = new(172, 62);
+            _buildButtons[i].CustomMinimumSize = new(150, 62);
         }
         _build.Visible = false;
+
+        // Above the truck panel when both are open (a truck on the platform), in its place otherwise.
+        _workshop = Panel(new(1, 1), new(1, 1), new(-548, -352, -18, -234));
+        _workshop.GrowHorizontal = GrowDirection.Begin;
+        var workshopColumn = new VBoxContainer(); _workshop.AddChild(workshopColumn);
+        var workshopHeader = new HBoxContainer(); workshopHeader.AddThemeConstantOverride("separation", 18); workshopColumn.AddChild(workshopHeader);
+        _workshopTitle = Text(workshopHeader, "", 12, Visuals.Cyan);
+        _workshopState = Text(workshopHeader, "", 12, new("7dff9a"));
+        var upgradeRow = new HBoxContainer(); upgradeRow.AddThemeConstantOverride("separation", 12); workshopColumn.AddChild(upgradeRow);
+        for (int i = 0; i < _upgrades.Length; i++)
+        {
+            var upgrade = _upgrades[i];
+            string tip = upgrade == VehicleUpgrade.MachineGun
+                ? "Torreta con metralleta en el techo: ráfagas rápidas contra el enemigo más cercano, también en marcha."
+                : "Torreta lanzamisiles en el techo: misiles guiados con el doble de daño que un disparo del Abrams.";
+            _upgradeButtons[i] = Button(upgradeRow, "", tip + " Un vehículo solo puede llevar una mejora.", () => BuyUpgrade(upgrade));
+            _upgradeButtons[i].CustomMinimumSize = new(245, 62);
+        }
+        _workshop.Visible = false;
 
         var power = Panel(new(1, 0), new(1, 1), new(-102, 101, -18, -394));
         var powerColumn = new VBoxContainer(); powerColumn.AddThemeConstantOverride("separation", 8); power.AddChild(powerColumn);
@@ -98,6 +127,45 @@ public partial class BattleHud : Control
         Button(modalColumn, "REINICIAR ESCARAMUZA", "Nueva partida", () => { GetTree().Paused = false; GetTree().ReloadCurrentScene(); });
         Button(modalColumn, "VOLVER AL MENÚ", "Elegir otro mapa", ReturnToMenu);
         _modal.Visible = false;
+    }
+
+    private void TrainAircraft(UnitKind kind)
+    {
+        if (Battle.SelectedAirport is { } airport) Battle.TrainAircraft(airport, kind);
+    }
+
+    private string AirportQueueText(CombatEntity airport)
+    {
+        string hangar = $"HANGAR {Battle.AirportOccupancy(airport)}/{Battlefield.AirportCapacity}";
+        return airport.AirQueue.Count == 0 ? $"{hangar}  /  Producción disponible"
+            : $"{hangar}  /  EN PRODUCCIÓN {CombatEntity.NameOf(airport.AirQueue.Peek())} · {airport.AirRemaining:0.0}s · {airport.AirQueue.Count} en cola";
+    }
+
+    private void BuyUpgrade(VehicleUpgrade upgrade)
+    {
+        if (Battle.SelectedWorkshopVehicle is { } vehicle) Battle.BuyUpgrade(vehicle, upgrade);
+    }
+
+    private void UpdateWorkshop()
+    {
+        var vehicle = Battle.Ended ? null : Battle.SelectedWorkshopVehicle;
+        _workshop.Visible = vehicle != null;
+        if (vehicle == null) return;
+        float bottom = _build.Visible ? -388 : -234;
+        _workshop.OffsetBottom = bottom; _workshop.OffsetTop = bottom - 118;
+        _workshopTitle.Text = $"TALLER  /  {vehicle.DisplayName}";
+        float health = vehicle.Health / vehicle.MaxHealth * 100;
+        _workshopState.Text = health < 100 ? $"REPARANDO · {Mathf.FloorToInt(health)} %" : "BLINDAJE AL 100 %";
+        _workshopState.AddThemeColorOverride("font_color", health < 100 ? new("ffcc83") : new("7dff9a"));
+        for (int i = 0; i < _upgrades.Length; i++)
+        {
+            var upgrade = _upgrades[i];
+            bool fitted = vehicle.Upgrade == upgrade;
+            _upgradeButtons[i].Disabled = vehicle.Upgrade != VehicleUpgrade.None;
+            _upgradeButtons[i].Text = $"{CombatEntity.UpgradeName(upgrade)}\n"
+                + (fitted ? "INSTALADA" : $"{Battlefield.UpgradeCost(upgrade)} monedas")
+                + $"\n{CombatEntity.UpgradeDamage(upgrade):0} daño / {CombatEntity.UpgradeInterval(upgrade):0.#} s · {CombatEntity.UpgradeRange(upgrade):0} m";
+        }
     }
 
     private CombatEntity? SelectedTruck() => Battle.Selection.FirstOrDefault(e => e.Kind == UnitKind.Truck && e.Alive);
@@ -136,9 +204,9 @@ public partial class BattleHud : Control
         label.AddThemeFontSizeOverride("font_size", size); label.AddThemeColorOverride("font_color", color); parent.AddChild(label); return label;
     }
 
-    private void TrainButton(Node parent, UnitKind kind, string caption, string tooltip)
+    private void TrainButton(Node parent, UnitKind kind, string caption, string tooltip, System.Action? pressed = null)
     {
-        var button = Button(parent, caption, tooltip, () => Battle.Train(kind));
+        var button = Button(parent, caption, tooltip, pressed ?? (() => Battle.Train(kind)));
         button.Icon = Thumbnail(kind);
         button.IconAlignment = HorizontalAlignment.Center;
         button.VerticalIconAlignment = VerticalAlignment.Top;
@@ -195,10 +263,14 @@ public partial class BattleHud : Control
     {
         _resources.Text = $"◈ {Battle.Credits:N0} monedas   +{Battle.Income}/s   ·   Reservas {Battle.TotalReserve:N0}";
         _wave.Text = $"OLEADA {Battle.Wave + 1:00}   /   {Mathf.CeilToInt(Battle.NextWave):00}s";
-        _selection.Text = Battle.Selection.Count == 1 ? Battle.Selection[0].DisplayName : $"{Battle.Selection.Count:00} UNIDADES SELECCIONADAS";
+        _selection.Text = Battle.Selection.Count == 1 ? Battle.Selection[0] is { MissileCapacity: > 0 } jet ? $"{jet.DisplayName}  ·  MISILES {jet.Missiles}/{jet.MissileCapacity}"
+            : Battle.Selection[0] is { Upgrade: not VehicleUpgrade.None } upgraded ? $"{upgraded.DisplayName}  ·  {CombatEntity.UpgradeName(upgraded.Upgrade)}" : Battle.Selection[0].DisplayName
+            : $"{Battle.Selection.Count:00} UNIDADES SELECCIONADAS";
         _trainButtons.Visible = Battle.HeadquartersSelected;
-        _trainHint.Visible = !_trainButtons.Visible;
-        _queue.Text = Battle.Production.Count == 0 ? "COLA VACÍA  /  Producción disponible" : $"EN PRODUCCIÓN  /  {Battle.Production.Peek()} · {Battle.ProductionRemaining:0.0}s · {Battle.Production.Count}/8 en cola";
+        var airport = Battle.SelectedAirport;
+        _airButtons.Visible = !_trainButtons.Visible && airport != null;
+        _trainHint.Visible = !_trainButtons.Visible && !_airButtons.Visible;
+        _queue.Text = _airButtons.Visible ? AirportQueueText(airport!) : Battle.Production.Count == 0 ? "COLA VACÍA  /  Producción disponible" : $"EN PRODUCCIÓN  /  {Battle.Production.Peek()} · {Battle.ProductionRemaining:0.0}s · {Battle.Production.Count}/8 en cola";
         _status.Text = Battle.BuildMode ? (Battle.PlaceTruck?.BuildKind == UnitKind.Extractor ? "COLOCAR EXTRACTOR: haz clic en un depósito. Esc cancela." : $"COLOCAR {Battlefield.BuildingName(Battle.PlaceTruck?.BuildKind ?? UnitKind.Headquarters)}: haz clic en el terreno. Esc cancela.") : Battle.Status;
         var truck = SelectedTruck();
         _build.Visible = truck != null && !Battle.Ended;
@@ -214,6 +286,7 @@ public partial class BattleHud : Control
                     : $"{name}\n{Battlefield.Cost(kind)} · {Battlefield.BuildTime(kind):0} s\n"
                       + (kind == UnitKind.PowerPlant ? $"ENERGÍA +{Battlefield.PowerPerPlant} %" : $"ENERGÍA {Battlefield.PowerUse(kind)} %");
             }
+        UpdateWorkshop();
         _modal.Visible = Battle.Paused || Battle.Ended;
         _modalTitle.Text = Battle.Ended ? (Battle.Won ? "SECTOR ASEGURADO · VICTORIA" : "DERROTA") : "PAUSA TÁCTICA";
         _resume.Visible = !Battle.Ended;
@@ -237,9 +310,9 @@ public partial class BattleHud : Control
         if (Battle.Camera == null || _map == null) return;
         foreach (var entity in Battle.Entities)
         {
-            if (Battle.Camera.IsPositionBehind(entity.Position)) continue;
+            if (Battle.Camera.IsPositionBehind(entity.VisualCenter)) continue;
             if (!entity.Selected && entity.Health >= entity.MaxHealth) continue;
-            Vector2 point = Battle.Camera.UnprojectPosition(entity.Position + new Vector3(0, entity.IsBuilding ? 6 : 2.5f, 0));
+            Vector2 point = Battle.Camera.UnprojectPosition(entity.VisualCenter + new Vector3(0, entity.IsBuilding ? 6 : entity.IsAircraft ? 1.6f : 2.5f, 0));
             DrawRect(new(point - new Vector2(19, 3), new(38, 5)), new("0a151d"));
             DrawRect(new(point - new Vector2(18, 2), new(36 * entity.Health / entity.MaxHealth, 3)), entity.Team == 0 ? Visuals.Cyan : Visuals.Red);
         }
