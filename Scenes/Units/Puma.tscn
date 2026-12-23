@@ -28,7 +28,7 @@ outer_radius = 13.045
 rings = 128
 ring_segments = 6
 
-[node name="Puma" type="Node3D"]
+[node name="Puma" type="Node3D" unique_id=376892255]
 script = ExtResource("1_oe8vg")
 Kind = 5
 MaxHealth = 150
@@ -38,15 +38,15 @@ Damage = 16
 FireInterval = 0.9
 Radius = 1.35
 
-[node name="Body" parent="." instance=ExtResource("2_body")]
+[node name="Body" parent="." unique_id=1885036698 instance=ExtResource("2_body")]
 
-[node name="SelectionRing" type="MeshInstance3D" parent="."]
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=538163453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_ic60w")
 mesh = SubResource("TorusMesh_4531x")
 
-[node name="AttackRange" type="MeshInstance3D" parent="."]
+[node name="AttackRange" type="MeshInstance3D" parent="." unique_id=956122729]
 transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0, 0.1, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_u4s3f")

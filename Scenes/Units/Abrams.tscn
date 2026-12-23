@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://je56j87ysqj4"]
 
 [ext_resource type="Script" uid="uid://btl5xcnhqysar" path="res://Scripts/CombatEntity.cs" id="1_vgw0t"]
-
 [ext_resource type="PackedScene" path="res://Scenes/Units/Models/AbramsBody.tscn" id="2_abrams"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ic60w"]
@@ -34,7 +33,7 @@ script = ExtResource("1_vgw0t")
 Kind = 1
 Radius = 1.45
 
-[node name="Body" parent="." instance=ExtResource("2_abrams")]
+[node name="Body" parent="." unique_id=903855401 instance=ExtResource("2_abrams")]
 
 [node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=1912013104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)

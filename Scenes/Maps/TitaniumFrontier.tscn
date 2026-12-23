@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c6v02n5ojj0gm"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Maps/TitaniumDeposit.tscn" id="1_deposit"]
+[ext_resource type="PackedScene" uid="uid://pcvawmx3gh7j" path="res://Scenes/Maps/TitaniumDeposit.tscn" id="1_deposit"]
 [ext_resource type="PackedScene" path="res://Scenes/Maps/Tree.tscn" id="2_tree"]
 
 [sub_resource type="Environment" id="Environment_hveo7"]

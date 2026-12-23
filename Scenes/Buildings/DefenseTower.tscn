@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c3bcho0kbejtf"]
 
-[ext_resource type="Script" path="res://Scripts/CombatEntity.cs" id="1_tower"]
+[ext_resource type="Script" uid="uid://btl5xcnhqysar" path="res://Scripts/CombatEntity.cs" id="1_tower"]
 
 [sub_resource type="StandardMaterial3D" id="Material_foundation"]
 albedo_color = Color(0.09019608, 0.12941177, 0.16862746, 1)
@@ -21,6 +21,9 @@ top_radius = 1.0
 bottom_radius = 1.45
 height = 2.4
 radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_buttress"]
+size = Vector3(0.35, 1.2, 0.9)
 
 [sub_resource type="StandardMaterial3D" id="Material_accent"]
 albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
@@ -54,9 +57,6 @@ radial_segments = 8
 [sub_resource type="BoxMesh" id="Mesh_sensor"]
 size = Vector3(0.9, 0.08, 0.25)
 
-[sub_resource type="BoxMesh" id="Mesh_buttress"]
-size = Vector3(0.35, 1.2, 0.9)
-
 [sub_resource type="StandardMaterial3D" id="Material_selection"]
 albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
 roughness = 0.78
@@ -82,7 +82,7 @@ outer_radius = 13.045
 rings = 128
 ring_segments = 6
 
-[node name="DefenseTower" type="Node3D"]
+[node name="DefenseTower" type="Node3D" unique_id=1228921818]
 script = ExtResource("1_tower")
 Kind = 12
 MaxHealth = 900
@@ -92,86 +92,86 @@ Damage = 30
 FireInterval = 1.1
 Radius = 2
 
-[node name="Body" type="Node3D" parent="."]
+[node name="Body" type="Node3D" parent="." unique_id=746641220]
 
-[node name="Foundation" type="MeshInstance3D" parent="Body"]
+[node name="Foundation" type="MeshInstance3D" parent="Body" unique_id=1201300571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 material_override = SubResource("Material_foundation")
 mesh = SubResource("Mesh_foundation")
 
-[node name="Column" type="MeshInstance3D" parent="Body"]
+[node name="Column" type="MeshInstance3D" parent="Body" unique_id=1689035268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_column")
 metadata/team_role = "armor"
 
-[node name="ButtressA" type="MeshInstance3D" parent="Body"]
+[node name="ButtressA" type="MeshInstance3D" parent="Body" unique_id=698832066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.95, 0)
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_buttress")
 metadata/team_role = "armor"
 
-[node name="ButtressB" type="MeshInstance3D" parent="Body"]
+[node name="ButtressB" type="MeshInstance3D" parent="Body" unique_id=700580970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.95, 0)
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_buttress")
 metadata/team_role = "armor"
 
-[node name="ButtressC" type="MeshInstance3D" parent="Body"]
+[node name="ButtressC" type="MeshInstance3D" parent="Body" unique_id=961014424]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.95, 1.35)
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_buttress")
 metadata/team_role = "armor"
 
-[node name="ButtressD" type="MeshInstance3D" parent="Body"]
+[node name="ButtressD" type="MeshInstance3D" parent="Body" unique_id=685310440]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.95, -1.35)
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_buttress")
 metadata/team_role = "armor"
 
-[node name="Collar" type="MeshInstance3D" parent="Body"]
+[node name="Collar" type="MeshInstance3D" parent="Body" unique_id=269078196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_collar")
 metadata/team_role = "accent"
 
-[node name="Turret" type="Node3D" parent="Body"]
+[node name="Turret" type="Node3D" parent="Body" unique_id=594602654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 0)
 
-[node name="Housing" type="MeshInstance3D" parent="Body/Turret"]
+[node name="Housing" type="MeshInstance3D" parent="Body/Turret" unique_id=1085716896]
 material_override = SubResource("Material_upper")
 mesh = SubResource("Mesh_turret")
 metadata/team_role = "turret"
 
-[node name="Mantlet" type="MeshInstance3D" parent="Body/Turret"]
+[node name="Mantlet" type="MeshInstance3D" parent="Body/Turret" unique_id=697497661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.05)
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_mantlet")
 metadata/team_role = "armor"
 
-[node name="BarrelLeft" type="MeshInstance3D" parent="Body/Turret"]
+[node name="BarrelLeft" type="MeshInstance3D" parent="Body/Turret" unique_id=109228433]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.28, 0, -1.9)
 material_override = SubResource("Material_foundation")
 mesh = SubResource("Mesh_barrel")
 
-[node name="BarrelRight" type="MeshInstance3D" parent="Body/Turret"]
+[node name="BarrelRight" type="MeshInstance3D" parent="Body/Turret" unique_id=1098147575]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.28, 0, -1.9)
 material_override = SubResource("Material_foundation")
 mesh = SubResource("Mesh_barrel")
 
-[node name="Sensor" type="MeshInstance3D" parent="Body/Turret"]
+[node name="Sensor" type="MeshInstance3D" parent="Body/Turret" unique_id=444890414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.4)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_sensor")
 metadata/team_role = "accent"
 
-[node name="SelectionRing" type="MeshInstance3D" parent="."]
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=381337899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 visible = false
 material_override = SubResource("Material_selection")
 mesh = SubResource("Mesh_selection")
 
-[node name="AttackRange" type="MeshInstance3D" parent="."]
+[node name="AttackRange" type="MeshInstance3D" parent="." unique_id=777808901]
 transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0, 0.1, 0)
 visible = false
 material_override = SubResource("Material_range")

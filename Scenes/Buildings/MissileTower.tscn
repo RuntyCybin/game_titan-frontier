@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cfa5x5thagqpm"]
 
-[ext_resource type="Script" path="res://Scripts/CombatEntity.cs" id="1_missile_tower"]
+[ext_resource type="Script" uid="uid://btl5xcnhqysar" path="res://Scripts/CombatEntity.cs" id="1_missile_tower"]
 
 [sub_resource type="StandardMaterial3D" id="Material_foundation"]
 albedo_color = Color(0.09019608, 0.12941177, 0.16862746, 1)
@@ -16,12 +16,6 @@ roughness = 0.78
 [sub_resource type="BoxMesh" id="Mesh_bunker"]
 size = Vector3(3.2, 1.6, 3.2)
 
-[sub_resource type="CylinderMesh" id="Mesh_mast"]
-top_radius = 0.6
-bottom_radius = 0.8
-height = 1.4
-radial_segments = 8
-
 [sub_resource type="StandardMaterial3D" id="Material_accent"]
 albedo_color = Color(0.28235295, 0.89411765, 0.8352941, 1)
 roughness = 0.78
@@ -35,6 +29,12 @@ size = Vector3(3.26, 0.14, 3.26)
 [sub_resource type="StandardMaterial3D" id="Material_upper"]
 albedo_color = Color(0.24, 0.34, 0.39, 1)
 roughness = 0.78
+
+[sub_resource type="CylinderMesh" id="Mesh_mast"]
+top_radius = 0.6
+bottom_radius = 0.8
+height = 1.4
+radial_segments = 8
 
 [sub_resource type="BoxMesh" id="Mesh_cradle"]
 size = Vector3(2.2, 0.35, 1.2)
@@ -76,7 +76,7 @@ outer_radius = 18.045
 rings = 128
 ring_segments = 6
 
-[node name="MissileTower" type="Node3D"]
+[node name="MissileTower" type="Node3D" unique_id=516432350]
 script = ExtResource("1_missile_tower")
 Kind = 13
 MaxHealth = 800
@@ -86,88 +86,88 @@ Damage = 75
 FireInterval = 3
 Radius = 2.5
 
-[node name="Body" type="Node3D" parent="."]
+[node name="Body" type="Node3D" parent="." unique_id=1722272890]
 
-[node name="Foundation" type="MeshInstance3D" parent="Body"]
+[node name="Foundation" type="MeshInstance3D" parent="Body" unique_id=916117707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 material_override = SubResource("Material_foundation")
 mesh = SubResource("Mesh_foundation")
 
-[node name="Bunker" type="MeshInstance3D" parent="Body"]
+[node name="Bunker" type="MeshInstance3D" parent="Body" unique_id=1366252968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_bunker")
 metadata/team_role = "armor"
 
-[node name="Band" type="MeshInstance3D" parent="Body"]
+[node name="Band" type="MeshInstance3D" parent="Body" unique_id=1605583950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_band")
 metadata/team_role = "accent"
 
-[node name="Mast" type="MeshInstance3D" parent="Body"]
+[node name="Mast" type="MeshInstance3D" parent="Body" unique_id=647946453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
 material_override = SubResource("Material_upper")
 mesh = SubResource("Mesh_mast")
 metadata/team_role = "upper"
 
-[node name="Turret" type="Node3D" parent="Body"]
+[node name="Turret" type="Node3D" parent="Body" unique_id=1261858468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 0)
 
-[node name="Cradle" type="MeshInstance3D" parent="Body/Turret"]
+[node name="Cradle" type="MeshInstance3D" parent="Body/Turret" unique_id=567943770]
 material_override = SubResource("Material_armor")
 mesh = SubResource("Mesh_cradle")
 metadata/team_role = "armor"
 
-[node name="PodLeft" type="MeshInstance3D" parent="Body/Turret"]
+[node name="PodLeft" type="MeshInstance3D" parent="Body/Turret" unique_id=922587447]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, -0.62, 0.55, 0)
 material_override = SubResource("Material_upper")
 mesh = SubResource("Mesh_pod")
 metadata/team_role = "turret"
 
-[node name="PodRight" type="MeshInstance3D" parent="Body/Turret"]
+[node name="PodRight" type="MeshInstance3D" parent="Body/Turret" unique_id=734245920]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0.62, 0.55, 0)
 material_override = SubResource("Material_upper")
 mesh = SubResource("Mesh_pod")
 metadata/team_role = "turret"
 
-[node name="TubeLeftUpper" type="MeshInstance3D" parent="Body/Turret"]
-transform = Transform3D(1, 0, 0, 0, -0.25881904, 0.9659258, 0, -0.9659258, -0.25881904, -0.62, 1.05, -1.0)
+[node name="TubeLeftUpper" type="MeshInstance3D" parent="Body/Turret" unique_id=414754296]
+transform = Transform3D(1, 0, 0, 0, -0.25881904, 0.9659258, 0, -0.9659258, -0.25881904, -0.62, 1.05, -1)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_tube")
 metadata/team_role = "accent"
 
-[node name="TubeLeftLower" type="MeshInstance3D" parent="Body/Turret"]
+[node name="TubeLeftLower" type="MeshInstance3D" parent="Body/Turret" unique_id=1186075065]
 transform = Transform3D(1, 0, 0, 0, -0.25881904, 0.9659258, 0, -0.9659258, -0.25881904, -0.62, 0.62, -1.12)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_tube")
 metadata/team_role = "accent"
 
-[node name="TubeRightUpper" type="MeshInstance3D" parent="Body/Turret"]
-transform = Transform3D(1, 0, 0, 0, -0.25881904, 0.9659258, 0, -0.9659258, -0.25881904, 0.62, 1.05, -1.0)
+[node name="TubeRightUpper" type="MeshInstance3D" parent="Body/Turret" unique_id=1205717352]
+transform = Transform3D(1, 0, 0, 0, -0.25881904, 0.9659258, 0, -0.9659258, -0.25881904, 0.62, 1.05, -1)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_tube")
 metadata/team_role = "accent"
 
-[node name="TubeRightLower" type="MeshInstance3D" parent="Body/Turret"]
+[node name="TubeRightLower" type="MeshInstance3D" parent="Body/Turret" unique_id=308910322]
 transform = Transform3D(1, 0, 0, 0, -0.25881904, 0.9659258, 0, -0.9659258, -0.25881904, 0.62, 0.62, -1.12)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_tube")
 metadata/team_role = "accent"
 
-[node name="Radar" type="MeshInstance3D" parent="Body/Turret"]
+[node name="Radar" type="MeshInstance3D" parent="Body/Turret" unique_id=1183102207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.75)
 material_override = SubResource("Material_accent")
 mesh = SubResource("Mesh_radar")
 metadata/team_role = "accent"
 
-[node name="SelectionRing" type="MeshInstance3D" parent="."]
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=2063905794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 visible = false
 material_override = SubResource("Material_selection")
 mesh = SubResource("Mesh_selection")
 
-[node name="AttackRange" type="MeshInstance3D" parent="."]
+[node name="AttackRange" type="MeshInstance3D" parent="." unique_id=1810449909]
 transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0, 0.1, 0)
 visible = false
 material_override = SubResource("Material_range")

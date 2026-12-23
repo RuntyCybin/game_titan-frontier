@@ -1,16 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://q0wdebycnfx2"]
 
 [sub_resource type="StandardMaterial3D" id="skin"]
 albedo_color = Color(0.25, 0.42, 0.2, 1)
 roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="skin_light"]
-albedo_color = Color(0.33, 0.5, 0.25, 1)
-roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="flower"]
-albedo_color = Color(0.93, 0.55, 0.62, 1)
-roughness = 0.7
 
 [sub_resource type="CylinderMesh" id="trunk"]
 top_radius = 0.3
@@ -18,11 +10,25 @@ bottom_radius = 0.36
 height = 3.2
 radial_segments = 7
 
+[sub_resource type="StandardMaterial3D" id="skin_light"]
+albedo_color = Color(0.33, 0.5, 0.25, 1)
+roughness = 0.85
+
 [sub_resource type="SphereMesh" id="cap"]
 radius = 0.3
 height = 0.5
 radial_segments = 7
 rings = 3
+
+[sub_resource type="StandardMaterial3D" id="flower"]
+albedo_color = Color(0.93, 0.55, 0.62, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="bloom"]
+radius = 0.1
+height = 0.16
+radial_segments = 6
+rings = 2
 
 [sub_resource type="CylinderMesh" id="elbow"]
 top_radius = 0.2
@@ -42,55 +48,49 @@ height = 0.34
 radial_segments = 6
 rings = 3
 
-[sub_resource type="SphereMesh" id="bloom"]
-radius = 0.1
-height = 0.16
-radial_segments = 6
-rings = 2
+[node name="Cactus" type="Node3D" unique_id=586148522]
 
-[node name="Cactus" type="Node3D"]
-
-[node name="Trunk" type="MeshInstance3D" parent="."]
+[node name="Trunk" type="MeshInstance3D" parent="." unique_id=1411088201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+material_override = SubResource("skin")
 mesh = SubResource("trunk")
-material_override = SubResource("skin")
 
-[node name="Cap" type="MeshInstance3D" parent="."]
+[node name="Cap" type="MeshInstance3D" parent="." unique_id=1096129353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+material_override = SubResource("skin_light")
 mesh = SubResource("cap")
-material_override = SubResource("skin_light")
 
-[node name="Bloom" type="MeshInstance3D" parent="."]
+[node name="Bloom" type="MeshInstance3D" parent="." unique_id=830295874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 3.42, 0.05)
-mesh = SubResource("bloom")
 material_override = SubResource("flower")
+mesh = SubResource("bloom")
 
-[node name="ElbowLeft" type="MeshInstance3D" parent="."]
+[node name="ElbowLeft" type="MeshInstance3D" parent="." unique_id=1321405443]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.55, 1.35, 0)
-mesh = SubResource("elbow")
 material_override = SubResource("skin")
+mesh = SubResource("elbow")
 
-[node name="ArmLeft" type="MeshInstance3D" parent="."]
+[node name="ArmLeft" type="MeshInstance3D" parent="." unique_id=244292181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 1.9, 0)
-mesh = SubResource("arm")
 material_override = SubResource("skin")
+mesh = SubResource("arm")
 
-[node name="ArmLeftCap" type="MeshInstance3D" parent="."]
+[node name="ArmLeftCap" type="MeshInstance3D" parent="." unique_id=1799168275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 2.5, 0)
-mesh = SubResource("arm_cap")
 material_override = SubResource("skin_light")
+mesh = SubResource("arm_cap")
 
-[node name="ElbowRight" type="MeshInstance3D" parent="."]
+[node name="ElbowRight" type="MeshInstance3D" parent="." unique_id=2098652146]
 transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.5, 2.05, 0)
+material_override = SubResource("skin")
 mesh = SubResource("elbow")
-material_override = SubResource("skin")
 
-[node name="ArmRight" type="MeshInstance3D" parent="."]
+[node name="ArmRight" type="MeshInstance3D" parent="." unique_id=1604375414]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.8, 2.45, 0)
-mesh = SubResource("arm")
 material_override = SubResource("skin")
+mesh = SubResource("arm")
 
-[node name="ArmRightCap" type="MeshInstance3D" parent="."]
+[node name="ArmRightCap" type="MeshInstance3D" parent="." unique_id=1949263924]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.8, 2.87, 0)
-mesh = SubResource("arm_cap")
 material_override = SubResource("skin_light")
+mesh = SubResource("arm_cap")

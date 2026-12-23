@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://beadvhd2yjkwo"]
 
-[ext_resource type="Script" path="res://Scripts/AttackClick.cs" id="script"]
+[ext_resource type="Script" uid="uid://cchtc2j6vahtd" path="res://Scripts/AttackClick.cs" id="script"]
 
-[node name="AttackClick" type="Node3D"]
-position = Vector3(0, 0.16, 0)
+[node name="AttackClick" type="Node3D" unique_id=1778484725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 script = ExtResource("script")

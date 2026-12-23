@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cvgln6uacx12"]
 
-[ext_resource type="Script" path="res://Scripts/CombatEntity.cs" id="1_xk72w"]
+[ext_resource type="Script" uid="uid://btl5xcnhqysar" path="res://Scripts/CombatEntity.cs" id="1_xk72w"]
 [ext_resource type="PackedScene" path="res://Scenes/Units/Models/ArtilleryBody.tscn" id="2_body"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sny0i"]
@@ -28,7 +28,7 @@ outer_radius = 23.045
 rings = 128
 ring_segments = 6
 
-[node name="Artillery" type="Node3D"]
+[node name="Artillery" type="Node3D" unique_id=1836692658]
 script = ExtResource("1_xk72w")
 Kind = 2
 MaxHealth = 110
@@ -38,15 +38,15 @@ Damage = 48
 FireInterval = 2.6
 Radius = 1.45
 
-[node name="Body" parent="." instance=ExtResource("2_body")]
+[node name="Body" parent="." unique_id=1973889050 instance=ExtResource("2_body")]
 
-[node name="SelectionRing" type="MeshInstance3D" parent="."]
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=1484193014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_sny0i")
 mesh = SubResource("TorusMesh_hcp2v")
 
-[node name="AttackRange" type="MeshInstance3D" parent="."]
+[node name="AttackRange" type="MeshInstance3D" parent="." unique_id=991826046]
 transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0, 0.1, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_4puns")

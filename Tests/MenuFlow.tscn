@@ -1,4 +1,6 @@
-[gd_scene format=3]
-[ext_resource type="Script" path="res://Tests/MenuFlow.cs" id="1"]
-[node name="MenuFlow" type="Node"]
+[gd_scene format=3 uid="uid://ddpya5du8qp56"]
+
+[ext_resource type="Script" uid="uid://uu0j5d3qdqv5" path="res://Tests/MenuFlow.cs" id="1"]
+
+[node name="MenuFlow" type="Node" unique_id=1626896660]
 script = ExtResource("1")
